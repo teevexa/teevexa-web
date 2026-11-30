@@ -20,7 +20,7 @@ const timeline = [
   {
     year: "Mar 2026",
     title: "Teevexa Founded",
-    desc: "On 3 March 2026, Benjamin Baya founds Teevexa Ltd and registers it as a Private Limited Company in Kenya, with a mission to deliver technology solutions for businesses and institutions.",
+    desc: "On 3 March 2026, Benjamin Baya founds Teevexa Ltd and registers it as a Private Limited Company in Kenya, with one mission: deliver enterprise-grade digital solutions to ambitious businesses, starting with supply chain traceability.",
   },
   {
     year: "2026",
@@ -30,7 +30,7 @@ const timeline = [
   {
     year: "2026",
     title: "Trace and Field go live",
-    desc: "Teevexa Trace and Teevexa Field launch on Google Play. Alongside its own products, Teevexa designs and delivers custom software, AI solutions and automation systems.",
+    desc: "Teevexa Trace and Teevexa Field launch on Google Play. Alongside our own products, we build custom software, AI agents and production-ready apps for clients worldwide.",
   },
 ];
 
@@ -47,10 +47,6 @@ const About = () => (
     <SEO route="/about" />
     {/* ── Hero ── */}
     <section className="relative min-h-[70vh] flex items-center gradient-hero network-bg overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-1/4 left-1/3 w-64 h-64 rounded-full bg-accent/7 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
-      </div>
       <div className="container mx-auto py-24 relative z-10 animate-fade-in">
         <div className="max-w-3xl">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">About Teevexa Ltd</span>
@@ -59,7 +55,7 @@ const About = () => (
             <span className="gradient-text">a Mark</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
-            Teevexa is a technology company that designs, develops and delivers custom software, AI solutions and automation systems for businesses, organisations and government institutions.
+            A Nairobi-born, Kenya-registered technology company. We design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions — and our own supply chain products, live on Google Play.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button size="lg" className="glow-primary" asChild>
@@ -101,15 +97,15 @@ const About = () => (
                 That instinct led us to supply chains. Producers make excellent products but often can't prove where they came from, and lose premium markets because of it. So we built <span className="text-primary font-semibold">Teevexa Trace</span> and <span className="text-primary font-semibold">Teevexa Field</span>, now live on Google Play.
               </p>
               <p>
-                Alongside our own products, we design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions. Teevexa Ltd was incorporated in Kenya on <span className="text-foreground font-semibold">3rd March 2026</span>.
+                Building those products made us a strong engineering team, and we apply the same standards to client work: custom software, AI solutions, automation systems and modernising existing applications so they are ready for real users. Teevexa Ltd was incorporated in Kenya on <span className="text-foreground font-semibold">3rd March 2026</span>.
               </p>
             </div>
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                "Solutions shaped around operational requirements",
-                "Software engineering leadership",
-                "Integrations suited to the project scope",
-                "Quality considered throughout delivery",
+                "Built for real-world infrastructure constraints",
+                "Vetted engineers on every project",
+                "Global and regional payment integrations",
+                "Security and quality built in, not bolted on",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-2 text-sm">
                   <CheckCircle2 size={15} className="text-primary mt-0.5 flex-shrink-0" />
@@ -183,11 +179,12 @@ const About = () => (
     <section className="section-teal py-24">
       <div className="container mx-auto">
         <SectionHeading label="Core Values" title="What Drives Every Decision" description="These aren't aspirational statements. They're the criteria we use when we're unsure what to do." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {values.map((v) => (
-            <div key={v.title} className="glass rounded-2xl p-6 group hover:border-primary/50 hover:-translate-y-1 transition-all duration-300">
-              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                <v.icon className="text-primary" size={22} />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10 divide-y sm:divide-y-0 divide-border/60">
+          {values.map((v, i) => (
+            <div key={v.title} className="pt-6 sm:pt-0 lg:border-l lg:border-border/60 lg:pl-6 first:lg:border-l-0 first:lg:pl-0">
+              <div className="flex items-baseline gap-2 mb-3">
+                <v.icon className="text-primary" size={18} />
+                <span className="font-display text-xs text-muted-foreground/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <h3 className="font-display font-bold mb-2">{v.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{v.desc}</p>

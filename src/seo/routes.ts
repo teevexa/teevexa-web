@@ -33,94 +33,94 @@ export const PAGES: Record<string, PageMeta> = {
 
   // ── Services ──
   "/services": {
-    title: "Software & Technology Solutions | Teevexa",
+    title: "Technology Services: Software, AI & Automation | Teevexa",
     description:
-      "Custom software, AI solutions, automation, websites, mobile applications, commerce platforms, enterprise systems and product design for organisations.",
+      "Custom software, AI solutions, business process automation, web and mobile apps, e-commerce and enterprise systems for organisations of every size.",
     crumb: "Services",
     changefreq: "monthly",
     priority: 0.9,
   },
   "/services/custom-software-development": {
-    title: "Custom Software Development | Teevexa",
+    title: "Custom Software Development Company | Teevexa",
     description:
-      "Bespoke business applications, enterprise systems, management platforms and portals designed around your operational requirements and users.",
+      "Bespoke software applications, enterprise systems, business platforms, management systems and portals engineered for your specific operational needs.",
     crumb: "Custom Software Development",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("Custom Software Development", "Bespoke applications, enterprise systems and business platforms designed around operational requirements.", "/services/custom-software-development")],
+    jsonLd: [serviceLd("Custom Software Development", "Bespoke software applications, enterprise systems and digital platforms tailored to specific operational requirements.", "/services/custom-software-development")],
   },
   "/services/ai-agents": {
     title: "Artificial Intelligence Solutions | Teevexa",
     description:
-      "AI-powered applications, intelligent assistants, agents, machine learning and knowledge-based systems integrated with your existing technology.",
+      "AI-powered applications, intelligent assistants, AI agents and machine learning solutions. Open-source models, on-premise or cloud, no per-query AI fees.",
     crumb: "Artificial Intelligence Solutions",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("Artificial Intelligence Solutions", "AI applications, intelligent assistants, agents, machine learning and knowledge-based systems.", "/services/ai-agents")],
+    jsonLd: [serviceLd("Artificial Intelligence Solutions", "AI-powered applications, intelligent assistants, AI agents and machine learning solutions.", "/services/ai-agents")],
   },
   "/services/business-process-automation": {
-    title: "Business Process Automation | Teevexa",
+    title: "Business Process Automation Services | Teevexa",
     description:
-      "Automate repetitive processes, operational workflows, approvals and reporting, and connect business systems to improve efficiency and productivity.",
+      "Automate repetitive processes, approvals, reporting and system integrations. Reduce manual work and improve efficiency across your operations.",
     crumb: "Business Process Automation",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("Business Process Automation", "Automation for recurring workflows, approvals, reporting and business system integrations.", "/services/business-process-automation")],
+    jsonLd: [serviceLd("Business Process Automation", "Automation of operational workflows, approvals, reporting and system integrations.", "/services/business-process-automation")],
   },
   "/services/web-development": {
     title: "Custom Web Development Services | Teevexa",
     description:
-      "High-performance web applications, from marketing sites to complex SaaS platforms. API-first architecture, headless CMS, SEO and Core Web Vitals built in.",
+      "High-performance web applications, from corporate websites to complex SaaS platforms. API-first architecture, headless CMS, SEO and Core Web Vitals built in.",
     crumb: "Web Development",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [serviceLd("Web Development", "High-performance custom web applications and SaaS platforms.", "/services/web-development")],
   },
   "/services/mobile-development": {
-    title: "Mobile Application Development | Teevexa",
+    title: "Mobile Application Development Company | Teevexa",
     description:
-      "Android and iOS applications, cross-platform mobile solutions, offline-first experiences and applications integrated with backend services.",
+      "Cross-platform iOS and Android apps with native performance, offline-first sync and push notifications. We ship our own apps on Google Play too.",
     crumb: "Mobile Application Development",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("Mobile App Development", "Cross-platform iOS and Android apps with offline-first capabilities.", "/services/mobile-development")],
+    jsonLd: [serviceLd("Mobile Application Development", "Cross-platform iOS and Android apps with offline-first capabilities.", "/services/mobile-development")],
   },
   "/services/e-commerce-systems": {
     title: "E-Commerce & Digital Platforms | Teevexa",
     description:
-      "Online marketplaces, e-commerce systems, multi-vendor platforms, payment integrations and transaction management solutions for organisations.",
+      "Online stores, marketplaces and digital commerce platforms with Stripe, PayPal, Pesapal, Paystack, Flutterwave and M-Pesa payment integrations.",
     crumb: "E-Commerce & Digital Platforms",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("E-Commerce Development", "Commerce platforms with global and regional payment integrations.", "/services/e-commerce-systems")],
+    jsonLd: [serviceLd("E-Commerce & Digital Platforms", "Commerce platforms with global and regional payment integrations.", "/services/e-commerce-systems")],
   },
   "/services/enterprise-software": {
     title: "Enterprise & Institutional Solutions | Teevexa",
     description:
-      "ERP systems, CRM platforms, management information systems, institutional portals and integrated enterprise applications for complex operations.",
+      "Custom ERP, CRM, institutional portals and workflow management systems for organisations, corporations and public institutions.",
     crumb: "Enterprise & Institutional Solutions",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("Enterprise Software Development", "Custom ERP, CRM and workflow automation for large organisations.", "/services/enterprise-software")],
+    jsonLd: [serviceLd("Enterprise & Institutional Solutions", "Custom ERP, CRM and institutional systems for organisations of every size.", "/services/enterprise-software")],
   },
   "/services/ui-ux-design": {
-    title: "UI/UX & Product Design | Teevexa",
+    title: "UI/UX & Product Design Services | Teevexa",
     description:
-      "User research, product discovery, interface design, prototyping, design systems and user experience optimisation for digital products.",
+      "Research-driven product design: user research, design systems, interactive prototypes and WCAG 2.2 AA accessibility across devices and markets.",
     crumb: "UI/UX & Product Design",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("UI/UX Design", "Research-driven design systems, prototypes and accessible interfaces.", "/services/ui-ux-design")],
+    jsonLd: [serviceLd("UI/UX & Product Design", "Research-driven design systems, prototypes and accessible interfaces.", "/services/ui-ux-design")],
   },
   "/prototype-to-production": {
-    title: "Application Audit & Production Delivery | Teevexa",
+    title: "Application Audit & Production Readiness | Teevexa",
     description:
-      "Teevexa audits, improves, secures, integrates, deploys and maintains existing software applications—whatever tools or technologies built them.",
+      "Audit, harden and deploy an existing application, including AI-built prototypes. Security, payments, performance and 30 days of support included.",
     crumb: "Prototype to Production",
     changefreq: "monthly",
-    priority: 0.95,
+    priority: 0.7,
     jsonLd: [
-      serviceLd("Application Audit & Production Delivery", "Engineering support to audit, improve, secure, integrate, deploy and maintain existing applications.", "/prototype-to-production"),
+      serviceLd("Application Audit and Production Readiness", "Security hardening, payments, deployment and support for existing applications and AI-built prototypes.", "/prototype-to-production"),
       faqLd(prototypeFaqs),
     ],
   },
@@ -154,18 +154,18 @@ export const PAGES: Record<string, PageMeta> = {
 
   // ── Company ──
   "/about": {
-    title: "About Teevexa | Technology Solutions Company",
+    title: "About Teevexa | Technology Engineering Company",
     description:
-      "Teevexa is a technology company that designs, develops and delivers custom software, AI solutions and automation systems for businesses, organisations and government institutions.",
+      "Teevexa is a Nairobi-born technology company building custom software, AI solutions and automation systems for organisations worldwide.",
     crumb: "About",
     changefreq: "monthly",
     priority: 0.7,
-    jsonLd: [webPageLd("AboutPage", "About Teevexa", "About Teevexa Ltd, a Nairobi-born product engineering company.", "/about")],
+    jsonLd: [webPageLd("AboutPage", "About Teevexa", "About Teevexa Ltd, a Nairobi-born technology engineering company.", "/about")],
   },
   "/portfolio": {
     title: "Our Work: Apps & Open-Source Projects | Teevexa",
     description:
-      "Explore Teevexa-owned products, open-source projects and client case studies, clearly separated with details about each solution and its availability.",
+      "Products Teevexa built and ships: Teevexa Trace and Field on Google Play, plus open-source TeeDesk and CyberGuard AI, alongside client case studies.",
     crumb: "Our Work",
     changefreq: "weekly",
     priority: 0.8,
@@ -182,7 +182,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/careers": {
     title: "Careers at Teevexa | Software Engineering Jobs",
     description:
-      "Explore careers at Teevexa in Nairobi and remotely. Work with a team designing and delivering custom software, AI solutions and automation for organisations.",
+      "Explore open roles at Teevexa in Nairobi and remote. Build custom software, AI solutions and supply chain products with a senior engineering team.",
     crumb: "Careers",
     changefreq: "weekly",
     priority: 0.6,

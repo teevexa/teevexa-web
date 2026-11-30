@@ -222,7 +222,7 @@ const AdminPortfolio = () => {
 
   const statusColor: Record<string, string> = {
     draft: "bg-muted text-muted-foreground",
-    published: "bg-green-500/20 text-green-400",
+    published: "bg-success/20 text-success",
   };
 
   const set = (key: string, val: string) => setForm((f) => ({ ...f, [key]: val }));

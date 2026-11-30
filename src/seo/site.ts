@@ -50,7 +50,7 @@ export const globalJsonLd = (): JsonLd[] => [
     foundingDate: "2026-03-03",
     address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
     areaServed: "Worldwide",
-    knowsAbout: ["Custom software development", "Artificial intelligence solutions", "Business process automation", "Web development", "Mobile application development", "Enterprise software", "Supply chain traceability"],
+    knowsAbout: ["Custom software development", "Artificial intelligence solutions", "Business process automation", "Mobile app development", "Enterprise software", "Supply chain traceability"],
     sameAs: SOCIAL_PROFILES,
     contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "hello@teevexa.com", availableLanguage: "English" }],
     founder: {

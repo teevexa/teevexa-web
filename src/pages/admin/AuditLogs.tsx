@@ -18,13 +18,13 @@ interface AuditLog {
 const PAGE_SIZE = 25;
 
 const actionColor: Record<string, string> = {
-  create: "bg-green-500/20 text-green-400",
+  create: "bg-success/20 text-success",
   update: "bg-primary/20 text-primary",
   delete: "bg-destructive/20 text-destructive",
-  approve: "bg-green-500/20 text-green-400",
-  reject: "bg-yellow-500/20 text-yellow-400",
+  approve: "bg-success/20 text-success",
+  reject: "bg-warning/20 text-warning",
   login: "bg-muted text-muted-foreground",
-  send: "bg-blue-500/20 text-blue-400",
+  send: "bg-primary/20 text-primary",
 };
 
 const AuditLogs = () => {

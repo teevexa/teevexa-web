@@ -69,19 +69,19 @@ export function BetaBanner() {
     <div
       className={`mx-6 lg:mx-8 mb-4 rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all ${
         isUrgent
-          ? "bg-red-500/10 border-red-500/30"
-          : "bg-amber-500/10 border-amber-500/30"
+          ? "bg-destructive/10 border-destructive/30"
+          : "bg-warning/10 border-warning/30"
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         {isUrgent ? (
-          <AlertTriangle size={18} className="text-red-400 shrink-0" />
+          <AlertTriangle size={18} className="text-destructive shrink-0" />
         ) : (
-          <Clock size={18} className="text-amber-400 shrink-0" />
+          <Clock size={18} className="text-warning shrink-0" />
         )}
         <div className="min-w-0">
           <span
-            className={`text-sm font-semibold ${isUrgent ? "text-red-400" : "text-amber-400"}`}
+            className={`text-sm font-semibold ${isUrgent ? "text-destructive" : "text-warning"}`}
           >
             Beta Ending Soon&nbsp;—&nbsp;
           </span>
@@ -96,8 +96,8 @@ export function BetaBanner() {
           to="/pricing"
           className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors ${
             isUrgent
-              ? "border-red-400/60 text-red-400 hover:bg-red-400/10"
-              : "border-amber-400/60 text-amber-400 hover:bg-amber-400/10"
+              ? "border-destructive/60 text-destructive hover:bg-destructive/10"
+              : "border-warning/60 text-warning hover:bg-warning/10"
           }`}
         >
           Upgrade

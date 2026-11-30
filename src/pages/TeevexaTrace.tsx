@@ -33,10 +33,6 @@ const TeevexaTrace = () => {
       <SEO route="/teevexa-trace" />
       {/* Hero */}
       <section className="relative min-h-[80vh] flex items-center justify-center gradient-hero network-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-          <div className="absolute bottom-1/3 right-1/4 w-80 h-80 rounded-full bg-accent/7 blur-3xl animate-pulse-glow" style={{ animationDelay: "1.5s" }} />
-        </div>
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
             Now live on Google Play
@@ -207,13 +203,13 @@ const TeevexaTrace = () => {
                   <tr key={String(feature)} className="hover:bg-muted/30 transition-colors">
                     <td className="py-3 pr-6 text-muted-foreground">{feature}</td>
                     <td className="py-3 px-4 text-center">
-                      <CheckCheck size={16} className="mx-auto text-green-400" />
+                      <CheckCheck size={16} className="mx-auto text-success" />
                     </td>
                     <td className="py-3 px-4 text-center">
                       {them === true
-                        ? <CheckCheck size={16} className="mx-auto text-green-400/50" />
+                        ? <CheckCheck size={16} className="mx-auto text-success/50" />
                         : them === "partial"
-                        ? <span className="text-amber-800 dark:text-yellow-500 text-xs font-medium">Partial</span>
+                        ? <span className="text-warning text-xs font-medium">Partial</span>
                         : <X size={16} className="mx-auto text-destructive/60" />
                       }
                     </td>

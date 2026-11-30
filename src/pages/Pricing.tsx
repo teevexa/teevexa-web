@@ -99,16 +99,16 @@ export default function Pricing() {
 
       <section className="py-16  section-teal">
         <div className="container mx-auto">
-          <div className="grid sm:grid-cols-3 gap-6 text-center">
+          <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
               { icon: Shield, title: "Your data stays yours", desc: "Your records are never sold, and never deleted if plans change." },
               { icon: Globe, title: "Built for the field", desc: "Offline-first, so agents can log events even without a connection." },
               { icon: Zap, title: "Start in minutes", desc: "Download the app, create an account and log your first batch." },
             ].map((s) => (
-              <div key={s.title} className="glass rounded-2xl p-6 flex flex-col items-center gap-3">
-                <s.icon size={28} className="text-primary" />
-                <h3 className="font-semibold">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+              <div key={s.title} className="flex flex-col items-center text-center gap-2">
+                <s.icon size={22} className="text-primary mb-1" />
+                <h3 className="font-semibold text-sm">{s.title}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>

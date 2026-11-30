@@ -54,10 +54,10 @@ const awaitingReply = (l: Lead) => (l.status === "new") && !l.first_response_at;
 const STATUS_STYLES: Record<LeadStatus, string> = {
   draft:         "bg-muted text-muted-foreground",
   new:           "bg-primary/20 text-primary",
-  contacted:     "bg-yellow-500/20 text-yellow-400",
+  contacted:     "bg-warning/20 text-warning",
   proposal_sent: "bg-accent/20 text-accent",
-  onboarded:     "bg-green-500/20 text-green-400",
-  rejected:      "bg-red-500/20 text-red-400",
+  onboarded:     "bg-success/20 text-success",
+  rejected:      "bg-destructive/20 text-destructive",
 };
 
 const STATUS_LABELS: Record<LeadStatus, string> = {
@@ -334,7 +334,7 @@ const Leads = () => {
       </div>
 
       {loadError && (
-        <Card className="glass border-red-500/30"><CardContent className="py-4 text-sm text-red-400">Couldn't load all leads. Refresh the page or check your permissions.</CardContent></Card>
+        <Card className="glass border-destructive/30"><CardContent className="py-4 text-sm text-destructive">Couldn't load all leads. Refresh the page or check your permissions.</CardContent></Card>
       )}
       {loading ? (
         <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />)}</div>
@@ -372,7 +372,7 @@ const Leads = () => {
                     <div className="flex flex-col gap-1 items-start">
                       <Badge className={STATUS_STYLES[l.status] || ""}>{STATUS_LABELS[l.status] || l.status}</Badge>
                       {awaitingReply(l) && (
-                        <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${hoursSince(l.created_at) > SLA_HOURS ? "text-red-400" : "text-yellow-400"}`}>
+                        <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${hoursSince(l.created_at) > SLA_HOURS ? "text-destructive" : "text-warning"}`}>
                           <Clock size={11} /> Waiting {formatAge(hoursSince(l.created_at))}
                         </span>
                       )}
@@ -416,7 +416,7 @@ const Leads = () => {
                 <div><span className="text-muted-foreground">Internal guide</span><p>{selected.budget || "—"}</p></div>
                 <div><span className="text-muted-foreground">Timeline guide</span><p>{selected.timeline || "—"}</p></div>
                 <div><span className="text-muted-foreground">Urgency</span><p>{selected.urgency || "—"}</p></div>
-                <div><span className="text-muted-foreground">Account linked</span><p>{selected.user_id ? <span className="text-green-400">✓ Yes</span> : <span className="text-muted-foreground">Invited on onboarding</span>}</p></div>
+                <div><span className="text-muted-foreground">Account linked</span><p>{selected.user_id ? <span className="text-success">✓ Yes</span> : <span className="text-muted-foreground">Invited on onboarding</span>}</p></div>
               </div>
 
               {selected.features && selected.features.length > 0 && (
@@ -462,9 +462,9 @@ const Leads = () => {
                   <h3 className="font-semibold flex items-center gap-2">
                     <Send size={16} className="text-primary" /> Send the quote
                     {selected.first_response_at ? (
-                      <Badge className="bg-green-500/20 text-green-400 ml-auto">Sent {new Date(selected.first_response_at).toLocaleString()}</Badge>
+                      <Badge className="bg-success/20 text-success ml-auto">Sent {new Date(selected.first_response_at).toLocaleString()}</Badge>
                     ) : awaitingReply(selected) ? (
-                      <Badge className={`ml-auto ${hoursSince(selected.created_at) > SLA_HOURS ? "bg-red-500/20 text-red-400" : "bg-yellow-500/20 text-yellow-400"}`}>
+                      <Badge className={`ml-auto ${hoursSince(selected.created_at) > SLA_HOURS ? "bg-destructive/20 text-destructive" : "bg-warning/20 text-warning"}`}>
                         Waiting {formatAge(hoursSince(selected.created_at))}
                       </Badge>
                     ) : null}
@@ -557,7 +557,7 @@ const Leads = () => {
                 </div>
               ) : (
                 <div className="border-t border-border pt-4">
-                  <div className="flex items-center gap-2 text-green-400 text-sm">
+                  <div className="flex items-center gap-2 text-success text-sm">
                     <CheckCircle2 size={16} />
                     This lead has been onboarded. The project is live in the client portal.
                   </div>

@@ -137,8 +137,8 @@ const AdminBlog = () => {
 
   const statusColor: Record<string, string> = {
     draft: "bg-muted text-muted-foreground",
-    published: "bg-green-500/20 text-green-400",
-    archived: "bg-yellow-500/20 text-yellow-400",
+    published: "bg-success/20 text-success",
+    archived: "bg-warning/20 text-warning",
   };
 
   return (

@@ -25,11 +25,11 @@ function CodeBlock({ code, lang = "json" }: { code: string; lang?: string }) {
           onClick={handleCopy}
           className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
         >
-          {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+          {copied ? <Check size={12} className="text-success" /> : <Copy size={12} />}
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className="p-4 overflow-x-auto text-green-300 leading-relaxed whitespace-pre-wrap">{code}</pre>
+      <pre className="p-4 overflow-x-auto text-success leading-relaxed whitespace-pre-wrap">{code}</pre>
     </div>
   );
 }
@@ -91,9 +91,6 @@ export default function ApiDocs() {
 
       {/* Hero */}
       <section className="relative py-20  gradient-hero network-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-        </div>
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
             Developer API
@@ -183,7 +180,7 @@ export default function ApiDocs() {
                   <tr>
                     <td className="px-4 py-3 font-mono text-xs text-primary">batchId</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">string</td>
-                    <td className="px-4 py-3 text-xs text-green-700 dark:text-green-400">Yes</td>
+                    <td className="px-4 py-3 text-xs text-success">Yes</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">The batch ID printed on the product QR code</td>
                   </tr>
                 </tbody>
@@ -255,9 +252,9 @@ export default function ApiDocs() {
             {errorCodes.map((e) => (
               <div key={e.code} className="glass rounded-xl border border-border px-4 py-3 flex items-center gap-4">
                 <span className={`font-mono text-sm font-bold w-10 shrink-0 ${
-                  e.code === "200" ? "text-green-700 dark:text-green-400"
-                  : e.code.startsWith("4") ? "text-amber-700 dark:text-amber-400"
-                  : "text-red-700 dark:text-red-400"
+                  e.code === "200" ? "text-success"
+                  : e.code.startsWith("4") ? "text-warning"
+                  : "text-destructive"
                 }`}>{e.code}</span>
                 <span className="text-sm text-muted-foreground">{e.desc}</span>
               </div>

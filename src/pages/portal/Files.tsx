@@ -26,12 +26,12 @@ const kindIcon: Record<string, typeof FileText> = {
 };
 
 const kindColor: Record<string, string> = {
-  pdf: "text-red-400",
-  image: "text-emerald-400",
-  spreadsheet: "text-green-400",
-  doc: "text-blue-400",
-  video: "text-purple-400",
-  archive: "text-amber-400",
+  pdf: "text-destructive",
+  image: "text-success",
+  spreadsheet: "text-success",
+  doc: "text-muted-foreground",
+  video: "text-muted-foreground",
+  archive: "text-warning",
   generic: "text-primary",
 };
 

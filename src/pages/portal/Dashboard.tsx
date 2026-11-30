@@ -17,13 +17,13 @@ const STATUS_COLORS: Record<string, string> = {
   planning: "hsl(var(--muted-foreground))",
   "in-progress": "hsl(var(--primary))",
   review: "hsl(var(--accent))",
-  completed: "#22c55e",
+  completed: "hsl(var(--success))",
 };
 
 const INVOICE_COLORS: Record<string, string> = {
-  paid: "#22c55e",
-  pending: "#eab308",
-  overdue: "#ef4444",
+  paid: "hsl(var(--success))",
+  pending: "hsl(var(--warning))",
+  overdue: "hsl(var(--destructive))",
   sent: "hsl(var(--primary))",
 };
 
@@ -31,7 +31,7 @@ const statusBadge: Record<string, string> = {
   planning: "bg-muted text-muted-foreground",
   "in-progress": "bg-primary/20 text-primary",
   review: "bg-accent/20 text-accent",
-  completed: "bg-green-500/20 text-green-400",
+  completed: "bg-success/20 text-success",
 };
 
 const Dashboard = () => {
@@ -324,7 +324,7 @@ const Dashboard = () => {
                     <p className="text-xs text-muted-foreground">{formatCurrency(Number(inv.amount), inv.currency)}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge className={inv.status === "overdue" ? "bg-destructive/20 text-destructive" : "bg-yellow-500/20 text-yellow-400"}>
+                    <Badge className={inv.status === "overdue" ? "bg-destructive/20 text-destructive" : "bg-warning/20 text-warning"}>
                       {inv.status}
                     </Badge>
                     {inv.pdf_url && (

@@ -163,7 +163,7 @@ function JourneyStop({
         >
           {icon}
           {hasChain && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-green-500 flex items-center justify-center">
+            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-success flex items-center justify-center">
               <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                 <path d="M1 4l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -337,8 +337,8 @@ export default function TraceBatch() {
         <SEO title="Batch Not Found — Teevexa Trace" description="This product batch could not be found." noindex />
         <div className="min-h-screen gradient-hero network-bg flex items-center justify-center pt-16 pb-16 px-4">
           <div className="text-center max-w-md">
-            <div className="w-20 h-20 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-6">
-              <AlertCircle size={36} className="text-red-400" />
+            <div className="w-20 h-20 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center mx-auto mb-6">
+              <AlertCircle size={36} className="text-destructive" />
             </div>
             <h1 className="text-2xl font-bold mb-2">Batch Not Found</h1>
             <p className="text-muted-foreground mb-6 leading-relaxed">
@@ -375,9 +375,9 @@ export default function TraceBatch() {
         <div className="container mx-auto [&>*]:max-w-2xl [&>*]:mx-auto">
 
           {/* Verification badge */}
-          <div className="flex items-center justify-center gap-2 mb-5 px-4 py-2 rounded-full bg-green-500/8 border border-green-500/20 w-fit mx-auto">
-            <Shield size={13} className="text-green-400" />
-            <span className="text-[11px] font-semibold text-green-400 tracking-widest uppercase">Blockchain-Secured Verification</span>
+          <div className="flex items-center justify-center gap-2 mb-5 px-4 py-2 rounded-full bg-success/8 border border-success/20 w-fit mx-auto">
+            <Shield size={13} className="text-success" />
+            <span className="text-[11px] font-semibold text-success tracking-widest uppercase">Blockchain-Secured Verification</span>
           </div>
 
           {/* Hero card */}
@@ -459,7 +459,7 @@ export default function TraceBatch() {
                 </div>
               </div>
               <p className="text-[10px] text-muted-foreground mt-3 flex items-center gap-1">
-                <span className="w-3 h-3 rounded-full bg-green-500 inline-flex items-center justify-center">
+                <span className="w-3 h-3 rounded-full bg-success inline-flex items-center justify-center">
                   <svg width="6" height="6" viewBox="0 0 8 8" fill="none">
                     <path d="M1 4l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
@@ -498,7 +498,7 @@ export default function TraceBatch() {
                         <div className="flex items-center gap-2 flex-wrap mb-1">
                           <span className="font-semibold text-sm">{event.event_type}</span>
                           {event.blockchain_tx_hash && (
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-green-500/12 text-green-400 border border-green-500/20 flex-shrink-0">
+                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-success/12 text-success border border-success/20 flex-shrink-0">
                               ⛓️ On-Chain
                             </span>
                           )}
@@ -545,7 +545,7 @@ export default function TraceBatch() {
                             href={`${POLYGONSCAN_BASE}${event.blockchain_tx_hash}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[10px] text-green-400 hover:text-green-300 transition-colors font-mono"
+                            className="inline-flex items-center gap-1.5 text-[10px] text-success hover:text-success transition-colors font-mono"
                           >
                             <ExternalLink size={10} />
                             {event.blockchain_tx_hash.slice(0, 14)}…{event.blockchain_tx_hash.slice(-8)}
@@ -571,11 +571,11 @@ export default function TraceBatch() {
 
           {/* Blockchain anchors */}
           {onChainEvents.length > 0 && (
-            <div className="glass rounded-2xl p-5 mb-4 border border-green-500/15 bg-green-500/2">
+            <div className="glass rounded-2xl p-5 mb-4 border border-success/15 bg-success/2">
               <h2 className="text-sm font-semibold mb-1 flex items-center gap-2">
-                <span className="text-green-400">⛓️</span>
+                <span className="text-success">⛓️</span>
                 Blockchain Anchors
-                <span className="ml-auto text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-green-500/12 text-green-400 border border-green-500/20">
+                <span className="ml-auto text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-success/12 text-success border border-success/20">
                   {onChainEvents.length} immutable records
                 </span>
               </h2>
@@ -589,16 +589,16 @@ export default function TraceBatch() {
                     href={`${POLYGONSCAN_BASE}${event.blockchain_tx_hash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-xl border border-green-500/15 bg-green-500/5 hover:bg-green-500/10 transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-xl border border-success/15 bg-success/5 hover:bg-success/10 transition-colors group"
                   >
                     <span className="text-lg flex-shrink-0">{getEventIcon(event.event_type)}</span>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold">{event.event_type}</p>
-                      <p className="text-[10px] font-mono text-green-400/70 truncate">
+                      <p className="text-[10px] font-mono text-success/70 truncate">
                         {event.blockchain_tx_hash}
                       </p>
                     </div>
-                    <ExternalLink size={12} className="text-green-400/40 group-hover:text-green-400 flex-shrink-0 transition-colors" />
+                    <ExternalLink size={12} className="text-success/40 group-hover:text-success flex-shrink-0 transition-colors" />
                   </a>
                 ))}
               </div>
@@ -619,7 +619,7 @@ export default function TraceBatch() {
                 <span className="text-xs font-mono text-muted-foreground truncate">{window.location.href}</span>
               </div>
               <Button variant="outline" size="sm" onClick={handleCopy} className="flex-shrink-0 gap-1.5">
-                {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                {copied ? <Check size={14} className="text-success" /> : <Copy size={14} />}
                 <span className="text-xs">{copied ? "Copied!" : "Copy"}</span>
               </Button>
               <Button size="sm" onClick={handleShare} className="flex-shrink-0 gap-1.5 glow-primary">

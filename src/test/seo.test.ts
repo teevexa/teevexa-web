@@ -70,7 +70,7 @@ describe("structured data", () => {
   it("builds absolute breadcrumb URLs and skips the home page", () => {
     expect(breadcrumbItems("/")).toEqual([]);
     const items = breadcrumbItems("/services/ai-agents");
-    expect(items.map((i) => i.name)).toEqual(["Home", "Services", "AI Agent Development"]);
+    expect(items.map((i) => i.name)).toEqual(["Home", "Services", "Artificial Intelligence Solutions"]);
     const ld = breadcrumbLd(items) as { itemListElement: { item: string; position: number }[] };
     expect(ld.itemListElement[2].item).toBe("https://www.teevexa.com/services/ai-agents");
     expect(ld.itemListElement.map((i) => i.position)).toEqual([1, 2, 3]);

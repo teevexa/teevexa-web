@@ -230,10 +230,6 @@ const BookConsultation = () => {
       <SEO route="/book-consultation" />
       {/* ── Hero ── */}
       <section className="relative py-28  gradient-hero network-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-          <div className="absolute bottom-1/4 left-1/3 w-60 h-60 rounded-full bg-accent/7 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
-        </div>
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Free Consultation</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-4">
@@ -356,13 +352,13 @@ const BookConsultation = () => {
                     </p>
                   )}
                   {leadCheck === "ok" && (
-                    <p className="text-xs text-green-700 dark:text-green-400 flex items-center gap-1.5">
+                    <p className="text-xs text-success flex items-center gap-1.5">
                       <CheckCircle2 size={12} /> Thanks — we have your project details.
                     </p>
                   )}
                   {leadCheck === "missing" && (
-                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2.5 text-xs space-y-1.5">
-                      <p className="text-amber-900 dark:text-amber-200">
+                    <div className="rounded-lg border border-warning/30 bg-warning/5 px-3 py-2.5 text-xs space-y-1.5">
+                      <p className="text-warning">
                         We don&apos;t have a project description from you yet — tell us about your project first so we
                         can make the most of the call.
                       </p>

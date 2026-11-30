@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays, Facebook, Globe, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { ArrowRight, CalendarDays, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/teevexa-logo.jpeg";
 
@@ -24,7 +24,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "Prototype to Production", to: "/prototype-to-production" },
       { label: "Custom Software Development", to: "/services/custom-software-development" },
       { label: "Artificial Intelligence Solutions", to: "/services/ai-agents" },
       { label: "Business Process Automation", to: "/services/business-process-automation" },
@@ -33,6 +32,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "E-Commerce & Digital Platforms", to: "/services/e-commerce-systems" },
       { label: "Enterprise & Institutional Solutions", to: "/services/enterprise-software" },
       { label: "UI/UX & Product Design", to: "/services/ui-ux-design" },
+      { label: "Application Audit & Production Readiness", to: "/prototype-to-production" },
     ],
   },
   {
@@ -99,8 +99,7 @@ const Footer = () => (
           <ul className="space-y-2.5 text-sm text-muted-foreground">
             <li><a href="mailto:hello@teevexa.com" className="inline-flex items-center gap-2 hover:text-primary transition-colors"><Mail size={15} className="text-primary" /> hello@teevexa.com</a></li>
             <li><a href="tel:+254783797132" className="inline-flex items-center gap-2 hover:text-primary transition-colors"><Phone size={15} className="text-primary" /> +254 783 797 132</a></li>
-            <li><a href="https://www.teevexa.com" className="inline-flex items-center gap-2 hover:text-primary transition-colors"><Globe size={15} className="text-primary" /> www.teevexa.com</a></li>
-            <li className="inline-flex items-start gap-2"><MapPin size={15} className="text-primary mt-0.5" /><span>Nairobi, Kenya | Serving clients globally.</span></li>
+            <li className="inline-flex items-start gap-2"><MapPin size={15} className="text-primary mt-0.5" /><span>Nairobi, Kenya · serving clients globally</span></li>
           </ul>
           <div className="flex flex-wrap gap-2">
             {socials.map((s) => (

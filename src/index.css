@@ -77,6 +77,15 @@
     --destructive: 0 84% 56%;
     --destructive-foreground: 0 0% 100%;
 
+    /* Status colours — exactly one hue per meaning, used everywhere instead of
+       ad hoc green/yellow/blue/purple literals. Success is the only new hue;
+       warning intentionally reuses the brand amber (amber already reads as
+       "caution" universally), and danger reuses --destructive. */
+    --success: 142 65% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 44%;
+    --warning-foreground: 222 47% 6%;
+
     --border: 213 20% 88%;
     --input: 213 20% 88%;
     --ring: 186 90% 26%;
@@ -121,6 +130,11 @@
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 222 47% 6%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
 
     --border: 222 25% 14%;
     --input: 222 25% 14%;
@@ -171,27 +185,21 @@
     @apply bg-card/55 backdrop-blur-xl border-border/35 shadow-none;
   }
 
-  /* ── Glows ─── */
+  /* ── Glows ───
+   * Kept subtle on purpose: a glow should read as a quiet lift on the one or
+   * two truly primary actions per page, not a neon halo on every button. */
   .glow-primary {
-    box-shadow:
-      0 0 18px hsl(186 90% 34% / 0.30),
-      0 0 50px hsl(186 90% 34% / 0.10);
+    box-shadow: 0 0 22px hsl(186 90% 34% / 0.18);
   }
   .dark .glow-primary {
-    box-shadow:
-      0 0 20px hsl(186 100% 44% / 0.38),
-      0 0 60px hsl(186 100% 44% / 0.13);
+    box-shadow: 0 0 24px hsl(186 100% 44% / 0.24);
   }
 
   .glow-accent {
-    box-shadow:
-      0 0 18px hsl(38 92% 44% / 0.30),
-      0 0 50px hsl(38 92% 44% / 0.10);
+    box-shadow: 0 0 22px hsl(38 92% 44% / 0.18);
   }
   .dark .glow-accent {
-    box-shadow:
-      0 0 20px hsl(38 92% 50% / 0.38),
-      0 0 60px hsl(38 92% 50% / 0.13);
+    box-shadow: 0 0 24px hsl(38 92% 50% / 0.24);
   }
 
   /* ── Gradient text: teal → amber ─── */
@@ -227,21 +235,17 @@
       );
   }
 
-  /* ── Ambient radial blobs ─── */
-  /* Light: stronger opacity so blobs are visible on the pale canvas */
+  /* ── Ambient radial wash ───
+   * One quiet gradient, not a cluster of glowing blobs — texture, not a focal point. */
   .network-bg {
     background-image:
-      radial-gradient(ellipse at 15% 45%, hsl(186 80% 44% / 0.14) 0%, transparent 52%),
-      radial-gradient(ellipse at 82% 18%, hsl(38  92% 50% / 0.12) 0%, transparent 52%),
-      radial-gradient(ellipse at 48% 85%, hsl(186 70% 44% / 0.09) 0%, transparent 48%),
-      radial-gradient(ellipse at 70% 60%, hsl(38  80% 55% / 0.07) 0%, transparent 44%);
+      radial-gradient(ellipse at 20% 30%, hsl(186 80% 44% / 0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 75%, hsl(38  92% 50% / 0.06) 0%, transparent 55%);
   }
   .dark .network-bg {
     background-image:
-      radial-gradient(ellipse at 15% 45%, hsl(186 100% 44% / 0.11) 0%, transparent 52%),
-      radial-gradient(ellipse at 82% 18%, hsl(38  92% 50% / 0.09) 0%, transparent 52%),
-      radial-gradient(ellipse at 48% 85%, hsl(186 100% 44% / 0.07) 0%, transparent 48%),
-      radial-gradient(ellipse at 70% 60%, hsl(38  92% 50% / 0.05) 0%, transparent 44%);
+      radial-gradient(ellipse at 20% 30%, hsl(186 100% 44% / 0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 75%, hsl(38  92% 50% / 0.05) 0%, transparent 55%);
   }
 
   /* ── Section background variants ───
@@ -348,7 +352,7 @@
 
   /* ── Animations ─── */
   .animate-float       { animation: float       6s ease-in-out infinite; }
-  .animate-pulse-glow  { animation: pulse-glow  3s ease-in-out infinite; }
+  .animate-pulse-glow  { animation: pulse-glow  5s ease-in-out infinite; }
   .animate-fade-in     { animation: fade-in     0.5s ease-out forwards; }
   .animate-slide-up    { animation: slide-up    0.5s ease-out forwards; }
 
@@ -386,8 +390,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; }
-  50%       { opacity: 1;   }
+  0%, 100% { opacity: 0.65; }
+  50%       { opacity: 1;    }
 }
 
 @keyframes fade-in {

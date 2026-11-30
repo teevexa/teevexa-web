@@ -101,7 +101,7 @@ const Auth = () => {
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary mb-3">Project Workspace</p>
             <h2 className="text-3xl xl:text-4xl font-display font-bold text-white leading-tight mb-4">
               Your projects,<br />
-              <span className="bg-gradient-to-r from-primary to-amber-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 your way.
               </span>
             </h2>

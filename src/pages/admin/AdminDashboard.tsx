@@ -16,17 +16,17 @@ import {
 const COLORS = {
   primary: "hsl(var(--primary))",
   accent: "hsl(var(--accent))",
-  green: "#22c55e",
-  yellow: "#eab308",
-  red: "#ef4444",
+  success: "hsl(var(--success))",
+  warning: "hsl(var(--warning))",
+  destructive: "hsl(var(--destructive))",
   muted: "hsl(var(--muted-foreground))",
 };
 
 const STATUS_PIE_COLORS: Record<string, string> = {
-  planning: COLORS.muted, "in-progress": COLORS.primary, review: COLORS.accent, completed: COLORS.green,
+  planning: COLORS.muted, "in-progress": COLORS.primary, review: COLORS.accent, completed: COLORS.success,
 };
 const TASK_PIE_COLORS: Record<string, string> = {
-  todo: COLORS.muted, "in-progress": COLORS.yellow, done: COLORS.green,
+  todo: COLORS.muted, "in-progress": COLORS.warning, done: COLORS.success,
 };
 
 const chartTooltipStyle = {
@@ -168,9 +168,9 @@ const AdminDashboard = () => {
     ...(isFullAdmin || isPM ? [{ label: "Total Leads", value: stats?.leads ?? "—", icon: Target, color: "text-primary" }] : []),
     { label: "Active Projects", value: stats?.projects ?? "—", icon: FolderKanban, color: "text-accent" },
     ...(isFullAdmin || isPM ? [
-      { label: "Revenue (KES)", value: stats ? `KSh ${stats.revenueByKES.toLocaleString()}` : "—", icon: TrendingUp, color: "text-green-400" },
-      ...(stats?.revenueByUSD ? [{ label: "Revenue (USD)", value: `$${stats.revenueByUSD.toLocaleString()}`, icon: TrendingUp, color: "text-emerald-400" }] : []),
-      ...Object.entries(stats?.revenueOther ?? {}).map(([code, total]) => ({ label: `Revenue (${code})`, value: formatCurrency(total as number, code), icon: TrendingUp, color: "text-emerald-400" })),
+      { label: "Revenue (KES)", value: stats ? `KSh ${stats.revenueByKES.toLocaleString()}` : "—", icon: TrendingUp, color: "text-success" },
+      ...(stats?.revenueByUSD ? [{ label: "Revenue (USD)", value: `$${stats.revenueByUSD.toLocaleString()}`, icon: TrendingUp, color: "text-success" }] : []),
+      ...Object.entries(stats?.revenueOther ?? {}).map(([code, total]) => ({ label: `Revenue (${code})`, value: formatCurrency(total as number, code), icon: TrendingUp, color: "text-success" })),
       { label: "Consultations", value: stats?.consultations ?? "—", icon: CalendarDays, color: "text-primary" },
       { label: "Invoices", value: stats?.invoices ?? "—", icon: Receipt, color: "text-accent" },
     ] : []),
@@ -237,21 +237,21 @@ const AdminDashboard = () => {
         <div className="flex flex-wrap gap-3">
           {overdueItems.tasks > 0 && (
             <button onClick={() => navigate("/admin/tasks")} className="focus:outline-none">
-              <Badge variant="outline" className="gap-1.5 border-red-500/30 text-red-400 py-1.5 px-3 hover:bg-red-500/10 cursor-pointer transition-colors">
+              <Badge variant="outline" className="gap-1.5 border-destructive/30 text-destructive py-1.5 px-3 hover:bg-destructive/10 cursor-pointer transition-colors">
                 <AlertTriangle size={14} /> {overdueItems.tasks} Overdue Tasks
               </Badge>
             </button>
           )}
           {overdueItems.milestones > 0 && (
             <button onClick={() => navigate("/admin/milestones")} className="focus:outline-none">
-              <Badge variant="outline" className="gap-1.5 border-yellow-500/30 text-yellow-400 py-1.5 px-3 hover:bg-yellow-500/10 cursor-pointer transition-colors">
+              <Badge variant="outline" className="gap-1.5 border-warning/30 text-warning py-1.5 px-3 hover:bg-warning/10 cursor-pointer transition-colors">
                 <Clock size={14} /> {overdueItems.milestones} Overdue Milestones
               </Badge>
             </button>
           )}
           {overdueItems.invoices > 0 && (
             <button onClick={() => navigate("/admin/invoices")} className="focus:outline-none">
-              <Badge variant="outline" className="gap-1.5 border-red-500/30 text-red-400 py-1.5 px-3 hover:bg-red-500/10 cursor-pointer transition-colors">
+              <Badge variant="outline" className="gap-1.5 border-destructive/30 text-destructive py-1.5 px-3 hover:bg-destructive/10 cursor-pointer transition-colors">
                 <Receipt size={14} /> {overdueItems.invoices} Overdue Invoices
               </Badge>
             </button>
@@ -280,15 +280,15 @@ const AdminDashboard = () => {
                     <Legend formatter={(val) => <span className="text-xs">{val === "kes" ? "KES" : "USD"}</span>} />
                     <defs>
                       <linearGradient id="kesGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor={COLORS.green} stopOpacity={0.3} />
-                        <stop offset="95%" stopColor={COLORS.green} stopOpacity={0} />
+                        <stop offset="5%" stopColor={COLORS.success} stopOpacity={0.3} />
+                        <stop offset="95%" stopColor={COLORS.success} stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="usdGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor={COLORS.primary} stopOpacity={0.3} />
                         <stop offset="95%" stopColor={COLORS.primary} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <Area yAxisId="kes" type="monotone" dataKey="kes" stroke={COLORS.green} fill="url(#kesGrad)" strokeWidth={2} />
+                    <Area yAxisId="kes" type="monotone" dataKey="kes" stroke={COLORS.success} fill="url(#kesGrad)" strokeWidth={2} />
                     <Area yAxisId="usd" type="monotone" dataKey="usd" stroke={COLORS.primary} fill="url(#usdGrad)" strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>

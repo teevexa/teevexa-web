@@ -107,9 +107,6 @@ const InsightDetail = () => {
       />
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-16  gradient-hero network-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-        </div>
         <div className="container mx-auto relative z-10 animate-fade-in [&>*]:max-w-3xl [&>*]:mx-auto">
           <Link
             to="/insights"

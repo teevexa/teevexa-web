@@ -16,12 +16,12 @@ interface TimelineItem {
 const statusIcon: Record<string, { icon: typeof Clock; color: string }> = {
   pending: { icon: Clock, color: "text-muted-foreground" },
   "in-progress": { icon: Clock, color: "text-primary" },
-  review: { icon: AlertCircle, color: "text-amber-400" },
-  completed: { icon: CheckCircle, color: "text-green-400" },
-  approved: { icon: CheckCircle, color: "text-green-400" },
-  done: { icon: CheckCircle, color: "text-green-400" },
+  review: { icon: AlertCircle, color: "text-warning" },
+  completed: { icon: CheckCircle, color: "text-success" },
+  approved: { icon: CheckCircle, color: "text-success" },
+  done: { icon: CheckCircle, color: "text-success" },
   todo: { icon: Clock, color: "text-muted-foreground" },
-  "in-review": { icon: AlertCircle, color: "text-amber-400" },
+  "in-review": { icon: AlertCircle, color: "text-warning" },
 };
 
 const ProjectTimeline = () => {
@@ -114,14 +114,14 @@ const ProjectTimeline = () => {
                 <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary/60 rounded-full transition-all" style={{ width: `${elapsed}%` }} />
                 {filtered.filter((i) => i.type === "milestone" && i.due_date).map((m) => {
                   const pos = Math.min(100, Math.max(0, ((new Date(m.due_date!).getTime() - start) / (end - start)) * 100));
-                  return <div key={m.id} className="absolute top-0 bottom-0 w-1 bg-amber-400 opacity-80" style={{ left: `${pos}%` }} title={m.title} />;
+                  return <div key={m.id} className="absolute top-0 bottom-0 w-1 bg-warning opacity-80" style={{ left: `${pos}%` }} title={m.title} />;
                 })}
                 <div className="absolute top-0 bottom-0 w-0.5 bg-destructive" style={{ left: `${elapsed}%` }} />
               </div>
               {/* Legend */}
               <div className="flex items-center gap-5 text-[11px] text-muted-foreground flex-wrap">
                 <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-primary" /> Progress</span>
-                <span className="flex items-center gap-1.5"><span className="w-3 h-1 bg-amber-400" /> Milestones</span>
+                <span className="flex items-center gap-1.5"><span className="w-3 h-1 bg-warning" /> Milestones</span>
                 <span className="flex items-center gap-1.5"><span className="w-0.5 h-3 bg-destructive inline-block" /> Today</span>
               </div>
             </CardContent>

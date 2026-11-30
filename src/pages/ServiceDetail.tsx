@@ -12,32 +12,16 @@ const serviceData: Record<string, {
   approach: string;
   features: string[];
 }> = {
-  "custom-software-development": {
-    title: "Custom Software Development",
-    tagline: "Bespoke applications shaped around how your organisation works.",
-    problem: "Off-the-shelf tools may not fit specialised workflows, reporting needs, or the way teams coordinate their work.",
-    gap: "Organisations need systems designed around their users, operational requirements, and existing technology landscape.",
-    approach: "We design and develop tailored applications, enterprise systems, business platforms, management systems, and portals around your requirements.",
-    features: ["Business applications and enterprise systems", "Management platforms and portals", "Requirements analysis and product planning", "User roles and access models", "Integrations with existing services", "Maintainable delivery and support planning"],
-  },
-  "business-process-automation": {
-    title: "Business Process Automation",
-    tagline: "Reduce repetitive work and connect the systems your teams use.",
-    problem: "Repeated data entry, manual approvals, and disconnected reporting can take time away from higher-value work.",
-    gap: "Automation needs to reflect how an organisation actually operates and fit the tools already in place.",
-    approach: "We map workflows and build practical automation for recurring tasks, approvals, reporting, and system integrations.",
-    features: ["Operational workflow automation", "Approval routing and notifications", "Report generation and data handling", "Integrations between business systems", "Process mapping and requirements analysis", "Monitoring and ongoing improvement planning"],
-  },
   "web-development": {
     title: "Web Development",
     tagline: "High-performance web applications engineered for scale.",
     problem: "Many businesses rely on outdated, poorly maintained websites that fail to convert visitors, support operations, or handle traffic spikes.",
     gap: "A shortage of skilled, affordable web development partners who understand both global engineering standards and local infrastructure constraints.",
     approach: "We build custom, responsive web applications using modern frameworks with security, SEO optimisation, and cloud-native architecture built in from day one.",
-    features: ["Custom CMS, WordPress & headless architecture", "WordPress themes, plugins & PHP development", "API-first & third-party integrations", "User authentication & role-based access", "Admin control panels & dashboards", "Real-time analytics integration", "SEO & Core Web Vitals optimisation", "Progressive Web App (PWA) capabilities", "Accessibility-aware interface development", "Git-based deployment & rollback workflows", "Input validation and access-control implementation", "Multi-language & internationalisation"],
+    features: ["Custom CMS, WordPress & headless architecture", "WordPress themes, plugins & PHP development", "API-first & third-party integrations", "User authentication & role-based access", "Admin control panels & dashboards", "Real-time analytics integration", "SEO & Core Web Vitals optimisation", "Progressive Web App (PWA) capabilities", "WCAG 2.2 AA accessibility compliance", "Git-based deployment & rollback workflows", "Security hardening & penetration testing", "Multi-language & internationalisation"],
   },
   "mobile-development": {
-    title: "Mobile Development",
+    title: "Mobile Application Development",
     tagline: "Cross-platform apps with native performance and offline-first reliability.",
     problem: "Mobile-first markets need reliable apps, but many businesses struggle with fragmented iOS/Android development and apps that fail in low-connectivity environments.",
     gap: "Cross-platform solutions that don't sacrifice performance, user experience, or reliability when the network drops.",
@@ -45,7 +29,7 @@ const serviceData: Record<string, {
     features: ["iOS & Android from a single codebase", "Offline-first architecture & data sync", "Push notifications", "Biometric authentication (Face/Fingerprint)", "Real-time data updates", "In-app payments & subscriptions", "App store submission & optimisation", "Crash reporting & performance monitoring"],
   },
   "e-commerce-systems": {
-    title: "E-Commerce Systems",
+    title: "E-Commerce & Digital Platforms",
     tagline: "Full-featured commerce platforms built for any market's payment landscape.",
     problem: "E-commerce adoption is accelerating globally, but businesses lack platforms that handle local payment methods, complex shipping logic, and high-traffic demand.",
     gap: "Platforms that integrate Stripe, PayPal, Pesapal, Paystack, Flutterwave, M-Pesa and other regional gateways natively — not as afterthoughts — with intelligent inventory and multi-vendor capability.",
@@ -54,35 +38,69 @@ const serviceData: Record<string, {
   },
   "enterprise-software": {
     title: "Enterprise & Institutional Solutions",
-    tagline: "Integrated systems for complex organisational operations.",
+    tagline: "Custom ERP, CRM, and automation for complex enterprises globally.",
     problem: "Enterprises are stuck with disconnected legacy systems, manual workflows, and data silos that slow decisions and compound operational costs.",
     gap: "Integrated, scalable software that unifies operations across departments without vendor lock-in or expensive licensing.",
     approach: "We design and build custom ERP, CRM, and workflow automation solutions tailored to your processes — not the other way around.",
-    features: ["Custom ERP and CRM development", "Management information systems", "Institutional portals and workflows", "Role-based access models", "Data pipelines and reporting", "Operational dashboards", "API integrations", "Connections to existing enterprise systems"],
+    features: ["Custom ERP & CRM development", "Workflow & process automation", "Role-based access control (RBAC)", "Single Sign-On (SSO/LDAP)", "Data pipelines & business intelligence", "Real-time dashboards", "API integrations (REST/GraphQL)", "GDPR, HIPAA & compliance tooling"],
   },
   "ui-ux-design": {
     title: "UI/UX & Product Design",
-    tagline: "Research-led product experiences shaped around real users.",
+    tagline: "Research-driven design that works across devices, languages, and literacy levels.",
     problem: "Poor user experience drives high churn, low adoption, and missed revenue. Most design agencies optimise for Figma awards, not for users.",
     gap: "Design teams that combine global best practices with a deep understanding of how African users actually interact with digital products.",
     approach: "We conduct real user research, build comprehensive design systems, and prototype everything in Figma — tested and approved before a line of code is written.",
-    features: ["User research and usability testing", "Product discovery and requirements", "Design systems and interface libraries", "Interactive prototyping", "Accessibility considerations in interface design", "Responsive design for different devices", "Visual language and product identity", "Developer handoff and design guidance"],
+    features: ["User research & usability testing", "Design systems in Figma", "Interactive & animated prototyping", "Accessibility (WCAG 2.2 AA compliance)", "Responsive design for all screen sizes", "Multi-language & RTL layout support", "Brand identity & visual language", "Developer handoff & style guides"],
   },
   "ai-agents": {
     title: "Artificial Intelligence Solutions",
-    tagline: "AI applications and intelligent systems developed around useful outcomes.",
-    problem: "Some applications benefit from assistance with language, classification, pattern recognition, or working with organisational knowledge.",
-    gap: "Choosing an appropriate approach means understanding the task, available data, user needs, and how the solution should fit existing systems.",
-    approach: "We develop AI-powered applications, assistants, agents, machine learning and knowledge-based systems, using techniques that fit the problem and integrating them with your existing tools where appropriate.",
+    tagline: "AI-powered applications, intelligent agents and machine learning solutions that solve real operational problems.",
+    problem: "Businesses worldwide are drowning in manual, repetitive work — processing documents, responding to customers, qualifying leads, routing requests — tasks that consume staff time but add little strategic value.",
+    gap: "Most automation tools are either too rigid (they break when anything changes) or too expensive (they rely on costly cloud AI APIs billed per use). There are very few partners who can build production-grade, intelligent systems tailored to your specific workflows.",
+    approach: "We design and build AI-powered applications, intelligent agents and knowledge-based systems, often using open-source language models that run on your own infrastructure — no per-query API costs, no data leaving your servers. Each solution is integrated directly into your existing systems via APIs and webhooks.",
     features: [
-      "AI-powered business applications",
-      "Intelligent assistants and AI agents",
-      "Machine learning solutions",
-      "Knowledge-based systems and retrieval",
-      "Intelligent data applications",
-      "Document processing and information extraction",
-      "Integration with existing services and workflows",
-      "Technology choices based on the use case",
+      "AI agents & intelligent assistants",
+      "Customer support automation (24/7, multi-channel)",
+      "Document processing & data extraction",
+      "Machine learning & intelligent data applications",
+      "Knowledge-based systems & internal search",
+      "Lead qualification & CRM enrichment",
+      "WhatsApp, email & SMS integrations",
+      "Self-hosted options — your data stays on your servers",
+    ],
+  },
+  "custom-software-development": {
+    title: "Custom Software Development",
+    tagline: "Bespoke software applications and enterprise systems engineered for your specific operational requirements.",
+    problem: "Off-the-shelf software forces businesses, organisations and government institutions to bend their own processes to fit someone else's product, or to stitch together multiple tools that were never designed to work together.",
+    gap: "Few engineering partners can take the time to actually understand an organisation's operations before writing code, and fewer still can deliver systems built to be maintained for years, not just launched and abandoned.",
+    approach: "We design and develop bespoke software applications, business platforms, management systems and portals, built around how your organisation actually operates rather than a generic template.",
+    features: [
+      "Custom business platforms & portals",
+      "Management & information systems",
+      "Internal tools & operational dashboards",
+      "Legacy system modernisation",
+      "API-first architecture & integrations",
+      "Role-based access control",
+      "Documentation & maintainable handover",
+      "Ongoing support & iteration",
+    ],
+  },
+  "business-process-automation": {
+    title: "Business Process Automation",
+    tagline: "Automate repetitive workflows, approvals and reporting so your team spends time on work that actually needs a person.",
+    problem: "Manual approvals, repeated data entry, and reporting assembled by hand every week quietly consume hours that could go toward higher-value work, and they are a common source of avoidable errors.",
+    gap: "Generic automation tools often can't reach into an organisation's actual systems, and custom automation is frequently treated as an afterthought rather than designed in from the start.",
+    approach: "We map the operational workflow first, then automate the specific steps that genuinely benefit from it, integrating directly with the systems you already use rather than replacing them.",
+    features: [
+      "Approval & workflow automation",
+      "Automated reporting & dashboards",
+      "System-to-system integrations",
+      "Document & form processing",
+      "Scheduled jobs & notifications",
+      "Audit trails for automated actions",
+      "Integration with existing enterprise systems",
+      "Measurable efficiency improvements",
     ],
   },
 };
@@ -117,10 +135,6 @@ const ServiceDetail = () => {
       <SEO route={`/services/${slug}`} />
       {/* ── Hero ── */}
       <section className="relative py-32  gradient-hero network-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-          <div className="absolute bottom-1/4 left-1/3 w-60 h-60 rounded-full bg-accent/7 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
-        </div>
         <div className="container mx-auto relative z-10 animate-fade-in">
           <Link
             to="/services"
@@ -151,8 +165,8 @@ const ServiceDetail = () => {
         <div className="container mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { num: "01", label: "The Problem",   text: service.problem,  accent: "bg-destructive/10 text-red-800 dark:text-destructive" },
-              { num: "02", label: "The Gap",        text: service.gap,      accent: "bg-accent/10 text-amber-900 dark:text-accent" },
+              { num: "01", label: "The Problem",   text: service.problem,  accent: "bg-destructive/10 text-destructive dark:text-destructive" },
+              { num: "02", label: "The Gap",        text: service.gap,      accent: "bg-accent/10 text-warning dark:text-accent" },
               { num: "03", label: "Our Approach",   text: service.approach, accent: "bg-primary/10 text-[#065e69] dark:text-primary" },
             ].map((item) => (
               <div key={item.num} className="glass rounded-2xl p-7 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
@@ -170,9 +184,9 @@ const ServiceDetail = () => {
       <section className="section-card py-24">
         <div className="container mx-auto">
           <SectionHeading label="What's Included" title="Everything You Need" description="A full-service offering — from architecture to launch and beyond." />
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-14 grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-3xl mx-auto">
             {service.features.map((f) => (
-              <div key={f} className="flex items-start gap-3 glass rounded-xl p-4 hover:border-primary/40 transition-colors">
+              <div key={f} className="flex items-start gap-3 pb-5 border-b border-border/50">
                 <CheckCircle2 className="text-primary flex-shrink-0 mt-0.5" size={16} />
                 <span className="text-sm leading-relaxed">{f}</span>
               </div>

@@ -120,9 +120,9 @@ const AdminProjectDetail = () => {
 
   const statusColor: Record<string, string> = {
     planning: "bg-muted text-muted-foreground", "in-progress": "bg-primary/20 text-primary",
-    review: "bg-accent/20 text-accent", completed: "bg-green-500/20 text-green-400",
+    review: "bg-accent/20 text-accent", completed: "bg-success/20 text-success",
     todo: "bg-muted text-muted-foreground", "in-review": "bg-accent/20 text-accent",
-    done: "bg-green-500/20 text-green-400", pending: "bg-muted text-muted-foreground",
+    done: "bg-success/20 text-success", pending: "bg-muted text-muted-foreground",
   };
 
   return (
@@ -241,7 +241,7 @@ const AdminProjectDetail = () => {
                       <TableCell className="text-sm">{userName(t.assigned_to)}</TableCell>
                       <TableCell><Badge className={
                         t.priority === "urgent" ? "bg-destructive/20 text-destructive" :
-                        t.priority === "high" ? "bg-orange-500/20 text-orange-400" :
+                        t.priority === "high" ? "bg-warning/20 text-warning" :
                         "bg-muted text-muted-foreground"
                       }>{t.priority}</Badge></TableCell>
                       <TableCell><Badge className={statusColor[t.status] || ""}>{t.status}</Badge></TableCell>

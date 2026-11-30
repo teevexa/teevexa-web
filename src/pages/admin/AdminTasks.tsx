@@ -29,12 +29,12 @@ const statusColor: Record<string, string> = {
   todo: "bg-muted text-muted-foreground",
   "in-progress": "bg-primary/20 text-primary",
   "in-review": "bg-accent/20 text-accent",
-  done: "bg-green-500/20 text-green-400",
+  done: "bg-success/20 text-success",
 };
 const priorityColor: Record<string, string> = {
   low: "bg-muted text-muted-foreground",
-  medium: "bg-blue-500/20 text-blue-400",
-  high: "bg-orange-500/20 text-orange-400",
+  medium: "bg-warning/10 text-warning/80",
+  high: "bg-warning/20 text-warning",
   urgent: "bg-destructive/20 text-destructive",
 };
 
@@ -155,7 +155,7 @@ const AdminTasks = () => {
           <p className="text-2xl font-bold text-primary">{inProgress}</p><p className="text-xs text-muted-foreground">In Progress</p>
         </CardContent></Card>
         <Card className="glass"><CardContent className="pt-4 text-center">
-          <p className="text-2xl font-bold text-green-400">{done}</p><p className="text-xs text-muted-foreground">Completed</p>
+          <p className="text-2xl font-bold text-success">{done}</p><p className="text-xs text-muted-foreground">Completed</p>
         </CardContent></Card>
         <Card className="glass"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold text-destructive">{overdue}</p><p className="text-xs text-muted-foreground">Overdue</p>

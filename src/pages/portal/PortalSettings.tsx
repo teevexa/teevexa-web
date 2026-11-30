@@ -11,14 +11,14 @@ import NotificationPreferences from "@/components/NotificationPreferences";
 function passwordStrength(pw: string): { label: string; color: string; width: string } {
   if (pw.length === 0) return { label: "", color: "", width: "0%" };
   if (pw.length < 6) return { label: "Too short", color: "bg-destructive", width: "25%" };
-  if (pw.length < 8) return { label: "Weak", color: "bg-orange-500", width: "40%" };
+  if (pw.length < 8) return { label: "Weak", color: "bg-warning", width: "40%" };
   const hasUpper = /[A-Z]/.test(pw);
   const hasNum = /[0-9]/.test(pw);
   const hasSpecial = /[^a-zA-Z0-9]/.test(pw);
   const score = [hasUpper, hasNum, hasSpecial].filter(Boolean).length;
-  if (score === 0) return { label: "Fair", color: "bg-yellow-500", width: "55%" };
+  if (score === 0) return { label: "Fair", color: "bg-warning", width: "55%" };
   if (score === 1) return { label: "Good", color: "bg-primary", width: "75%" };
-  return { label: "Strong", color: "bg-green-500", width: "100%" };
+  return { label: "Strong", color: "bg-success", width: "100%" };
 }
 
 const PortalSettings = () => {
@@ -115,7 +115,7 @@ const PortalSettings = () => {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             Profile
-            {isDirty && <span className="text-xs text-amber-400 font-normal">Unsaved changes</span>}
+            {isDirty && <span className="text-xs text-warning font-normal">Unsaved changes</span>}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">

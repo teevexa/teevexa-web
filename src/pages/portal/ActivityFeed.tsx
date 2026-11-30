@@ -18,10 +18,10 @@ interface ActivityItem {
 }
 
 const typeConfig: Record<string, { icon: typeof Activity; color: string; label: string }> = {
-  message: { icon: MessageSquare, color: "text-blue-400", label: "Message" },
-  file: { icon: FileUp, color: "text-emerald-400", label: "File Upload" },
-  milestone: { icon: CheckCircle, color: "text-amber-400", label: "Milestone" },
-  task: { icon: Clock, color: "text-purple-400", label: "Task" },
+  message: { icon: MessageSquare, color: "text-muted-foreground", label: "Message" },
+  file: { icon: FileUp, color: "text-success", label: "File Upload" },
+  milestone: { icon: CheckCircle, color: "text-warning", label: "Milestone" },
+  task: { icon: Clock, color: "text-muted-foreground", label: "Task" },
   project: { icon: FolderKanban, color: "text-primary", label: "Project" },
 };
 

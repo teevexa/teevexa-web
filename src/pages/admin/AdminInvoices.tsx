@@ -21,8 +21,8 @@ interface Invoice {
 }
 
 const statusStyle: Record<string, string> = {
-  pending: "bg-yellow-500/20 text-yellow-400",
-  paid: "bg-green-500/20 text-green-400",
+  pending: "bg-warning/20 text-warning",
+  paid: "bg-success/20 text-success",
   overdue: "bg-destructive/20 text-destructive",
 };
 
@@ -134,7 +134,7 @@ const AdminInvoices = () => {
                   <TableCell>
                     <div className="flex gap-1 flex-wrap">
                       {inv.status !== "paid" && (
-                        <Button size="sm" variant="ghost" className="text-green-400 hover:text-green-300 hover:bg-green-500/10 text-xs gap-1"
+                        <Button size="sm" variant="ghost" className="text-success hover:text-success hover:bg-success/10 text-xs gap-1"
                           onClick={() => updateStatus(inv, "paid")}>
                           <CheckCircle size={12} /> Paid
                         </Button>
@@ -146,7 +146,7 @@ const AdminInvoices = () => {
                         </Button>
                       )}
                       {inv.status !== "pending" && inv.status !== "paid" && (
-                        <Button size="sm" variant="ghost" className="text-yellow-400 hover:bg-yellow-500/10 text-xs gap-1"
+                        <Button size="sm" variant="ghost" className="text-warning hover:bg-warning/10 text-xs gap-1"
                           onClick={() => updateStatus(inv, "pending")}>
                           <Clock size={12} /> Pending
                         </Button>

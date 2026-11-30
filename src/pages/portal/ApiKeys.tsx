@@ -146,23 +146,23 @@ export default function ApiKeys() {
 
       {/* Newly created key — show once */}
       {createdKey && (
-        <Card className="glass border-green-500/30 bg-green-500/5">
+        <Card className="glass border-success/30 bg-success/5">
           <CardContent className="pt-5">
             <div className="flex items-start gap-3 mb-3">
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-green-400 mb-1">API Key Created</p>
+                <p className="text-sm font-semibold text-success mb-1">API Key Created</p>
                 <p className="text-xs text-muted-foreground">
                   Copy this key now — it will not be shown again.
                 </p>
               </div>
-              <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
+              <AlertTriangle size={18} className="text-warning shrink-0 mt-0.5" />
             </div>
             <div className="flex gap-2">
-              <code className="flex-1 px-3 py-2 bg-muted/30 border border-border rounded-lg text-xs font-mono text-green-300 truncate">
+              <code className="flex-1 px-3 py-2 bg-muted/30 border border-border rounded-lg text-xs font-mono text-success truncate">
                 {createdKey}
               </code>
               <Button variant="outline" size="sm" onClick={handleCopyKey} className="gap-1.5 shrink-0">
-                {copiedKey ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                {copiedKey ? <Check size={14} className="text-success" /> : <Copy size={14} />}
                 {copiedKey ? "Copied!" : "Copy"}
               </Button>
             </div>
@@ -244,9 +244,9 @@ export default function ApiKeys() {
                     <div className="flex items-center gap-2 mb-0.5">
                       <span className="text-sm font-medium">{key.name}</span>
                       {key.revoked ? (
-                        <Badge className="bg-red-500/20 text-red-400 text-[10px]">Revoked</Badge>
+                        <Badge className="bg-destructive/20 text-destructive text-[10px]">Revoked</Badge>
                       ) : (
-                        <Badge className="bg-green-500/20 text-green-400 text-[10px]">Active</Badge>
+                        <Badge className="bg-success/20 text-success text-[10px]">Active</Badge>
                       )}
                     </div>
                     <div className="flex items-center gap-3 flex-wrap">

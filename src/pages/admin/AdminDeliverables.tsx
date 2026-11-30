@@ -22,7 +22,7 @@ interface Project { id: string; title: string; user_id: string; }
 
 const statusColor: Record<string, string> = {
   pending: "bg-accent/20 text-accent",
-  approved: "bg-green-500/20 text-green-400",
+  approved: "bg-success/20 text-success",
   rejected: "bg-destructive/20 text-destructive",
 };
 
@@ -189,7 +189,7 @@ const AdminDeliverables = () => {
                   <TableCell>
                     {d.status === "pending" && (
                       <div className="flex gap-1">
-                        <Button size="sm" variant="ghost" className="text-green-400 hover:bg-green-500/10 text-xs gap-1 h-7"
+                        <Button size="sm" variant="ghost" className="text-success hover:bg-success/10 text-xs gap-1 h-7"
                           onClick={() => updateStatus(d, "approved")} disabled={actionLoading === d.id}>
                           <CheckCircle size={12} /> Approve
                         </Button>

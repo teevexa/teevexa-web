@@ -27,8 +27,8 @@ interface Proposal {
 const STATUS_STYLES: Record<ProposalStatus, string> = {
   draft: "bg-muted text-muted-foreground",
   sent: "bg-primary/20 text-primary",
-  approved: "bg-green-500/20 text-green-400",
-  rejected: "bg-red-500/20 text-red-400",
+  approved: "bg-success/20 text-success",
+  rejected: "bg-destructive/20 text-destructive",
 };
 
 const STATUS_ICONS: Record<ProposalStatus, React.ReactNode> = {
@@ -175,7 +175,7 @@ const Proposals = () => {
               <DialogFooter className="mt-4 flex gap-2">
                 <Button
                   variant="outline"
-                  className="flex-1 border-red-500/30 text-red-400 hover:bg-red-500/10"
+                  className="flex-1 border-destructive/30 text-destructive hover:bg-destructive/10"
                   disabled={respondMutation.isPending}
                   onClick={() => { setResponding("rejected"); respondMutation.mutate("rejected"); }}
                 >

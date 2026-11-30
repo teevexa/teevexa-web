@@ -41,8 +41,8 @@ interface ClientUser {
 const STATUS_STYLES: Record<ProposalStatus, string> = {
   draft: "bg-muted text-muted-foreground",
   sent: "bg-primary/20 text-primary",
-  approved: "bg-green-500/20 text-green-400",
-  rejected: "bg-red-500/20 text-red-400",
+  approved: "bg-success/20 text-success",
+  rejected: "bg-destructive/20 text-destructive",
 };
 
 const NO_PROJECT = "__none__";

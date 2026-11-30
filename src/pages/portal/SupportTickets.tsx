@@ -22,13 +22,13 @@ interface Reply { id: string; content: string; sender_id: string; created_at: st
 const statusColor: Record<string, string> = {
   open: "bg-accent/20 text-accent",
   "in-progress": "bg-primary/20 text-primary",
-  resolved: "bg-green-500/20 text-green-400",
+  resolved: "bg-success/20 text-success",
   closed: "bg-muted text-muted-foreground",
 };
 const priorityColor: Record<string, string> = {
   low: "bg-muted text-muted-foreground",
-  medium: "bg-yellow-500/20 text-yellow-400",
-  high: "bg-orange-500/20 text-orange-400",
+  medium: "bg-warning/20 text-warning",
+  high: "bg-warning/20 text-warning",
   urgent: "bg-destructive/20 text-destructive",
 };
 

@@ -21,7 +21,7 @@ interface Deliverable {
 
 const statusConfig: Record<string, { color: string; icon: typeof Clock }> = {
   pending: { color: "bg-muted text-muted-foreground", icon: Clock },
-  approved: { color: "bg-green-500/20 text-green-400", icon: CheckCircle },
+  approved: { color: "bg-success/20 text-success", icon: CheckCircle },
   rejected: { color: "bg-destructive/20 text-destructive", icon: XCircle },
   revision: { color: "bg-accent/20 text-accent", icon: Clock },
 };
@@ -176,7 +176,7 @@ const Deliverables = () => {
                   <Card key={d.id} className="glass">
                     <CardContent className="py-4 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3 min-w-0">
-                        <Icon size={18} className={d.status === "approved" ? "text-green-400 shrink-0" : "text-destructive shrink-0"} />
+                        <Icon size={18} className={d.status === "approved" ? "text-success shrink-0" : "text-destructive shrink-0"} />
                         <div className="min-w-0">
                           <p className="font-medium truncate">{d.title}</p>
                           <p className="text-xs text-muted-foreground">{d.project_title}</p>

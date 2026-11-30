@@ -34,9 +34,9 @@ interface Booking {
 
 const STATUS_STYLES: Record<BookingStatus, string> = {
   upcoming:  "bg-primary/20 text-primary",
-  completed: "bg-green-500/20 text-green-400",
-  no_show:   "bg-yellow-500/20 text-yellow-400",
-  cancelled: "bg-red-500/20 text-red-400",
+  completed: "bg-success/20 text-success",
+  no_show:   "bg-warning/20 text-warning",
+  cancelled: "bg-destructive/20 text-destructive",
 };
 
 const STATUS_LABELS: Record<BookingStatus, string> = {
@@ -317,7 +317,7 @@ const Consultations = () => {
                   <Button
                     size="sm"
                     variant={selected.status === "completed" ? "default" : "outline"}
-                    className={selected.status === "completed" ? "bg-green-600 hover:bg-green-700 border-0" : "border-green-500/30 text-green-400 hover:bg-green-500/10"}
+                    className={selected.status === "completed" ? "bg-success hover:bg-success border-0" : "border-success/30 text-success hover:bg-success/10"}
                     disabled={updatingStatus || selected.status === "completed"}
                     onClick={() => updateStatus(selected, "completed")}
                   >
@@ -326,7 +326,7 @@ const Consultations = () => {
                   <Button
                     size="sm"
                     variant="outline"
-                    className={selected.status === "no_show" ? "border-yellow-500 bg-yellow-500/10 text-yellow-400" : "border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10"}
+                    className={selected.status === "no_show" ? "border-warning bg-warning/10 text-warning" : "border-warning/30 text-warning hover:bg-warning/10"}
                     disabled={updatingStatus || selected.status === "no_show"}
                     onClick={() => updateStatus(selected, "no_show")}
                   >
@@ -335,7 +335,7 @@ const Consultations = () => {
                   <Button
                     size="sm"
                     variant="outline"
-                    className={selected.status === "cancelled" ? "border-red-500 bg-red-500/10 text-red-400" : "border-red-500/30 text-red-400 hover:bg-red-500/10"}
+                    className={selected.status === "cancelled" ? "border-destructive bg-destructive/10 text-destructive" : "border-destructive/30 text-destructive hover:bg-destructive/10"}
                     disabled={updatingStatus || selected.status === "cancelled"}
                     onClick={() => updateStatus(selected, "cancelled")}
                   >
@@ -366,7 +366,7 @@ const Consultations = () => {
                 </div>
 
                 {leadCreated === selected.id ? (
-                  <div className="flex items-center gap-2 text-green-400 text-sm bg-green-500/10 rounded-lg px-3 py-2">
+                  <div className="flex items-center gap-2 text-success text-sm bg-success/10 rounded-lg px-3 py-2">
                     <CheckCircle2 size={15} />
                     Lead created. Find {selected.full_name} in the <a href="/admin/leads" className="underline ml-1">Leads page</a>.
                   </div>

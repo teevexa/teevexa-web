@@ -11,7 +11,17 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://www.teevexa.com/services/custom-software-development</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://www.teevexa.com/services/ai-agents</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/services/business-process-automation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -43,7 +53,7 @@
   <url>
     <loc>https://www.teevexa.com/prototype-to-production</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://www.teevexa.com/start-project</loc>

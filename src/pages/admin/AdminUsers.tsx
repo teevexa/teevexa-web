@@ -90,7 +90,7 @@ const AdminUsers = () => {
     super_admin: "bg-destructive/20 text-destructive",
     admin: "bg-primary/20 text-primary",
     project_manager: "bg-accent/20 text-accent",
-    developer: "bg-green-500/20 text-green-400",
+    developer: "bg-success/20 text-success",
     client: "bg-muted text-muted-foreground",
   };
 

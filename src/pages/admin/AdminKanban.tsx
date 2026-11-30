@@ -25,7 +25,7 @@ const columns = [
   { id: "todo", label: "To Do", color: "bg-muted" },
   { id: "in-progress", label: "In Progress", color: "bg-primary/20" },
   { id: "in-review", label: "In Review", color: "bg-accent/20" },
-  { id: "done", label: "Done", color: "bg-green-500/20" },
+  { id: "done", label: "Done", color: "bg-success/20" },
 ];
 const priorityBorder: Record<string, string> = {
   urgent: "border-l-destructive", high: "border-l-orange-500",

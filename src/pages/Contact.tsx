@@ -71,10 +71,6 @@ const Contact = () => {
 
       {/* ── Hero ── */}
       <section className="relative py-32  gradient-hero network-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-          <div className="absolute bottom-1/4 left-1/3 w-60 h-60 rounded-full bg-accent/7 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
-        </div>
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Get in Touch</span>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
@@ -95,25 +91,25 @@ const Contact = () => {
       </section>
 
       {/* ── Quick Actions ── */}
-      <section className="section-teal py-14">
+      <section className="section-teal py-10">
         <div className="container mx-auto">
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="flex flex-col sm:flex-row sm:divide-x divide-border/50 rounded-2xl border border-border/50 bg-background overflow-hidden">
             {[
-              { icon: MessageSquare, title: "Send a Message", desc: "General enquiries & questions", link: "#contact-form", cta: "Fill the form below" },
-              { icon: CalendarDays,  title: "Book a Call",    desc: "20-min free consultation",     link: "/book-consultation", cta: "Pick a time slot" },
-              { icon: Zap,           title: "Start a Project",desc: "Tell us about your build",      link: "/start-project",     cta: "Submit your brief" },
+              { icon: MessageSquare, title: "Send a Message", desc: "General enquiries & questions", link: "#contact-form" },
+              { icon: CalendarDays,  title: "Book a Call",    desc: "20-min free consultation",     link: "/book-consultation" },
+              { icon: Zap,           title: "Start a Project",desc: "Tell us about your build",      link: "/start-project" },
             ].map((action) => (
               <ActionLink
                 key={action.title}
                 href={action.link}
-                className="glass rounded-2xl p-6 hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group block"
+                className="flex-1 flex items-center gap-4 p-5 hover:bg-primary/[0.03] transition-colors group"
               >
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <action.icon className="text-primary" size={22} />
-                </div>
-                <h2 className="font-display font-bold mb-1">{action.title}</h2>
-                <p className="text-xs text-muted-foreground mb-3">{action.desc}</p>
-                <span className="text-xs font-semibold text-primary group-hover:underline">{action.cta} →</span>
+                <action.icon className="text-primary shrink-0" size={20} />
+                <span>
+                  <span className="font-display font-bold text-sm block">{action.title}</span>
+                  <span className="text-xs text-muted-foreground">{action.desc}</span>
+                </span>
+                <ArrowRight size={14} className="ml-auto text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
               </ActionLink>
             ))}
           </div>

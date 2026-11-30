@@ -93,10 +93,6 @@ const TeevexaField = () => (
 
     {/* ── Hero ── */}
     <section className="relative min-h-[80vh] flex items-center justify-center gradient-hero network-bg overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-1/4 right-1/3 w-80 h-80 rounded-full bg-accent/7 blur-3xl animate-pulse-glow" style={{ animationDelay: "1.5s" }} />
-      </div>
       <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />

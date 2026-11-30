@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { QrCode, Search, Shield } from "lucide-react";
+import { Link2, MapPin, FileSearch, QrCode, Search, Shield } from "lucide-react";
 
 export default function VerifyBatch() {
   const [batchId, setBatchId] = useState("");
@@ -56,18 +56,18 @@ export default function VerifyBatch() {
                 Verify
               </Button>
             </div>
-            {error && <p className="text-red-400 text-xs mt-2">{error}</p>}
+            {error && <p className="text-destructive text-xs mt-2">{error}</p>}
           </div>
 
           {/* Trust pillars */}
           <div className="grid grid-cols-3 gap-3 mb-8">
             {[
-              { icon: "⛓️", label: "Blockchain Anchored", desc: "Tamper-proof records on Polygon" },
-              { icon: "📍", label: "GPS Verified", desc: "Location-tracked at every step" },
-              { icon: "🔍", label: "Audit Ready", desc: "Full chain of custody" },
+              { icon: Link2, label: "Blockchain Anchored", desc: "Tamper-proof records on Polygon" },
+              { icon: MapPin, label: "GPS Verified", desc: "Location-tracked at every step" },
+              { icon: FileSearch, label: "Audit Ready", desc: "Full chain of custody" },
             ].map((item) => (
               <div key={item.label} className="glass rounded-xl p-3.5 border border-white/6 text-center">
-                <div className="text-2xl mb-1.5">{item.icon}</div>
+                <item.icon size={18} className="text-primary mx-auto mb-1.5" />
                 <p className="text-[11px] font-semibold leading-tight">{item.label}</p>
                 <p className="text-[9px] text-muted-foreground leading-tight mt-1">{item.desc}</p>
               </div>

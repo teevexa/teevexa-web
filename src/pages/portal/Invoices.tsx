@@ -14,8 +14,8 @@ interface Invoice {
 }
 
 const statusStyle: Record<string, string> = {
-  pending: "bg-yellow-500/20 text-yellow-400",
-  paid: "bg-green-500/20 text-green-400",
+  pending: "bg-warning/20 text-warning",
+  paid: "bg-success/20 text-success",
   overdue: "bg-destructive/20 text-destructive",
   sent: "bg-primary/20 text-primary",
 };
@@ -62,8 +62,8 @@ const Invoices = () => {
 
       {/* Outstanding summary bar */}
       {!isLoading && unpaid.length > 0 && (
-        <div className="glass rounded-xl px-5 py-4 flex flex-wrap items-center gap-4 border-amber-500/20 border">
-          <AlertCircle size={18} className="text-amber-400 shrink-0" />
+        <div className="glass rounded-xl px-5 py-4 flex flex-wrap items-center gap-4 border-warning/20 border">
+          <AlertCircle size={18} className="text-warning shrink-0" />
           <div className="flex-1">
             <p className="text-sm font-medium">Outstanding balance</p>
             <p className="text-xs text-muted-foreground">
@@ -72,7 +72,7 @@ const Invoices = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             {Object.entries(totalUnpaidByCurrency).map(([currency, total]) => (
-              <span key={currency} className="text-base font-display font-bold text-amber-400">
+              <span key={currency} className="text-base font-display font-bold text-warning">
                 {formatCurrency(total, currency)}
               </span>
             ))}
@@ -108,7 +108,7 @@ const Invoices = () => {
                           · Due {new Date(inv.due_date).toLocaleDateString()}
                         </span>
                       )}
-                      {inv.paid_at && <span className="text-green-400 ml-2">· Paid {new Date(inv.paid_at).toLocaleDateString()}</span>}
+                      {inv.paid_at && <span className="text-success ml-2">· Paid {new Date(inv.paid_at).toLocaleDateString()}</span>}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
