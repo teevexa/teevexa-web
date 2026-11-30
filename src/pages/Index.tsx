@@ -12,8 +12,7 @@ import {
 
 const stats = [
   { value: "2026", label: "Founded" },
-  { value: "4", label: "Products Built" },
-  { value: "2", label: "Apps Live on Google Play" },
+  { value: "Live", label: "Products" },
   { value: "24h", label: "Quote Turnaround" },
 ];
 
@@ -161,7 +160,7 @@ const Index = () => (
     {/* ── Stats bar ── */}
     <section className="section-teal py-16">
       <div className="container mx-auto">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-3xl mx-auto text-center">
+        <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto text-center">
           {stats.map((s) => (
             <div key={s.label}>
               <p className="text-4xl lg:text-5xl font-display font-bold gradient-text">{s.value}</p>
