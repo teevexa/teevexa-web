@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
 import SEO from "@/components/SEO";
 import {
-  Globe, Smartphone, ShoppingCart, Building2, Palette, BrainCircuit,
-  Shield, Layers, MapPin, Wheat, Ship, Heart, Store,
-  ArrowRight, ChevronDown, CheckCircle2, Zap, TrendingUp,
-  MessageSquare, Server, QrCode, Landmark, HeartPulse, Rocket, ShieldAlert,
+  Globe, Smartphone, ShoppingCart, Building2, Palette, BrainCircuit, Code2,
+  ShieldCheck, Layers, MapPin, Wheat, Ship, Heart, Store,
+  ArrowRight, ChevronDown, CheckCircle2, TrendingUp,
+  MessageSquare, QrCode, Landmark, HeartPulse, Rocket, ShieldAlert, Users, Lightbulb,
 } from "lucide-react";
 
 const stats = [
@@ -17,12 +17,14 @@ const stats = [
 ];
 
 const services = [
-  { icon: BrainCircuit, title: "AI Agent Development",  bullets: ["Fully autonomous, multi-step agents", "Open-source models - no per-query fees", "On-premise or cloud deployment"],     path: "/services/ai-agents" },
-  { icon: Globe,        title: "Web Development",       bullets: ["Custom CMS & portals", "API integrations", "SEO-first architecture"],                                               path: "/services/web-development" },
-  { icon: Smartphone,   title: "Mobile Development",    bullets: ["Cross-platform (iOS & Android)", "Offline-first capabilities", "Push notifications"],                               path: "/services/mobile-development" },
-  { icon: ShoppingCart, title: "E-Commerce Systems",    bullets: ["Stripe, PayPal & local payments", "Inventory & multi-vendor", "Analytics dashboards"],                               path: "/services/e-commerce-systems" },
-  { icon: Building2,    title: "Enterprise Software",   bullets: ["ERP & CRM platforms", "Workflow automation", "Real-time data pipelines"],                                          path: "/services/enterprise-software" },
-  { icon: Palette,      title: "UI/UX Design",          bullets: ["User research & testing", "Design systems", "Interactive prototypes"],                                             path: "/services/ui-ux-design" },
+  { icon: Code2,        title: "Custom Software Development", desc: "Bespoke applications, enterprise systems, business platforms, management systems and portals built around your operational requirements.", path: "/services/custom-software-development" },
+  { icon: BrainCircuit, title: "Artificial Intelligence Solutions", desc: "AI-powered applications, intelligent assistants, AI agents, machine learning and knowledge-based systems.", path: "/services/ai-agents" },
+  { icon: Layers,       title: "Business Process Automation", desc: "Automate repetitive processes, workflows, approvals, reporting and system integrations to improve efficiency.", path: "/services/business-process-automation" },
+  { icon: Globe,        title: "Web Development", desc: "Corporate websites, web applications, content management systems, customer portals and digital platforms.", path: "/services/web-development" },
+  { icon: Smartphone,   title: "Mobile Application Development", desc: "Android, iOS and cross-platform applications, including offline-first experiences integrated with backend services.", path: "/services/mobile-development" },
+  { icon: ShoppingCart, title: "E-Commerce & Digital Platforms", desc: "Online marketplaces, commerce systems, payment integrations and transaction management solutions.", path: "/services/e-commerce-systems" },
+  { icon: Building2,    title: "Enterprise & Institutional Solutions", desc: "ERP, CRM, management information systems, institutional portals and integrated workflow platforms.", path: "/services/enterprise-software" },
+  { icon: Palette,      title: "UI/UX & Product Design", desc: "User research, product discovery, interface design, prototyping, design systems and experience optimisation.", path: "/services/ui-ux-design" },
 ];
 
 const products = [
@@ -30,6 +32,7 @@ const products = [
     icon: QrCode,
     title: "Teevexa Trace",
     type: "Live on Google Play",
+    openSource: false,
     typeColor: "bg-primary/15 text-[#065e69] dark:text-primary",
     tagline: "Supply chain traceability for producers that need to prove origin, quality, and compliance to global buyers.",
     bullets: [
@@ -45,6 +48,7 @@ const products = [
     icon: Smartphone,
     title: "Teevexa Field",
     type: "Live on Google Play",
+    openSource: false,
     typeColor: "bg-accent/15 text-amber-900 dark:text-accent",
     tagline: "The offline-first mobile companion for supply chain field agents - works anywhere.",
     bullets: [
@@ -60,6 +64,7 @@ const products = [
     icon: MessageSquare,
     title: "TeeDesk",
     type: "Open source",
+    openSource: true,
     typeColor: "bg-green-500/15 text-green-800 dark:text-green-400",
     tagline: "AI-powered customer support platform: chat widget, admin dashboard, knowledge base, ticket triage and WhatsApp.",
     bullets: [
@@ -75,6 +80,7 @@ const products = [
     icon: ShieldAlert,
     title: "CyberGuard AI",
     type: "Open source",
+    openSource: true,
     typeColor: "bg-green-500/15 text-green-800 dark:text-green-400",
     tagline: "AI-enhanced threat detection for teams too small for an enterprise SIEM.",
     bullets: [
@@ -102,12 +108,12 @@ const industries = [
 ];
 
 const whyUs = [
-  { icon: BrainCircuit, title: "AI-Native",            desc: "We build with AI at the core - not bolted on. From AI agents to AI-powered products, intelligence is built into everything we ship." },
-  { icon: MapPin,       title: "Market-Fluent",        desc: "We engineer for real-world infrastructure - intermittent connectivity, local payment rails, multi-currency, and regional compliance. What we learned building for demanding markets, we apply everywhere." },
-  { icon: Layers,       title: "Scalable Architecture", desc: "Cloud-native designs that scale from 100 to 1,000,000 users without rearchitecting." },
-  { icon: Shield,       title: "Secure by Default",     desc: "Enterprise-grade security: end-to-end encryption, role-based access, and penetration-tested before every release." },
-  { icon: Server,       title: "Self-Hosted Options",   desc: "Where data sovereignty matters, we offer self-hosted deployments. Your data stays on your servers - full stop." },
-  { icon: Zap,          title: "Fast Delivery",         desc: "Agile sprints with bi-weekly demos mean you see working software from week one, not month three." },
+  { icon: Code2,        title: "Engineering Excellence", desc: "We apply sound engineering principles, modern development practices and rigorous quality standards to deliver dependable, maintainable technology solutions." },
+  { icon: Users,        title: "Client-Centred Solutions", desc: "We understand each client's objectives, challenges and operational requirements before designing solutions that address their actual needs." },
+  { icon: Layers,       title: "Scalable Technology", desc: "We develop systems designed to accommodate growing users, increasing workloads, expanding operations and evolving organisational needs." },
+  { icon: ShieldCheck,  title: "Security & Reliability", desc: "We prioritise secure architecture, data protection, access controls, system reliability and responsible technology implementation." },
+  { icon: Lightbulb,    title: "Innovation & Intelligence", desc: "We leverage modern technologies, artificial intelligence and intelligent automation where they provide meaningful value and improve outcomes." },
+  { icon: Rocket,       title: "End-to-End Delivery", desc: "From consultation and requirements analysis to design, development, deployment, integration and ongoing support, we help clients throughout the technology lifecycle." },
 ];
 
 const Index = () => (
@@ -125,17 +131,16 @@ const Index = () => (
       <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-8">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary">Tech Evolution for Exceptional Applications</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-primary">TEEVEXA | TECH EVOLUTION FOR EXCEPTIONAL APPLICATIONS</span>
         </div>
 
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold leading-[1.05] tracking-tight">
-          Building Digital<br />
-          Infrastructure for{" "}
-          <span className="gradient-text">Ambitious Businesses</span>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.05] tracking-tight max-w-5xl mx-auto">
+          Engineering Technology That{" "}
+          <span className="gradient-text">Moves Organisations Forward.</span>
         </h1>
 
         <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          An AI-native product engineering team. We build custom software and AI agents, take AI-built prototypes to production, and ship our own apps - with the payments, security and offline resilience real businesses need.
+          We design, develop and deliver custom software, AI solutions and automation systems that help businesses, organisations and government institutions work smarter, operate efficiently and deliver more.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -143,7 +148,7 @@ const Index = () => (
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
           <Button variant="outline" size="lg" className="text-base font-semibold h-14 px-10 rounded-xl border-2 border-border/60 hover:border-primary/60 hover:bg-primary/5" asChild>
-            <Link to="/book-consultation">Book a Free Consultation</Link>
+            <Link to="/portfolio">Explore Our Work</Link>
           </Button>
         </div>
 
@@ -185,12 +190,12 @@ const Index = () => (
         <div className="glass rounded-3xl p-8 md:p-12 border-2 border-primary/30 grid md:grid-cols-5 gap-8 items-center">
           <div className="md:col-span-3">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary mb-3"><Rocket size={14} /> Prototype to production</span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight mb-4">Built it with AI? Let&apos;s take it to production.</h2>
+            <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight mb-4">Existing software, ready for what&apos;s next.</h2>
             <p className="text-muted-foreground leading-relaxed mb-5">
-              AI builders get you a working demo fast. We add what real users need: security hardening, live payments (Stripe, PayPal, Pesapal, M-Pesa and more), deployment, monitoring and 30 days of support.
+              We audit, improve, secure, integrate, deploy and maintain existing applications—whatever tools or technologies were used to build them.
             </p>
             <ul className="space-y-2 mb-6 text-sm text-muted-foreground">
-              {["Code & security audit", "Payments & integrations (Stripe, PayPal, Pesapal, M-Pesa…) wired to live accounts", "Production deployment, backups & monitoring"].map((b) => (
+              {["Application and architecture review", "Payments and integrations for your requirements", "Deployment, operational readiness and ongoing support"].map((b) => (
                 <li key={b} className="flex items-center gap-2"><CheckCircle2 size={14} className="text-primary shrink-0" />{b}</li>
               ))}
             </ul>
@@ -212,8 +217,8 @@ const Index = () => (
       <div className="container mx-auto">
         <SectionHeading
           label="What We Build"
-          title="End-to-End Digital Solutions"
-          description="From product conception to global deployment - we engineer technology that solves real business problems."
+          title="Technology Solutions for Real-World Needs"
+          description="Software, intelligent applications and automation shaped around how businesses, organisations and institutions work."
         />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s) => (
@@ -226,14 +231,7 @@ const Index = () => (
                 <s.icon className="text-primary group-hover:scale-110 transition-transform" size={24} />
               </div>
               <h3 className="font-display font-bold text-lg mb-3">{s.title}</h3>
-              <ul className="space-y-1.5 text-sm text-muted-foreground mb-5">
-                {s.bullets.map((b) => (
-                  <li key={b} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">{s.desc}</p>
               <span className="inline-flex items-center text-sm font-semibold text-primary group-hover:gap-2 gap-1 transition-all">
                 Explore Service<span className="sr-only">: {s.title}</span> <ArrowRight size={14} />
               </span>
@@ -252,12 +250,19 @@ const Index = () => (
     <section className="section-card py-24">
       <div className="container mx-auto">
         <SectionHeading
-          label="Our Products"
+          label="Products & Open Source"
           title="Products and Open-Source Projects"
-          description="Beyond client work, we build our own products and open-source tools - solving real problems and giving back to developers."
+          description="Teevexa-owned products and open-source projects are presented separately from commissioned client work."
         />
-        <div className="mt-14 grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {products.map((p) => {
+        <div className="mt-14 max-w-5xl mx-auto space-y-12">
+          {[
+            { title: "Teevexa-Owned Products", items: products.filter((p) => !p.openSource) },
+            { title: "Open-Source Projects", items: products.filter((p) => p.openSource) },
+          ].map((group) => (
+            <div key={group.title}>
+              <h3 className="font-display font-bold text-xl mb-5">{group.title}</h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                {group.items.map((p) => {
             const inner = (
               <>
                 <div className="flex items-start justify-between">
@@ -289,7 +294,10 @@ const Index = () => (
             ) : (
               <Link key={p.title} to={p.path} className={cls}>{inner}</Link>
             );
-          })}
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -299,8 +307,8 @@ const Index = () => (
       <div className="container mx-auto">
         <SectionHeading
           label="Why Teevexa"
-          title="Built Different, Built to Last"
-          description="We don't copy-paste template solutions. We engineer from first principles for real infrastructure constraints - whether your users are in Nairobi, Toronto, or Amsterdam."
+          title="Built on Sound Engineering Principles"
+          description="We focus on your objectives, operational realities and long-term needs to deliver technology that is dependable and fit for purpose."
         />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {whyUs.map((w) => (
@@ -321,8 +329,8 @@ const Index = () => (
       <div className="container mx-auto">
         <SectionHeading
           label="Industries"
-          title="Sectors We Transform"
-          description="Whatever the sector, we bring the same engineering rigour, market insight, and product mindset."
+          title="Organisations Across Sectors"
+          description="We adapt our approach to the needs of businesses, organisations and public institutions across a range of industries."
         />
         <div className="mt-14 grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-4">
           {industries.map((ind) => (
@@ -338,7 +346,7 @@ const Index = () => (
           ))}
         </div>
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          Don't see yours? <Link to="/contact" className="text-primary hover:underline font-medium">We likely serve it</Link> - get in touch.
+          Have a different requirement? <Link to="/contact" className="text-primary hover:underline font-medium">Talk with our team</Link> about your organisation&apos;s needs.
         </p>
       </div>
     </section>

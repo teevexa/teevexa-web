@@ -3,8 +3,8 @@
 export interface Faq { q: string; a: string }
 
 export const prototypeFaqs: Faq[] = [
-  { q: "Which AI tools do you work with?", a: "Lovable, Bolt, v0, Replit, Cursor, Windsurf, Base44, ChatGPT/Claude-generated code and most React, Next.js, Vite or Flutter codebases. If you can share the code or a link, we can review it." },
-  { q: "What if the prototype can't be salvaged?", a: "We tell you straight after the audit. If a rebuild of some or all of it is the better path, we'll re-quote before doing any work — you never pay for a rebuild without agreeing to it." },
+  { q: "Which applications and technologies can you review?", a: "We can review existing applications built with different tools, frameworks and technologies. Share a link or repository so we can understand the application and discuss its scope." },
+  { q: "What if the application needs a rebuild?", a: "We explain our findings after the review. If rebuilding some or all of the application is the better path, we'll provide a revised scope before any additional work begins." },
   { q: "Could the price change later?", a: "Your quote sets out scope, price and timeline. If the scope changes we agree it with you first — no surprises. Third-party fees (hosting, payment providers, SMS, AI usage) are billed by those providers directly." },
   { q: "Who owns the code?", a: "You do. You get the full repository, deployment access and handover documentation." },
   { q: "How fast can you start?", a: "Typically within a week of accepting the quote. Faster scheduling is available on request." },

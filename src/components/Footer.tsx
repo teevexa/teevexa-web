@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { ArrowRight, CalendarDays, Facebook, Globe, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/teevexa-logo.jpeg";
 
@@ -25,12 +25,14 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: "Services",
     links: [
       { label: "Prototype to Production", to: "/prototype-to-production" },
-      { label: "AI Agent Development", to: "/services/ai-agents" },
+      { label: "Custom Software Development", to: "/services/custom-software-development" },
+      { label: "Artificial Intelligence Solutions", to: "/services/ai-agents" },
+      { label: "Business Process Automation", to: "/services/business-process-automation" },
       { label: "Web Development", to: "/services/web-development" },
-      { label: "Mobile Development", to: "/services/mobile-development" },
-      { label: "E-Commerce Systems", to: "/services/e-commerce-systems" },
-      { label: "Enterprise Software", to: "/services/enterprise-software" },
-      { label: "UI/UX Design", to: "/services/ui-ux-design" },
+      { label: "Mobile Application Development", to: "/services/mobile-development" },
+      { label: "E-Commerce & Digital Platforms", to: "/services/e-commerce-systems" },
+      { label: "Enterprise & Institutional Solutions", to: "/services/enterprise-software" },
+      { label: "UI/UX & Product Design", to: "/services/ui-ux-design" },
     ],
   },
   {
@@ -92,12 +94,13 @@ const Footer = () => (
             <span className="text-xl font-display font-bold gradient-text tracking-tight">TEEVEXA</span>
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-            Tech Evolution for Exceptional Applications. An AI-native product engineering team building software, AI agents and production-ready apps for ambitious businesses worldwide.
+            Tech Evolution for Exceptional Applications. We build custom software, AI solutions and automation systems that help organisations work smarter and deliver more.
           </p>
           <ul className="space-y-2.5 text-sm text-muted-foreground">
             <li><a href="mailto:hello@teevexa.com" className="inline-flex items-center gap-2 hover:text-primary transition-colors"><Mail size={15} className="text-primary" /> hello@teevexa.com</a></li>
             <li><a href="tel:+254783797132" className="inline-flex items-center gap-2 hover:text-primary transition-colors"><Phone size={15} className="text-primary" /> +254 783 797 132</a></li>
-            <li className="inline-flex items-start gap-2"><MapPin size={15} className="text-primary mt-0.5" /><span>Nairobi, Kenya · serving clients globally</span></li>
+            <li><a href="https://www.teevexa.com" className="inline-flex items-center gap-2 hover:text-primary transition-colors"><Globe size={15} className="text-primary" /> www.teevexa.com</a></li>
+            <li className="inline-flex items-start gap-2"><MapPin size={15} className="text-primary mt-0.5" /><span>Nairobi, Kenya | Serving clients globally.</span></li>
           </ul>
           <div className="flex flex-wrap gap-2">
             {socials.map((s) => (

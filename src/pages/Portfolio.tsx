@@ -63,6 +63,11 @@ const ownProducts: OwnProduct[] = [
   },
 ];
 
+const productGroups = [
+  { title: "Teevexa-Owned Products", items: ownProducts.filter((product) => product.kind !== "Open source") },
+  { title: "Open-Source Projects", items: ownProducts.filter((product) => product.kind === "Open source") },
+];
+
 const Portfolio = () => {
   const [items, setItems] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
@@ -86,44 +91,49 @@ const Portfolio = () => {
       <SEO route="/portfolio" />
       <section className="relative py-28  gradient-hero network-bg">
         <div className="container mx-auto text-center animate-fade-in">
-          <SectionHeading as="h1" label="Our work" title="Software we've built and shipped" description="Products we designed, built and run ourselves, and the client projects we've delivered." />
+          <SectionHeading as="h1" label="Our work" title="Products, Open Source & Client Work" description="Explore products developed and owned by Teevexa, open-source software, and commissioned client case studies." />
         </div>
       </section>
 
-      {/* Our own products */}
-      <section className="py-16">
+      {/* Teevexa-owned products and open-source projects */}
+      <section className="py-16 space-y-12">
         <div className="container mx-auto">
-          <h2 className="font-display font-bold text-2xl mb-2">Products we&apos;ve built</h2>
-          <p className="text-muted-foreground text-sm mb-8">Designed, engineered and shipped by the Teevexa team — the best proof of how we work.</p>
-          <div className="grid sm:grid-cols-2 gap-6">
-            {ownProducts.map((p) => (
-              <div key={p.name} className="glass rounded-2xl p-7 flex flex-col gap-4 hover:border-primary/40 transition-all duration-300">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"><p.icon className="text-primary" size={24} /></div>
-                  <Badge variant="outline">{p.kind}</Badge>
-                </div>
-                <h3 className="font-display font-bold text-xl">{p.name}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.desc}</p>
-                <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{t}</span>)}</div>
-                <div className="flex flex-wrap gap-3 pt-3 border-t border-border/30">
-                  <Button size="sm" className="glow-primary" asChild>
-                    <a href={p.action.href} target="_blank" rel="noopener noreferrer">
-                      {p.action.href.includes("github") && <Github className="mr-2" size={14} />}{p.action.label}
-                    </a>
-                  </Button>
-                  <Button size="sm" variant="outline" asChild><Link to={p.page}>Learn more<span className="sr-only"> about {p.name}</span> <ArrowRight className="ml-2" size={14} /></Link></Button>
-                </div>
+          {productGroups.map((group) => (
+            <div key={group.title} className="mb-12 last:mb-0">
+              <h2 className="font-display font-bold text-2xl mb-2">{group.title}</h2>
+              <p className="text-muted-foreground text-sm mb-8">{group.title === "Teevexa-Owned Products" ? "Products developed and owned by Teevexa, with availability shown on each product." : "Open-source software projects maintained and shared by Teevexa."}</p>
+              <div className="grid sm:grid-cols-2 gap-6">
+                {group.items.map((p) => (
+                  <div key={p.name} className="glass rounded-2xl p-7 flex flex-col gap-4 hover:border-primary/40 transition-all duration-300">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"><p.icon className="text-primary" size={24} /></div>
+                      <Badge variant="outline">{p.kind}</Badge>
+                    </div>
+                    <h3 className="font-display font-bold text-xl">{p.name}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.desc}</p>
+                    <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{t}</span>)}</div>
+                    <div className="flex flex-wrap gap-3 pt-3 border-t border-border/30">
+                      <Button size="sm" className="glow-primary" asChild>
+                        <a href={p.action.href} target="_blank" rel="noopener noreferrer">
+                          {p.action.href.includes("github") && <Github className="mr-2" size={14} />}{p.action.label}
+                        </a>
+                      </Button>
+                      <Button size="sm" variant="outline" asChild><Link to={p.page}>Learn more<span className="sr-only"> about {p.name}</span> <ArrowRight className="ml-2" size={14} /></Link></Button>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+          ))}
           </div>
-        </div>
       </section>
 
       {/* Client work (from the CMS); hidden until at least one case study is published */}
       {!loading && items.length > 0 && (
         <section className="pb-16">
           <div className="container mx-auto">
-            <h2 className="font-display font-bold text-2xl mb-8">Client case studies</h2>
+            <h2 className="font-display font-bold text-2xl mb-2">Commissioned Client Projects</h2>
+            <p className="text-muted-foreground text-sm mb-8">Client work presented separately from Teevexa-owned products and open-source projects.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {items.map((c) => (
                 <Link key={c.id} to={`/portfolio/${c.slug}`} className="glass rounded-2xl overflow-hidden group hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 flex flex-col">

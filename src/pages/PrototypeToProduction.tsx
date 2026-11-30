@@ -19,10 +19,10 @@ const gaps = [
 ];
 
 const steps = [
-  { step: "01", title: "Share your prototype", desc: "Send the link or repo and answer five quick questions. We email you a scoped quote within 24 hours." },
-  { step: "02", title: "Audit & harden", desc: "We review the code and architecture, fix security issues, clean up the data model and lock down access." },
+  { step: "01", title: "Share your application", desc: "Send a link or repository and tell us what exists. We'll review the scope and email you a tailored quote within 24 hours." },
+  { step: "02", title: "Audit & improve", desc: "We review the code and architecture, identify risks and improvement areas, and agree the work before it begins." },
   { step: "03", title: "Integrate & deploy", desc: "We wire up live payments and APIs, set up production hosting, CI/CD, monitoring and backups." },
-  { step: "04", title: "Launch & support", desc: "We go live with you, hand over documentation, and support you for 30 days after launch." },
+  { step: "04", title: "Launch & support", desc: "We support deployment, provide handover documentation, and support you for 30 days after launch." },
 ];
 
 
@@ -37,13 +37,13 @@ const PrototypeToProduction = () => (
       </div>
       <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-semibold uppercase tracking-widest text-primary">
-          <Rocket size={13} /> Tailored quote within 24 hours
+          <Rocket size={13} /> Specialist application engineering
         </span>
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight mb-6">
-          An AI prototype gets you 70%. <span className="gradient-text">We finish the last 30% and run it.</span>
+          Your application, ready for <span className="gradient-text">what comes next.</span>
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
-          Built something in Lovable, Bolt, v0 or Cursor? We take it to production: security hardening, live payments with Stripe, PayPal, Pesapal, M-Pesa or whichever gateway your market needs, deployment, monitoring and 30 days of support — with a clear, itemised quote.
+          We audit, improve, secure, integrate, deploy and maintain existing software applications—whatever tools or technologies were used to build them.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" className="glow-primary h-14 px-10 rounded-xl" asChild>
@@ -60,7 +60,7 @@ const PrototypeToProduction = () => (
     {/* The last 30% */}
     <section className="py-24">
       <div className="container mx-auto">
-        <SectionHeading label="The last 30%" title="What AI builders don't ship" description="Prototypes are great at the first 70%: screens and happy paths. The rest is what separates a demo from a business." />
+        <SectionHeading label="Production readiness" title="Engineering support for existing applications" description="Practical help to assess, improve and operate software at different stages—from an early build to an application already serving users." />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {gaps.map((g) => (
             <div key={g.title} className="glass rounded-2xl p-6 hover:border-primary/40 transition-all duration-300">

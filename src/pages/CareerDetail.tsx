@@ -149,7 +149,7 @@ const CareerDetail = () => {
     <>
       <SEO
         title={`${job.title} — ${job.department} | Teevexa Careers`}
-        description={`${job.title} (${job.employment_type}) in ${job.location}. Join Teevexa and help build AI-native software and supply chain products.`}
+        description={`${job.title} (${job.employment_type}) in ${job.location}. Join Teevexa and help build custom software, AI solutions and technology products for organisations.`}
         canonical={`/careers/${job.slug}`}
         breadcrumb={job.title}
         structuredData={jobPostingLd({

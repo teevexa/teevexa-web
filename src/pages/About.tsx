@@ -20,7 +20,7 @@ const timeline = [
   {
     year: "Mar 2026",
     title: "Teevexa Founded",
-    desc: "On 3 March 2026, Benjamin Baya founds Teevexa Ltd and registers it as a Private Limited Company in Kenya, with one mission: deliver enterprise-grade digital solutions to ambitious businesses, starting with supply chain traceability.",
+    desc: "On 3 March 2026, Benjamin Baya founds Teevexa Ltd and registers it as a Private Limited Company in Kenya, with a mission to deliver technology solutions for businesses and institutions.",
   },
   {
     year: "2026",
@@ -30,7 +30,7 @@ const timeline = [
   {
     year: "2026",
     title: "Trace and Field go live",
-    desc: "Teevexa Trace and Teevexa Field launch on Google Play. Alongside our own products, we build custom software, AI agents and production-ready apps for clients worldwide.",
+    desc: "Teevexa Trace and Teevexa Field launch on Google Play. Alongside its own products, Teevexa designs and delivers custom software, AI solutions and automation systems.",
   },
 ];
 
@@ -59,7 +59,7 @@ const About = () => (
             <span className="gradient-text">a Mark</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
-            A Nairobi-born, Kenya-registered, AI-native product engineering company. We build software and AI agents for ambitious businesses worldwide — and our own supply chain products, live on Google Play.
+            Teevexa is a technology company that designs, develops and delivers custom software, AI solutions and automation systems for businesses, organisations and government institutions.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button size="lg" className="glow-primary" asChild>
@@ -101,15 +101,15 @@ const About = () => (
                 That instinct led us to supply chains. Producers make excellent products but often can't prove where they came from, and lose premium markets because of it. So we built <span className="text-primary font-semibold">Teevexa Trace</span> and <span className="text-primary font-semibold">Teevexa Field</span>, now live on Google Play.
               </p>
               <p>
-                Building those products made us a strong engineering team, and we apply the same standards to client work: custom software, AI agents, and taking AI-built prototypes to production. Teevexa Ltd was incorporated in Kenya on <span className="text-foreground font-semibold">3rd March 2026</span>.
+                Alongside our own products, we design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions. Teevexa Ltd was incorporated in Kenya on <span className="text-foreground font-semibold">3rd March 2026</span>.
               </p>
             </div>
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                "Built for real-world infrastructure constraints",
-                "Vetted engineers on every project",
-                "Global and regional payment integrations",
-                "Security and quality built in, not bolted on",
+                "Solutions shaped around operational requirements",
+                "Software engineering leadership",
+                "Integrations suited to the project scope",
+                "Quality considered throughout delivery",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-2 text-sm">
                   <CheckCircle2 size={15} className="text-primary mt-0.5 flex-shrink-0" />

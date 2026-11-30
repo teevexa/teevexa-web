@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
 import SEO from "@/components/SEO";
 import {
-  Globe, Smartphone, ShoppingCart, Building2, Palette, BrainCircuit,
+  Globe, Smartphone, ShoppingCart, Building2, Palette, BrainCircuit, Zap,
   ArrowRight, CheckCircle2, Search, Lightbulb, PenTool, Code2,
   Rocket, HeadphonesIcon, BarChart2, Shield, Cpu, Cloud,
   Wheat, Ship, MapPin, Heart, Store, TrendingUp, GraduationCap, Factory,
@@ -12,52 +12,59 @@ import {
 
 const services = [
   {
-    icon: Rocket,
-    title: "Prototype to Production",
-    desc: "Built an app with Lovable, Bolt, v0 or Cursor? We take AI-built prototypes live: hardened, integrated with real payments, deployed and supported.",
-    highlights: ["Code & security audit", "Payments: Stripe, PayPal, Pesapal, M-Pesa & more", "Production deployment, CI/CD & monitoring", "30 days of post-launch support"],
-    path: "/prototype-to-production",
+    icon: Code2,
+    title: "Custom Software Development",
+    desc: "Bespoke software applications, enterprise systems, business platforms, management systems and portals tailored to operational requirements.",
+    highlights: ["Business applications and platforms", "Management systems and portals", "Designed around your operational needs"],
+    path: "/services/custom-software-development",
   },
   {
     icon: BrainCircuit,
-    title: "AI Agent Development",
-    desc: "Custom AI agents that automate repetitive business processes — from customer support to document processing and internal workflows.",
-    highlights: ["Fully autonomous, multi-step automation", "Integrates with your existing systems", "On-premise or cloud deployment", "No ongoing AI API costs with open-source models"],
+    title: "Artificial Intelligence Solutions",
+    desc: "AI-powered applications, intelligent assistants, AI agents, machine learning and knowledge-based systems.",
+    highlights: ["Applications, assistants and AI agents", "Machine learning and knowledge-based systems", "Integrated where they create meaningful value"],
     path: "/services/ai-agents",
+  },
+  {
+    icon: Zap,
+    title: "Business Process Automation",
+    desc: "Automate repetitive business processes, operational workflows, approvals, reporting and system integrations to improve efficiency.",
+    highlights: ["Operational workflows and approvals", "Reporting and repetitive tasks", "Connections between business systems"],
+    path: "/services/business-process-automation",
   },
   {
     icon: Globe,
     title: "Web Development",
-    desc: "Custom, high-performance web applications built for scale — from marketing sites to complex SaaS platforms.",
-    highlights: ["Responsive & progressive web apps", "Custom CMS & headless", "API-first architecture", "SEO & Core Web Vitals"],
+    desc: "Professional websites, web applications, content management systems, customer portals and complex web-based platforms.",
+    highlights: ["Corporate websites and web applications", "Content management systems and portals", "Complex web-based platforms"],
     path: "/services/web-development",
   },
   {
     icon: Smartphone,
-    title: "Mobile Development",
-    desc: "Cross-platform mobile apps that deliver native performance with offline-first capabilities for low-connectivity environments.",
-    highlights: ["iOS & Android native performance", "Cross-platform single codebase", "Offline-first & real-time sync", "Push notifications & analytics"],
+    title: "Mobile Application Development",
+    desc: "Android and iOS applications, cross-platform mobile solutions, offline-first applications and systems integrated with backend services.",
+    highlights: ["Android, iOS and cross-platform apps", "Offline-first functionality", "Backend service integrations"],
     path: "/services/mobile-development",
   },
   {
     icon: ShoppingCart,
-    title: "E-Commerce Systems",
-    desc: "Full-featured commerce platforms with local payment integration, inventory management, and multi-vendor support.",
-    highlights: ["Stripe, PayPal, Pesapal, M-Pesa & more", "Multi-vendor & B2B", "Inventory & logistics", "Real-time analytics"],
+    title: "E-Commerce & Digital Platforms",
+    desc: "Online marketplaces, e-commerce systems, multi-vendor platforms, payment integrations and transaction management solutions.",
+    highlights: ["Online marketplaces and commerce systems", "Payment integrations and transactions", "Multi-vendor and inventory workflows"],
     path: "/services/e-commerce-systems",
   },
   {
     icon: Building2,
-    title: "Enterprise Software",
-    desc: "Custom ERP, CRM, and workflow automation solutions engineered for the complexity of large enterprises.",
-    highlights: ["ERP & CRM development", "Workflow & process automation", "Data pipelines & BI", "Multi-tenancy & RBAC"],
+    title: "Enterprise & Institutional Solutions",
+    desc: "ERP systems, CRM platforms, management information systems, institutional portals and integrated enterprise applications.",
+    highlights: ["ERP, CRM and management information systems", "Institutional portals and workflows", "Integrated enterprise applications"],
     path: "/services/enterprise-software",
   },
   {
     icon: Palette,
-    title: "UI/UX Design",
-    desc: "Research-driven, user-centered design that works across devices, languages, and digital literacy levels.",
-    highlights: ["User research & testing", "Design systems & brand guidelines", "Interactive prototyping", "Accessibility (WCAG 2.2 AA)"],
+    title: "UI/UX & Product Design",
+    desc: "User research, product discovery, interface design, prototyping, design systems and user experience optimisation.",
+    highlights: ["User research and product discovery", "Interface design and prototyping", "Design systems and experience optimisation"],
     path: "/services/ui-ux-design",
   },
 ];
@@ -67,7 +74,7 @@ const process = [
   { icon: Lightbulb,       step: "02", title: "Strategy",      desc: "Define the architecture, technology stack, and roadmap. You approve the plan before any work begins." },
   { icon: PenTool,         step: "03", title: "Design",        desc: "UI/UX prototypes in Figma — tested with real users. You see and approve every screen before development." },
   { icon: Code2,           step: "04", title: "Development",   desc: "Agile sprints with bi-weekly demos. Full visibility into progress via your client portal." },
-  { icon: Shield,          step: "05", title: "QA & Security", desc: "Automated test suites, manual testing, and a security review before anything reaches production." },
+  { icon: Shield,          step: "05", title: "QA & Security", desc: "Quality checks, testing, and issue review as a solution moves toward release." },
   { icon: Rocket,          step: "06", title: "Launch",        desc: "Staged deployment with monitoring, rollback capability, and a dedicated launch-day support window." },
   { icon: HeadphonesIcon,  step: "07", title: "Support",       desc: "Post-launch SLAs, ongoing retainers, and a dedicated channel in your client portal for requests." },
 ];
@@ -104,7 +111,7 @@ const Services = () => (
     {/* ── Services Grid ── */}
     <section className="py-24">
       <div className="container mx-auto">
-        <SectionHeading label="Services" title="Seven Ways We Help You Win" description="Each service is delivered by specialists — not generalists — with deep experience in that domain." />
+        <SectionHeading label="Services" title="Eight Core Service Areas" description="From custom applications and mobile systems to automation and intelligent solutions, we support the full software lifecycle." />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s) => (
             <Link
@@ -130,6 +137,16 @@ const Services = () => (
               </span>
             </Link>
           ))}
+        </div>
+        <div className="mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-5 border border-primary/25 rounded-xl p-6 md:p-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-primary mb-2">Specialist engineering service</p>
+            <h3 className="font-display font-bold text-xl">Application Audit & Production Delivery</h3>
+            <p className="text-sm text-muted-foreground mt-2 max-w-2xl">We audit, improve, secure, integrate, deploy and maintain existing applications, regardless of the tools or technologies used to build them.</p>
+          </div>
+          <Button variant="outline" className="shrink-0" asChild>
+            <Link to="/prototype-to-production">Explore this service <ArrowRight className="ml-2" size={16} /></Link>
+          </Button>
         </div>
       </div>
     </section>
@@ -172,20 +189,20 @@ const Services = () => (
         <SectionHeading
           label="Industries"
           title="We Build Across Sectors"
-          description="Our engineering approach adapts to your domain — from agriculture to fintech, we've shipped production software in each."
+          description="We adapt our approach to the needs of organisations across sectors, without assuming every organisation works the same way."
         />
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-4">
           {[
-            { icon: Wheat,        label: "Agriculture" },
-            { icon: Ship,         label: "Export & Trade" },
-            { icon: MapPin,       label: "Logistics" },
-            { icon: Heart,        label: "NGOs" },
-            { icon: Store,        label: "Retail & E-Commerce" },
-            { icon: Factory,      label: "Manufacturing" },
-            { icon: TrendingUp,   label: "Finance & Fintech" },
-            { icon: GraduationCap,label: "Education" },
             { icon: Landmark,     label: "Government & Public Sector" },
+            { icon: Heart,        label: "NGOs & Non-Profit Organisations" },
+            { icon: Wheat,        label: "Agriculture & Agribusiness" },
+            { icon: GraduationCap,label: "Education & EdTech" },
             { icon: HeartPulse,   label: "Healthcare" },
+            { icon: Factory,      label: "Manufacturing" },
+            { icon: TrendingUp,   label: "Finance & Financial Services" },
+            { icon: MapPin,       label: "Logistics & Supply Chain" },
+            { icon: Store,        label: "Retail & E-Commerce" },
+            { icon: Ship,         label: "Export & Trade" },
           ].map((ind) => (
             <div key={ind.label} className="glass rounded-2xl p-5 text-center group hover:border-primary/40 hover:-translate-y-1 hover:shadow-sm transition-all duration-300">
               <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-2.5 group-hover:bg-primary/20 transition-colors">
@@ -196,7 +213,7 @@ const Services = () => (
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          Don't see yours? <a href="/contact" className="text-primary hover:underline font-medium">Get in touch</a> — we work across all sectors.
+          Have a different requirement? <a href="/contact" className="text-primary hover:underline font-medium">Talk with our team</a> about your organisation&apos;s needs.
         </p>
       </div>
     </section>
@@ -226,7 +243,7 @@ const Services = () => (
             {
               icon: BarChart2,
               title: "Retainer / Support",
-              desc: "Monthly retainer for ongoing feature development, maintenance, and technical advisory. Priority SLA response guaranteed.",
+              desc: "Monthly support for feature development, maintenance and technical advisory, with clear response expectations for requests.",
               cta: "Learn More",
               link: "/contact",
               accent: false,

@@ -44,13 +44,13 @@ export const globalJsonLd = (): JsonLd[] => [
     logo: `${SITE_URL}/icon-512.png`,
     image: DEFAULT_OG_IMAGE,
     description:
-      "AI-native product engineering company in Nairobi, Kenya. Custom software, AI agents and production-ready apps for businesses worldwide.",
+      "Teevexa is a technology company that designs, develops and delivers custom software, AI solutions and automation systems for businesses, organisations and government institutions.",
     email: "hello@teevexa.com",
     telephone: "+254783797132",
     foundingDate: "2026-03-03",
     address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
     areaServed: "Worldwide",
-    knowsAbout: ["Software development", "AI agents", "Mobile app development", "Supply chain traceability", "Payments integration"],
+    knowsAbout: ["Custom software development", "Artificial intelligence solutions", "Business process automation", "Web development", "Mobile application development", "Enterprise software", "Supply chain traceability"],
     sameAs: SOCIAL_PROFILES,
     contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "hello@teevexa.com", availableLanguage: "English" }],
     founder: {

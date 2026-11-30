@@ -23,9 +23,9 @@ const contactFaqs = contactFaqGroups.flatMap((g) => g.items);
 
 export const PAGES: Record<string, PageMeta> = {
   "/": {
-    title: "Teevexa | AI-Native Software Development in Nairobi",
+    title: "Teevexa | Custom Software, AI Solutions & Automation",
     description:
-      "Nairobi-based engineering team building custom software, AI agents and production-ready apps for businesses worldwide. Get a tailored quote in 24 hours.",
+      "Teevexa designs and develops custom software, AI solutions and automation systems for businesses, organisations and government institutions.",
     crumb: "Home",
     changefreq: "weekly",
     priority: 1.0,
@@ -33,21 +33,39 @@ export const PAGES: Record<string, PageMeta> = {
 
   // ── Services ──
   "/services": {
-    title: "Software Development Services: Web, Mobile, AI | Teevexa",
+    title: "Software & Technology Solutions | Teevexa",
     description:
-      "Custom web apps, mobile apps, AI agents, e-commerce and enterprise software, plus prototype-to-production engineering. Vetted engineers, global standards.",
+      "Custom software, AI solutions, automation, websites, mobile applications, commerce platforms, enterprise systems and product design for organisations.",
     crumb: "Services",
     changefreq: "monthly",
     priority: 0.9,
   },
-  "/services/ai-agents": {
-    title: "AI Agent Development Company | Teevexa",
+  "/services/custom-software-development": {
+    title: "Custom Software Development | Teevexa",
     description:
-      "Custom AI agents that automate support, document processing and internal workflows. Open-source models, on-premise or cloud, no per-query AI fees.",
-    crumb: "AI Agent Development",
+      "Bespoke business applications, enterprise systems, management platforms and portals designed around your operational requirements and users.",
+    crumb: "Custom Software Development",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [serviceLd("AI Agent Development", "Custom AI agents that automate support, document processing and internal workflows.", "/services/ai-agents")],
+    jsonLd: [serviceLd("Custom Software Development", "Bespoke applications, enterprise systems and business platforms designed around operational requirements.", "/services/custom-software-development")],
+  },
+  "/services/ai-agents": {
+    title: "Artificial Intelligence Solutions | Teevexa",
+    description:
+      "AI-powered applications, intelligent assistants, agents, machine learning and knowledge-based systems integrated with your existing technology.",
+    crumb: "Artificial Intelligence Solutions",
+    changefreq: "monthly",
+    priority: 0.8,
+    jsonLd: [serviceLd("Artificial Intelligence Solutions", "AI applications, intelligent assistants, agents, machine learning and knowledge-based systems.", "/services/ai-agents")],
+  },
+  "/services/business-process-automation": {
+    title: "Business Process Automation | Teevexa",
+    description:
+      "Automate repetitive processes, operational workflows, approvals and reporting, and connect business systems to improve efficiency and productivity.",
+    crumb: "Business Process Automation",
+    changefreq: "monthly",
+    priority: 0.8,
+    jsonLd: [serviceLd("Business Process Automation", "Automation for recurring workflows, approvals, reporting and business system integrations.", "/services/business-process-automation")],
   },
   "/services/web-development": {
     title: "Custom Web Development Services | Teevexa",
@@ -59,50 +77,50 @@ export const PAGES: Record<string, PageMeta> = {
     jsonLd: [serviceLd("Web Development", "High-performance custom web applications and SaaS platforms.", "/services/web-development")],
   },
   "/services/mobile-development": {
-    title: "Mobile App Development Company | Teevexa",
+    title: "Mobile Application Development | Teevexa",
     description:
-      "Cross-platform iOS and Android apps with native performance, offline-first sync and push notifications. We ship our own apps on Google Play too.",
-    crumb: "Mobile Development",
+      "Android and iOS applications, cross-platform mobile solutions, offline-first experiences and applications integrated with backend services.",
+    crumb: "Mobile Application Development",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [serviceLd("Mobile App Development", "Cross-platform iOS and Android apps with offline-first capabilities.", "/services/mobile-development")],
   },
   "/services/e-commerce-systems": {
-    title: "E-Commerce Development & Payments Integration | Teevexa",
+    title: "E-Commerce & Digital Platforms | Teevexa",
     description:
-      "Online stores and marketplaces with Stripe, PayPal, Pesapal, Paystack, Flutterwave and M-Pesa. Multi-currency, inventory, multi-vendor and analytics.",
-    crumb: "E-Commerce Systems",
+      "Online marketplaces, e-commerce systems, multi-vendor platforms, payment integrations and transaction management solutions for organisations.",
+    crumb: "E-Commerce & Digital Platforms",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [serviceLd("E-Commerce Development", "Commerce platforms with global and regional payment integrations.", "/services/e-commerce-systems")],
   },
   "/services/enterprise-software": {
-    title: "Enterprise Software Development: ERP & CRM | Teevexa",
+    title: "Enterprise & Institutional Solutions | Teevexa",
     description:
-      "Custom ERP, CRM and workflow automation for large organisations. Data pipelines, business intelligence, multi-tenancy and role-based access.",
-    crumb: "Enterprise Software",
+      "ERP systems, CRM platforms, management information systems, institutional portals and integrated enterprise applications for complex operations.",
+    crumb: "Enterprise & Institutional Solutions",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [serviceLd("Enterprise Software Development", "Custom ERP, CRM and workflow automation for large organisations.", "/services/enterprise-software")],
   },
   "/services/ui-ux-design": {
-    title: "UI/UX Design Services | Teevexa",
+    title: "UI/UX & Product Design | Teevexa",
     description:
-      "Research-driven UI/UX design: user research, design systems, interactive prototypes and WCAG 2.2 AA accessibility for products used across devices and markets.",
-    crumb: "UI/UX Design",
+      "User research, product discovery, interface design, prototyping, design systems and user experience optimisation for digital products.",
+    crumb: "UI/UX & Product Design",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [serviceLd("UI/UX Design", "Research-driven design systems, prototypes and accessible interfaces.", "/services/ui-ux-design")],
   },
   "/prototype-to-production": {
-    title: "Take Your AI Prototype to Production | Teevexa",
+    title: "Application Audit & Production Delivery | Teevexa",
     description:
-      "Built an app with Lovable, Bolt, v0 or Cursor? We add security, live payments, deployment and 30 days of support so it is ready for real users.",
+      "Teevexa audits, improves, secures, integrates, deploys and maintains existing software applications—whatever tools or technologies built them.",
     crumb: "Prototype to Production",
     changefreq: "monthly",
     priority: 0.95,
     jsonLd: [
-      serviceLd("Prototype to Production", "Security hardening, payments, deployment and support for AI-built prototypes.", "/prototype-to-production"),
+      serviceLd("Application Audit & Production Delivery", "Engineering support to audit, improve, secure, integrate, deploy and maintain existing applications.", "/prototype-to-production"),
       faqLd(prototypeFaqs),
     ],
   },
@@ -136,9 +154,9 @@ export const PAGES: Record<string, PageMeta> = {
 
   // ── Company ──
   "/about": {
-    title: "About Teevexa | AI-Native Product Engineering Company",
+    title: "About Teevexa | Technology Solutions Company",
     description:
-      "Teevexa is a Nairobi-born product engineering company building software, AI agents and supply chain apps for ambitious businesses.",
+      "Teevexa is a technology company that designs, develops and delivers custom software, AI solutions and automation systems for businesses, organisations and government institutions.",
     crumb: "About",
     changefreq: "monthly",
     priority: 0.7,
@@ -147,7 +165,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/portfolio": {
     title: "Our Work: Apps & Open-Source Projects | Teevexa",
     description:
-      "Products Teevexa built and ships: Teevexa Trace and Field on Google Play, plus open-source TeeDesk and CyberGuard AI, alongside client case studies.",
+      "Explore Teevexa-owned products, open-source projects and client case studies, clearly separated with details about each solution and its availability.",
     crumb: "Our Work",
     changefreq: "weekly",
     priority: 0.8,
@@ -164,7 +182,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/careers": {
     title: "Careers at Teevexa | Software Engineering Jobs",
     description:
-      "Explore open roles at Teevexa in Nairobi and remote. Build AI-native software and supply chain products with a senior engineering team.",
+      "Explore careers at Teevexa in Nairobi and remotely. Work with a team designing and delivering custom software, AI solutions and automation for organisations.",
     crumb: "Careers",
     changefreq: "weekly",
     priority: 0.6,
