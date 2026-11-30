@@ -47,16 +47,12 @@ export type Database = {
       blog_posts: {
         Row: {
           author_id: string | null
-          author_name: string | null
           content: string
           cover_image_url: string | null
           created_at: string
           excerpt: string | null
           id: string
-          meta_description: string | null
-          meta_title: string | null
           published_at: string | null
-          seo_noindex: boolean
           slug: string
           status: string
           tags: string[] | null
@@ -65,16 +61,12 @@ export type Database = {
         }
         Insert: {
           author_id?: string | null
-          author_name?: string | null
           content: string
           cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
           id?: string
-          meta_description?: string | null
-          meta_title?: string | null
           published_at?: string | null
-          seo_noindex?: boolean
           slug: string
           status?: string
           tags?: string[] | null
@@ -83,16 +75,12 @@ export type Database = {
         }
         Update: {
           author_id?: string | null
-          author_name?: string | null
           content?: string
           cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
           id?: string
-          meta_description?: string | null
-          meta_title?: string | null
           published_at?: string | null
-          seo_noindex?: boolean
           slug?: string
           status?: string
           tags?: string[] | null
@@ -112,11 +100,8 @@ export type Database = {
           gallery_urls: string[] | null
           id: string
           industry: string | null
-          meta_description: string | null
-          meta_title: string | null
           published_at: string | null
           results: string | null
-          seo_noindex: boolean
           slug: string
           solution: string | null
           status: string
@@ -134,11 +119,8 @@ export type Database = {
           gallery_urls?: string[] | null
           id?: string
           industry?: string | null
-          meta_description?: string | null
-          meta_title?: string | null
           published_at?: string | null
           results?: string | null
-          seo_noindex?: boolean
           slug: string
           solution?: string | null
           status?: string
@@ -156,11 +138,8 @@ export type Database = {
           gallery_urls?: string[] | null
           id?: string
           industry?: string | null
-          meta_description?: string | null
-          meta_title?: string | null
           published_at?: string | null
           results?: string | null
-          seo_noindex?: boolean
           slug?: string
           solution?: string | null
           status?: string
@@ -217,7 +196,6 @@ export type Database = {
       }
       consultation_bookings: {
         Row: {
-          starts_at: string | null
           company: string | null
           created_at: string
           email: string
@@ -228,14 +206,9 @@ export type Database = {
           phone: string | null
           selected_date: string
           selected_time: string
-          status: string
           timezone: string
-          zoom_join_url: string | null
-          zoom_meeting_id: string | null
-          zoom_start_url: string | null
         }
         Insert: {
-          starts_at?: string | null
           company?: string | null
           created_at?: string
           email: string
@@ -246,14 +219,9 @@ export type Database = {
           phone?: string | null
           selected_date: string
           selected_time: string
-          status?: string
           timezone?: string
-          zoom_join_url?: string | null
-          zoom_meeting_id?: string | null
-          zoom_start_url?: string | null
         }
         Update: {
-          starts_at?: string | null
           company?: string | null
           created_at?: string
           email?: string
@@ -264,11 +232,7 @@ export type Database = {
           phone?: string | null
           selected_date?: string
           selected_time?: string
-          status?: string
           timezone?: string
-          zoom_join_url?: string | null
-          zoom_meeting_id?: string | null
-          zoom_start_url?: string | null
         }
         Relationships: []
       }
@@ -548,53 +512,6 @@ export type Database = {
         }
         Relationships: []
       }
-      meeting_notes: {
-        Row: {
-          action_items: string[]
-          attendees: string[]
-          created_at: string
-          created_by: string | null
-          id: string
-          meeting_date: string
-          project_id: string
-          summary: string
-          title: string
-          updated_at: string
-        }
-        Insert: {
-          action_items?: string[]
-          attendees?: string[]
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          meeting_date: string
-          project_id: string
-          summary: string
-          title: string
-          updated_at?: string
-        }
-        Update: {
-          action_items?: string[]
-          attendees?: string[]
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          meeting_date?: string
-          project_id?: string
-          summary?: string
-          title?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "meeting_notes_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "client_projects"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       messages: {
         Row: {
           attachment_url: string | null
@@ -816,16 +733,6 @@ export type Database = {
       }
       project_inquiries: {
         Row: {
-          description: string | null
-          source_link: string | null
-          starting_point: string | null
-          brief: Json | null
-          estimate: Json | null
-          draft_token: string | null
-          proposal_draft: string | null
-          loom_url: string | null
-          estimate_sent_at: string | null
-          first_response_at: string | null
           additional_details: string | null
           attachment_urls: string[] | null
           budget: string | null
@@ -838,22 +745,10 @@ export type Database = {
           id: string
           phone: string | null
           project_type: string
-          status: string
           timeline: string | null
           urgency: string | null
-          user_id: string | null
         }
         Insert: {
-          description?: string | null
-          source_link?: string | null
-          starting_point?: string | null
-          brief?: Json | null
-          estimate?: Json | null
-          draft_token?: string | null
-          proposal_draft?: string | null
-          loom_url?: string | null
-          estimate_sent_at?: string | null
-          first_response_at?: string | null
           additional_details?: string | null
           attachment_urls?: string[] | null
           budget?: string | null
@@ -866,22 +761,10 @@ export type Database = {
           id?: string
           phone?: string | null
           project_type: string
-          status?: string
           timeline?: string | null
           urgency?: string | null
-          user_id?: string | null
         }
         Update: {
-          description?: string | null
-          source_link?: string | null
-          starting_point?: string | null
-          brief?: Json | null
-          estimate?: Json | null
-          draft_token?: string | null
-          proposal_draft?: string | null
-          loom_url?: string | null
-          estimate_sent_at?: string | null
-          first_response_at?: string | null
           additional_details?: string | null
           attachment_urls?: string[] | null
           budget?: string | null
@@ -894,10 +777,8 @@ export type Database = {
           id?: string
           phone?: string | null
           project_type?: string
-          status?: string
           timeline?: string | null
           urgency?: string | null
-          user_id?: string | null
         }
         Relationships: []
       }
@@ -1027,71 +908,6 @@ export type Database = {
           },
         ]
       }
-      proposals: {
-        Row: {
-          amount: number | null
-          client_id: string
-          created_at: string
-          created_by: string | null
-          currency: string
-          id: string
-          notes: string | null
-          project_id: string | null
-          responded_at: string | null
-          scope: string | null
-          sent_at: string | null
-          status: string
-          summary: string | null
-          title: string
-          updated_at: string
-          valid_until: string | null
-        }
-        Insert: {
-          amount?: number | null
-          client_id: string
-          created_at?: string
-          created_by?: string | null
-          currency?: string
-          id?: string
-          notes?: string | null
-          project_id?: string | null
-          responded_at?: string | null
-          scope?: string | null
-          sent_at?: string | null
-          status?: string
-          summary?: string | null
-          title: string
-          updated_at?: string
-          valid_until?: string | null
-        }
-        Update: {
-          amount?: number | null
-          client_id?: string
-          created_at?: string
-          created_by?: string | null
-          currency?: string
-          id?: string
-          notes?: string | null
-          project_id?: string | null
-          responded_at?: string | null
-          scope?: string | null
-          sent_at?: string | null
-          status?: string
-          summary?: string | null
-          title?: string
-          updated_at?: string
-          valid_until?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "proposals_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "client_projects"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       support_tickets: {
         Row: {
           assigned_to: string | null
@@ -1214,198 +1030,6 @@ export type Database = {
           },
         ]
       }
-      trace_api_keys: {
-        Row: {
-          created_at: string
-          id: string
-          key_hash: string
-          last_used_at: string | null
-          name: string
-          prefix: string
-          rate_limit_rpm: number | null
-          revoked: boolean
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          key_hash: string
-          last_used_at?: string | null
-          name: string
-          prefix: string
-          rate_limit_rpm?: number | null
-          revoked?: boolean
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          key_hash?: string
-          last_used_at?: string | null
-          name?: string
-          prefix?: string
-          rate_limit_rpm?: number | null
-          revoked?: boolean
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      trace_events: {
-        Row: {
-          blockchain_tx_hash: string | null
-          created_at: string
-          event_type: string
-          id: string
-          latitude: number | null
-          location: string | null
-          longitude: number | null
-          notes: string | null
-          photo_url: string | null
-          product_id: string
-          recorded_at: string
-          recorded_by: string
-          synced: boolean
-        }
-        Insert: {
-          blockchain_tx_hash?: string | null
-          created_at?: string
-          event_type: string
-          id?: string
-          latitude?: number | null
-          location?: string | null
-          longitude?: number | null
-          notes?: string | null
-          photo_url?: string | null
-          product_id: string
-          recorded_at?: string
-          recorded_by: string
-          synced?: boolean
-        }
-        Update: {
-          blockchain_tx_hash?: string | null
-          created_at?: string
-          event_type?: string
-          id?: string
-          latitude?: number | null
-          location?: string | null
-          longitude?: number | null
-          notes?: string | null
-          photo_url?: string | null
-          product_id?: string
-          recorded_at?: string
-          recorded_by?: string
-          synced?: boolean
-        }
-        Relationships: []
-      }
-      trace_notifications: {
-        Row: {
-          body: string
-          created_at: string
-          id: string
-          read: boolean
-          title: string
-          user_id: string
-        }
-        Insert: {
-          body: string
-          created_at?: string
-          id?: string
-          read?: boolean
-          title: string
-          user_id: string
-        }
-        Update: {
-          body?: string
-          created_at?: string
-          id?: string
-          read?: boolean
-          title?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      trace_products: {
-        Row: {
-          batch_id: string
-          created_at: string
-          id: string
-          origin: string | null
-          producer_id: string
-          product_name: string
-          updated_at: string
-        }
-        Insert: {
-          batch_id: string
-          created_at?: string
-          id?: string
-          origin?: string | null
-          producer_id: string
-          product_name: string
-          updated_at?: string
-        }
-        Update: {
-          batch_id?: string
-          created_at?: string
-          id?: string
-          origin?: string | null
-          producer_id?: string
-          product_name?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      trace_subscriptions: {
-        Row: {
-          agent_limit: number | null
-          batch_limit: number | null
-          beta_expires_at: string | null
-          created_at: string
-          current_period_end: string | null
-          current_period_start: string | null
-          flutterwave_customer_id: string | null
-          flutterwave_subscription_id: string | null
-          id: string
-          status: string
-          tier: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          agent_limit?: number | null
-          batch_limit?: number | null
-          beta_expires_at?: string | null
-          created_at?: string
-          current_period_end?: string | null
-          current_period_start?: string | null
-          flutterwave_customer_id?: string | null
-          flutterwave_subscription_id?: string | null
-          id?: string
-          status?: string
-          tier?: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          agent_limit?: number | null
-          batch_limit?: number | null
-          beta_expires_at?: string | null
-          created_at?: string
-          current_period_end?: string | null
-          current_period_start?: string | null
-          flutterwave_customer_id?: string | null
-          flutterwave_subscription_id?: string | null
-          id?: string
-          status?: string
-          tier?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       user_roles: {
         Row: {
           id: string
@@ -1453,24 +1077,7 @@ export type Database = {
       }
     }
     Views: {
-      trace_usage_stats: {
-        Row: {
-          agent_limit: number | null
-          batch_limit: number | null
-          batches_this_period: number | null
-          batches_total: number | null
-          beta_days_remaining: number | null
-          beta_expires_at: string | null
-          current_period_end: string | null
-          current_period_start: string | null
-          events_this_period: number | null
-          events_total: number | null
-          status: string | null
-          tier: string | null
-          user_id: string | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       has_role: {
@@ -1480,9 +1087,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      within_batch_limit: { Args: { p_user_id: string }; Returns: boolean }
-      get_public_trace: { Args: { p_batch_id: string }; Returns: Json }
-      get_booked_slots: { Args: { p_date: string }; Returns: string[] }
     }
     Enums: {
       app_role:
@@ -1491,8 +1095,6 @@ export type Database = {
         | "developer"
         | "client"
         | "super_admin"
-        | "trace_client"
-        | "field_agent"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1508,12 +1110,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1537,11 +1139,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1562,11 +1164,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1587,11 +1189,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1604,11 +1206,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1626,8 +1228,6 @@ export const Constants = {
         "developer",
         "client",
         "super_admin",
-        "trace_client",
-        "field_agent",
       ],
     },
   },
