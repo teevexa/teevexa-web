@@ -4,6 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import SEO from "@/components/SEO";
 import PlayStoreButton from "@/components/PlayStoreButton";
 import { FIELD_PLAY_URL } from "@/lib/links";
+import fieldScanQr from "@/assets/screenshots/field-scan-qr.jpg";
 import {
   QrCode, MapPin, Camera, Wifi, WifiOff, Smartphone,
   ClipboardList, History, GitCommitHorizontal, ArrowRight,
@@ -20,7 +21,7 @@ const features = [
   {
     icon: ClipboardList,
     title: "Event Logging",
-    desc: "Record supply chain events — harvest, processing, packaging, shipping, receiving — with structured forms designed for field workers.",
+    desc: "Record supply chain events, from harvest and processing to packaging, shipping and receiving, with structured forms designed for field workers.",
   },
   {
     icon: QrCode,
@@ -30,22 +31,22 @@ const features = [
   {
     icon: GitCommitHorizontal,
     title: "Journey Viewer",
-    desc: "See the complete traceability trail of any product by scanning it. Every step, every custodian, every timestamp — on one screen.",
+    desc: "See the complete traceability trail of any product by scanning it. Every step, every custodian, every timestamp: on one screen.",
   },
   {
     icon: MapPin,
     title: "GPS Location Tagging",
-    desc: "Every event is automatically tagged with GPS coordinates. No manual entry — the app captures location silently in the background.",
+    desc: "Every event is automatically tagged with GPS coordinates. No manual entry: the app captures location silently in the background.",
   },
   {
     icon: Camera,
     title: "Photo Evidence",
-    desc: "Attach photos directly to events as proof. Damaged goods, quality inspections, packaging conditions — documented with a tap.",
+    desc: "Attach photos directly to events as proof. Damaged goods, quality inspections, packaging conditions, documented with a tap.",
   },
   {
     icon: History,
     title: "Event History",
-    desc: "Access your team's full event history. Filter by date, location, or event type — everything your field team recorded is searchable.",
+    desc: "Access your team's full event history. Filter by date, location, or event type. Everything your field team recorded is searchable.",
   },
   {
     icon: WifiOff,
@@ -59,7 +60,7 @@ const workflow = [
     icon: Leaf,
     actor: "Farmer / Harvester",
     event: "Harvest",
-    desc: "Opens the app in the field, logs the harvest event — crop type, quantity, GPS location, photo — with or without internet.",
+    desc: "Opens the app in the field, logs the harvest event (crop type, quantity, GPS location, photo) with or without internet.",
   },
   {
     icon: Factory,
@@ -83,7 +84,7 @@ const workflow = [
     icon: Package,
     actor: "Warehouse / Retailer",
     event: "Receiving",
-    desc: "Scans the delivery, confirms receipt, and the complete journey is now on the blockchain — ready for consumer QR verification.",
+    desc: "Scans the delivery, confirms receipt, and the complete journey is now on the blockchain, ready for consumer QR verification.",
   },
 ];
 
@@ -92,27 +93,38 @@ const TeevexaField = () => (
     <SEO route="/teevexa-field" />
 
     {/* ── Hero ── */}
-    <section className="relative min-h-[80vh] flex items-center justify-center gradient-hero network-bg overflow-hidden">
-      <div className="container mx-auto text-center relative z-10 animate-fade-in">
-        <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6">
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-bold uppercase tracking-widest text-primary">Teevexa Product</span>
+    <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
+      <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 animate-fade-in">
+        <div className="text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">Teevexa Product</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight mb-6">
+            Teevexa <span className="gradient-text">Field</span>
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed mb-4">
+            The offline-first mobile app that puts supply chain traceability in the hands of every field agent, whether they have internet or not.
+          </p>
+          <p className="text-sm text-muted-foreground mb-10">
+            Part of the <Link to="/teevexa-trace" className="text-primary hover:underline font-medium">Teevexa Trace</Link> ecosystem ·
+            Now on Google Play · Works in remote areas with zero connectivity
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <PlayStoreButton href={FIELD_PLAY_URL} app="Teevexa Field" />
+            <Button variant="outline" size="lg" className="text-base px-8" asChild>
+              <Link to="/teevexa-trace">Explore Teevexa Trace <ArrowRight className="ml-2" size={18} /></Link>
+            </Button>
+          </div>
         </div>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
-          Teevexa <span className="gradient-text">Field</span>
-        </h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-          The offline-first mobile app that puts supply chain traceability in the hands of every field agent — whether they have internet or not.
-        </p>
-        <p className="text-sm text-muted-foreground mb-10">
-          Part of the <Link to="/teevexa-trace" className="text-primary hover:underline font-medium">Teevexa Trace</Link> ecosystem ·
-          Now on Google Play · Works in remote areas with zero connectivity
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <PlayStoreButton href={FIELD_PLAY_URL} app="Teevexa Field" />
-          <Button variant="outline" size="lg" className="text-base px-8" asChild>
-            <Link to="/teevexa-trace">Explore Teevexa Trace <ArrowRight className="ml-2" size={18} /></Link>
-          </Button>
+        <div className="flex justify-center lg:justify-end">
+          <img
+            src={fieldScanQr}
+            alt="Teevexa Field app showing the QR code scanner used to identify a product batch"
+            className="w-full max-w-[280px] rounded-lg border border-border shadow-sm"
+            width={768}
+            height={1600}
+          />
         </div>
       </div>
     </section>
@@ -120,9 +132,9 @@ const TeevexaField = () => (
     {/* ── Ecosystem callout ── */}
     <section className="section-teal py-16">
       <div className="container mx-auto">
-        <div className="glass rounded-2xl p-8 md:p-10">
+        <div className="bg-card border border-border shadow-sm rounded-lg p-8 md:p-10">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-            <div className="w-14 h-14 rounded-2xl bg-primary/15 flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
               <Layers className="text-primary" size={28} />
             </div>
             <div className="flex-1">
@@ -130,7 +142,7 @@ const TeevexaField = () => (
                 Teevexa Field is the field arm of Teevexa Trace
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Teevexa Trace is the platform — the dashboard, the blockchain anchoring, the certificates, the APIs. Teevexa Field is what your supply chain workers carry in their pocket. Together they close the loop: events recorded in the field appear on the Trace dashboard in real time (or when connectivity returns). Every Teevexa Trace plan includes the Field app for all your team members.
+                Teevexa Trace is the platform: the dashboard, the blockchain anchoring, the certificates, the APIs. Teevexa Field is what your supply chain workers carry in their pocket. Together they close the loop: events recorded in the field appear on the Trace dashboard in real time (or when connectivity returns). Every Teevexa Trace plan includes the Field app for all your team members.
               </p>
             </div>
             <Button variant="outline" size="sm" asChild className="shrink-0">
@@ -150,18 +162,18 @@ const TeevexaField = () => (
           description="Most supply chain apps assume reliable internet. African supply chains don't have that luxury."
         />
         <div className="mt-12 grid md:grid-cols-2 gap-6">
-          <div className="glass rounded-2xl p-8 border-2 border-destructive/20 hover:border-destructive/40 transition-all">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-8 border-2 border-destructive/20 hover:border-destructive/40 transition-all">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-destructive/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-destructive/10 flex items-center justify-center">
                 <WifiOff className="text-destructive" size={20} />
               </div>
               <h3 className="font-display font-semibold">The Problem with Other Apps</h3>
             </div>
             <ul className="space-y-3">
               {[
-                "Require constant internet — fail in rural farms and remote areas",
+                "Require constant internet: fail in rural farms and remote areas",
                 "Data loss when connection drops mid-recording",
-                "No caching — starting the app needs network access",
+                "No caching: starting the app needs network access",
                 "Designed for Western last-mile logistics, not African first-mile collection",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -170,18 +182,18 @@ const TeevexaField = () => (
               ))}
             </ul>
           </div>
-          <div className="glass rounded-2xl p-8 border-2 border-primary/30 hover:border-primary/50 transition-all">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-8 border-2 border-primary/30 hover:border-primary/50 transition-all">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Wifi className="text-primary" size={20} />
               </div>
               <h3 className="font-display font-semibold">How Teevexa Field Works</h3>
             </div>
             <ul className="space-y-3">
               {[
-                "All data stored locally first — internet is never required to log an event",
+                "All data stored locally first: internet is never required to log an event",
                 "Automatic background sync when connectivity is detected",
-                "Works in offline mode indefinitely — no data loss, no failed submissions",
+                "Works in offline mode indefinitely: no data loss, no failed submissions",
                 "Designed with rural African supply chains in mind from the first line of code",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -200,12 +212,12 @@ const TeevexaField = () => (
         <SectionHeading
           label="Features"
           title="Everything a Field Agent Needs"
-          description="Scan, log, generate, and verify — all in one app, all without needing to be online."
+          description="Scan, log, generate, and verify, all in one app, all without needing to be online."
         />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {features.map((f) => (
-            <div key={f.title} className="glass rounded-2xl p-6 group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+            <div key={f.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                 <f.icon className="text-primary group-hover:scale-110 transition-transform" size={20} />
               </div>
               <h3 className="font-display font-semibold text-sm mb-1.5">{f.title}</h3>
@@ -222,14 +234,14 @@ const TeevexaField = () => (
         <SectionHeading
           label="The Field Workflow"
           title="Every Actor. Every Handoff. Recorded."
-          description="Teevexa Field gives every player in your supply chain a structured way to record their step — and prove they did it."
+          description="Teevexa Field gives every player in your supply chain a structured way to record their step, and prove they did it."
         />
         <div className="mt-12 relative">
           <div className="absolute left-6 top-8 bottom-8 w-px bg-border/60 hidden md:block" />
           <div className="space-y-5">
             {workflow.map((step, i) => (
-              <div key={step.event} className="flex gap-5 items-start glass rounded-2xl p-6 hover:border-primary/30 transition-colors relative">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 z-10">
+              <div key={step.event} className="flex gap-5 items-start bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/30 transition-colors relative">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 z-10">
                   <step.icon className="text-primary" size={22} />
                 </div>
                 <div className="flex-1">
@@ -247,7 +259,7 @@ const TeevexaField = () => (
           </div>
         </div>
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          The complete journey is anchored to the blockchain and surfaced on the Teevexa Trace dashboard — ready for audit, certification, or consumer QR verification.
+          The complete journey is anchored to the blockchain and surfaced on the Teevexa Trace dashboard, ready for audit, certification, or consumer QR verification.
         </p>
       </div>
     </section>
@@ -266,8 +278,8 @@ const TeevexaField = () => (
             { icon: Smartphone, title: "Android", desc: "Available now on Google Play." },
             { icon: Users, title: "Team Management", desc: "Manage field agent accounts and permissions from the Teevexa Trace dashboard." },
           ].map((item) => (
-            <div key={item.title} className="glass rounded-2xl p-6 group hover:border-primary/40 transition-all hover:-translate-y-1">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
+            <div key={item.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all hover:-translate-y-1">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
                 <item.icon className="text-primary" size={20} />
               </div>
               <h3 className="font-display font-semibold mb-2">{item.title}</h3>
@@ -295,7 +307,7 @@ const TeevexaField = () => (
             "Admin controls: activate, deactivate, or reassign field agents from the dashboard",
             "Audit log of every event by every agent, timestamped and GPS-tagged",
           ].map((item) => (
-            <div key={item} className="flex items-start gap-3 glass rounded-xl p-4 hover:border-primary/30 transition-colors">
+            <div key={item} className="flex items-start gap-3 bg-card border border-border shadow-sm rounded-lg p-4 hover:border-primary/30 transition-colors">
               <CheckCheck size={15} className="text-primary mt-0.5 shrink-0" />
               <span className="text-sm text-muted-foreground leading-relaxed">{item}</span>
             </div>
@@ -305,7 +317,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-24  network-bg">
+    <section className="section-navy py-24">
       <div className="container mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
           Put Traceability in Every <span className="gradient-text">Field Agent's Pocket</span>

@@ -2,19 +2,15 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
 import SEO from "@/components/SEO";
+import traceSignup from "@/assets/screenshots/trace-signup.jpg";
+import fieldSignin from "@/assets/screenshots/field-signin.jpg";
 import {
   Globe, Smartphone, Building2, BrainCircuit,
-  Shield, Layers, MapPin, Wheat, Ship, Heart, Store,
-  ArrowRight, ChevronDown, CheckCircle2, TrendingUp,
-  MessageSquare, QrCode, Landmark, HeartPulse, Rocket, ShieldAlert,
+  Shield, Layers,
+  ArrowRight, ChevronDown, CheckCircle2,
+  QrCode,
   Code2, Workflow, Users, Sparkles,
 } from "lucide-react";
-
-const stats = [
-  { value: "2026", label: "Founded" },
-  { value: "Live", label: "Products" },
-  { value: "24h", label: "Quote Turnaround" },
-];
 
 const services = [
   { icon: Code2,        title: "Custom Software Development",   bullets: ["Bespoke business platforms & portals", "Built around how you operate", "Maintainable, not throwaway"],     path: "/services/custom-software-development" },
@@ -23,82 +19,6 @@ const services = [
   { icon: Globe,        title: "Web Development",       bullets: ["Custom CMS & portals", "API integrations", "SEO-first architecture"],                                               path: "/services/web-development" },
   { icon: Smartphone,   title: "Mobile Application Development", bullets: ["Cross-platform (iOS & Android)", "Offline-first capabilities", "Push notifications"],                       path: "/services/mobile-development" },
   { icon: Building2,    title: "Enterprise & Institutional Solutions", bullets: ["ERP & CRM platforms", "Institutional portals", "Real-time data pipelines"],                          path: "/services/enterprise-software" },
-];
-
-const products = [
-  {
-    icon: QrCode,
-    title: "Teevexa Trace",
-    type: "Live on Google Play",
-    typeColor: "bg-primary/15 text-[#065e69] dark:text-primary",
-    tagline: "Supply chain traceability for producers that need to prove origin, quality, and compliance to global buyers.",
-    bullets: [
-      "Farm-to-export QR verification",
-      "Tamper-evident audit trail with blockchain anchoring",
-      "EUDR & export compliance reports",
-    ],
-    path: "/teevexa-trace",
-    cta: "Explore Teevexa Trace",
-    external: false,
-  },
-  {
-    icon: Smartphone,
-    title: "Teevexa Field",
-    type: "Live on Google Play",
-    typeColor: "bg-accent/15 text-warning dark:text-accent",
-    tagline: "The offline-first mobile companion for supply chain field agents - works anywhere.",
-    bullets: [
-      "No internet needed to log events",
-      "QR scanning, GPS tagging & photo evidence",
-      "Included with Teevexa Trace",
-    ],
-    path: "/teevexa-field",
-    cta: "Explore Teevexa Field",
-    external: false,
-  },
-  {
-    icon: MessageSquare,
-    title: "TeeDesk",
-    type: "Open source",
-    typeColor: "bg-success/15 text-success",
-    tagline: "AI-powered customer support platform: chat widget, admin dashboard, knowledge base, ticket triage and WhatsApp.",
-    bullets: [
-      "Local LLMs via Ollama, RAG knowledge base",
-      "Sentiment analysis & human handoff",
-      "Free to use and contribute to on GitHub",
-    ],
-    path: "/teedesk",
-    cta: "Explore TeeDesk",
-    external: false,
-  },
-  {
-    icon: ShieldAlert,
-    title: "CyberGuard AI",
-    type: "Open source",
-    typeColor: "bg-success/15 text-success",
-    tagline: "AI-enhanced threat detection for teams too small for an enterprise SIEM.",
-    bullets: [
-      "Anomaly scoring with a real trained ML model",
-      "Slack, email & webhook alerts",
-      "Local AI assistant - no third-party API spend",
-    ],
-    path: "/cyberguard-ai",
-    cta: "Explore CyberGuard AI",
-    external: false,
-  },
-];
-
-const industries = [
-  { icon: Landmark,   title: "Government & Public Sector" },
-  { icon: Heart,      title: "NGOs & Non-Profit Organisations" },
-  { icon: Wheat,      title: "Agriculture & Agribusiness" },
-  { icon: Globe,      title: "Education & EdTech" },
-  { icon: HeartPulse, title: "Healthcare" },
-  { icon: Building2,  title: "Manufacturing" },
-  { icon: TrendingUp, title: "Finance & Financial Services" },
-  { icon: MapPin,     title: "Logistics & Supply Chain" },
-  { icon: Store,      title: "Retail & E-Commerce" },
-  { icon: Ship,       title: "Export & Trade" },
 ];
 
 const whyUs = [
@@ -115,7 +35,7 @@ const Index = () => (
     <SEO route="/" />
 
     {/* ── Hero ── */}
-    <section className="relative min-h-screen flex flex-col items-center justify-center gradient-hero network-bg overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center gradient-hero overflow-hidden">
       <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <div className="inline-flex items-center gap-2 border border-primary/20 rounded-full px-4 py-1.5 mb-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-primary">Teevexa | Tech Evolution for Exceptional Applications</span>
@@ -131,11 +51,11 @@ const Index = () => (
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" className="glow-primary text-base font-semibold h-14 px-10 rounded-xl" asChild>
+          <Button size="lg" className="text-base font-semibold h-14 px-10 rounded-lg" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
-          <Button variant="outline" size="lg" className="text-base font-semibold h-14 px-10 rounded-xl border-2 border-border/60 hover:border-primary/60 hover:bg-primary/5" asChild>
-            <Link to="/portfolio">Explore Our Work</Link>
+          <Button variant="outline" size="lg" className="text-base font-semibold h-14 px-10 rounded-lg border-2 border-border/60 hover:border-primary/60 hover:bg-primary/5" asChild>
+            <Link to="/products">Explore Our Products</Link>
           </Button>
         </div>
 
@@ -157,20 +77,6 @@ const Index = () => (
       </button>
     </section>
 
-    {/* ── Stats bar ── */}
-    <section className="section-teal py-16">
-      <div className="container mx-auto">
-        <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto text-center">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <p className="text-4xl lg:text-5xl font-display font-bold gradient-text">{s.value}</p>
-              <p className="mt-1 text-sm text-muted-foreground font-medium">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
     {/* ── Services ── */}
     <section className="py-24">
       <div className="container mx-auto">
@@ -179,7 +85,7 @@ const Index = () => (
           title="End-to-End Digital Solutions"
           description="From product conception to global deployment - we engineer technology that solves real business problems."
         />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-2xl overflow-hidden border border-border/60">
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-lg overflow-hidden border border-border/60">
           {services.map((s, i) => (
             <Link
               key={s.title}
@@ -213,48 +119,66 @@ const Index = () => (
       </div>
     </section>
 
-    {/* ── Our Products ── */}
+    {/* ── Our Products (flagship pair only — everything else lives on /products) ── */}
     <section className="section-card py-24">
       <div className="container mx-auto">
         <SectionHeading
           label="Our Products"
-          title="Products and Open-Source Projects"
-          description="Beyond client work, we build our own products and open-source tools - solving real problems and giving back to developers."
+          title="We build our own products too"
+          description="Teevexa Trace (the dashboard) and Teevexa Field (its mobile companion for field agents) work together as one traceability system. Beyond client work, these are real products we design, ship and run ourselves."
         />
-        <div className="mt-14 grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {products.map((p) => {
-            const inner = (
-              <>
-                <div className="flex items-start justify-between">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <p.icon className="text-primary group-hover:scale-110 transition-transform" size={24} />
-                  </div>
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${p.typeColor}`}>{p.type}</span>
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-xl mb-1.5">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{p.tagline}</p>
-                </div>
-                <ul className="space-y-2 flex-1">
-                  {p.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <span className="inline-flex items-center text-sm font-semibold text-primary gap-1 group-hover:gap-2 transition-all pt-1 border-t border-border/30">
-                  {p.cta} <ArrowRight size={14} />
-                </span>
-              </>
-            );
-            const cls = "glass rounded-2xl p-8 group hover:border-primary/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col gap-5";
-            return p.external ? (
-              <a key={p.title} href={p.path} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
-            ) : (
-              <Link key={p.title} to={p.path} className={cls}>{inner}</Link>
-            );
-          })}
+        <div className="mt-14 max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-5">
+            <img
+              src={traceSignup}
+              alt="Teevexa Trace app sign-up screen, showing blockchain-verified supply chain branding"
+              className="w-full max-w-[180px] mx-auto rounded-lg border border-border shadow-sm"
+              width={777}
+              height={1600}
+            />
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <QrCode className="text-primary" size={18} />
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-[#065e69] dark:text-primary">Live on Google Play</span>
+              </div>
+              <h3 className="font-display font-bold text-xl mb-1.5">Teevexa Trace</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The dashboard: QR verification, a tamper-evident audit trail with blockchain anchoring,
+                and EUDR &amp; export compliance reports.
+              </p>
+            </div>
+            <Button asChild className="mt-auto"><Link to="/teevexa-trace">Explore Teevexa Trace <ArrowRight className="ml-2" size={16} /></Link></Button>
+          </div>
+          <div className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-5">
+            <img
+              src={fieldSignin}
+              alt="Teevexa Field app sign-in screen for field agents, showing GPS-verified, blockchain-anchored branding"
+              className="w-full max-w-[180px] mx-auto rounded-lg border border-border shadow-sm"
+              width={772}
+              height={1600}
+            />
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <Smartphone className="text-primary" size={18} />
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent/15 text-warning dark:text-accent">Live on Google Play</span>
+              </div>
+              <h3 className="font-display font-bold text-xl mb-1.5">Teevexa Field</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The mobile companion: offline-first event logging, QR scanning, GPS tagging and
+                photo evidence for field agents, included with Teevexa Trace.
+              </p>
+            </div>
+            <Button asChild className="mt-auto"><Link to="/teevexa-field">Explore Teevexa Field <ArrowRight className="ml-2" size={16} /></Link></Button>
+          </div>
+        </div>
+        <div className="mt-8 max-w-4xl mx-auto text-center">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Plus TeeDesk, CyberGuard AI and IoT Custodian (open source), and five new SaaS products
+            currently in development.
+          </p>
+          <Link to="/products" className="inline-flex items-center text-sm font-semibold text-primary gap-1 mt-2 hover:gap-2 transition-all">
+            See all our products &amp; open-source work <ArrowRight size={14} />
+          </Link>
         </div>
       </div>
     </section>
@@ -269,67 +193,14 @@ const Index = () => (
         />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {whyUs.map((w) => (
-            <div key={w.title} className="rounded-2xl border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300">
-              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+            <div key={w.title} className="rounded-lg border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300">
+              <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                 <w.icon className="text-primary" size={22} />
               </div>
               <h3 className="font-display font-bold mb-2">{w.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ── Industries ── */}
-    <section className="section-teal py-24">
-      <div className="container mx-auto">
-        <SectionHeading
-          label="Industries"
-          title="Sectors We Transform"
-          description="Whatever the sector, we bring the same engineering rigour, market insight, and product mindset."
-        />
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
-          {industries.map((ind) => (
-            <span
-              key={ind.title}
-              className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background px-4 py-2 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors"
-            >
-              <ind.icon size={15} className="text-primary" />
-              {ind.title}
-            </span>
-          ))}
-        </div>
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          Don't see yours? <Link to="/contact" className="text-primary hover:underline font-medium">We likely serve it</Link> - get in touch.
-        </p>
-      </div>
-    </section>
-
-    {/* ── Application Audit & Production Readiness ── */}
-    <section className="py-24">
-      <div className="container mx-auto">
-        <div className="glass rounded-3xl p-8 md:p-12 border-2 border-primary/30 grid md:grid-cols-5 gap-8 items-center">
-          <div className="md:col-span-3">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary mb-3"><Rocket size={14} /> Specialised service</span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight mb-4">Already have an application that needs to go live?</h2>
-            <p className="text-muted-foreground leading-relaxed mb-5">
-              Whether it started as an AI-built prototype or an existing system that has outgrown its original build, we audit, harden and deploy it: security hardening, live payments (Stripe, PayPal, Pesapal, M-Pesa and more), deployment, monitoring and 30 days of support, regardless of the tools or frameworks it was originally built with.
-            </p>
-            <ul className="space-y-2 mb-6 text-sm text-muted-foreground">
-              {["Code & security audit", "Payments & integrations (Stripe, PayPal, Pesapal, M-Pesa…) wired to live accounts", "Production deployment, backups & monitoring"].map((b) => (
-                <li key={b} className="flex items-center gap-2"><CheckCircle2 size={14} className="text-primary shrink-0" />{b}</li>
-              ))}
-            </ul>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild><Link to="/start-project?type=prototype">Get a Quote <ArrowRight className="ml-2" size={16} /></Link></Button>
-              <Button variant="outline" asChild><Link to="/prototype-to-production">How it works</Link></Button>
-            </div>
-          </div>
-          <div className="md:col-span-2 text-center md:text-right">
-            <p className="font-display font-bold text-4xl gradient-text">Tailored quote</p>
-            <p className="text-sm text-muted-foreground mt-2">Tailored to your application and delivered by email within 24 hours.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -346,10 +217,10 @@ const Index = () => (
           Describe your idea and get a tailored quote by email within 24 hours.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" className="font-semibold px-10 h-14 text-base rounded-xl" asChild>
+          <Button size="lg" className="font-semibold px-10 h-14 text-base rounded-lg" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
-          <Button variant="outline" size="lg" className="font-semibold px-10 h-14 text-base rounded-xl border-2 border-border/60 hover:border-primary/60 hover:bg-primary/5" asChild>
+          <Button variant="outline" size="lg" className="font-semibold px-10 h-14 text-base rounded-lg border-2 border-border/60 hover:border-primary/60 hover:bg-primary/5" asChild>
             <Link to="/contact">Talk to Us First</Link>
           </Button>
         </div>

@@ -4,6 +4,7 @@ import { TRACE_PLAY_URL } from "@/lib/links";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
+import traceLiveTracking from "@/assets/screenshots/trace-live-tracking.jpg";
 import {
   QrCode, MapPin, BarChart3, Shield, Leaf, Eye, Lock,
   ArrowRight, CheckCircle2, Layers, Globe, Smartphone, Zap,
@@ -32,22 +33,33 @@ const TeevexaTrace = () => {
     <>
       <SEO route="/teevexa-trace" />
       {/* Hero */}
-      <section className="relative min-h-[80vh] flex items-center justify-center gradient-hero network-bg overflow-hidden">
-        <div className="container mx-auto text-center relative z-10 animate-fade-in">
-          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
-            Now live on Google Play
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight max-w-5xl mx-auto">
-            Teevexa <span className="gradient-text">Trace</span>
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Blockchain-powered traceability platform bringing transparency, trust, and compliance to supply chains across Africa and beyond.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
-            <Button variant="outline" size="lg" className="text-base px-8" asChild>
-              <a href="#features">Explore Features</a>
-            </Button>
+      <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
+        <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 animate-fade-in">
+          <div className="text-center lg:text-left">
+            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
+              Now live on Google Play
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight">
+              Teevexa <span className="gradient-text">Trace</span>
+            </h1>
+            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Blockchain-powered traceability platform bringing transparency, trust, and compliance to supply chains across Africa and beyond.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
+              <Button variant="outline" size="lg" className="text-base px-8" asChild>
+                <a href="#features">Explore Features</a>
+              </Button>
+            </div>
+          </div>
+          <div className="flex justify-center lg:justify-end">
+            <img
+              src={traceLiveTracking}
+              alt="Teevexa Trace app showing a live GPS tracking map for a verified shipment"
+              className="w-full max-w-[280px] rounded-lg border border-border shadow-sm"
+              width={777}
+              height={1600}
+            />
           </div>
         </div>
       </section>
@@ -62,7 +74,7 @@ const TeevexaTrace = () => {
               { stat: "~60%", label: "of consumers won't buy from a brand whose origin claims they don't trust", source: "Oritain, 2026" },
               { stat: "~30%", label: "of EU food-safety violations (2008–2013) involved African shipments", source: "GlobalFood study" },
             ].map((s) => (
-              <div key={s.stat} className="glass rounded-2xl p-6 text-center">
+              <div key={s.stat} className="bg-card border border-border shadow-sm rounded-lg p-6 text-center">
                 <p className="text-3xl font-display font-bold gradient-text">{s.stat}</p>
                 <p className="text-sm text-muted-foreground mt-2">{s.label}</p>
                 <p className="text-xs text-muted-foreground/60 mt-2">{s.source}</p>
@@ -73,12 +85,12 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-24  section-card">
+      <section id="features" className="py-24 section-card">
         <div className="container mx-auto">
           <SectionHeading label="Features" title="Everything You Need for Full Traceability" description="Built for enterprises and smallholders alike." />
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f) => (
-              <div key={f.title} className="glass rounded-2xl p-6 group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
+              <div key={f.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
                 <f.icon className="text-primary mb-4 group-hover:scale-110 transition-transform" size={32} />
                 <h3 className="font-display font-semibold text-lg mb-2">{f.title}</h3>
                 <p className="text-sm text-muted-foreground">{f.desc}</p>
@@ -94,12 +106,12 @@ const TeevexaTrace = () => {
           <SectionHeading label="How It Works" title="Simple. Powerful. Transparent." />
           <div className="mt-12 space-y-8">
             {[
-              { step: "01", title: "Register Your Products", desc: "Onboard your supply chain data — farms, facilities, processes, and certifications." },
+              { step: "01", title: "Register Your Products", desc: "Onboard your supply chain data: farms, facilities, processes, and certifications." },
               { step: "02", title: "Track Every Step", desc: "Each handoff, transformation, and movement is recorded on the blockchain." },
               { step: "03", title: "Verify Instantly", desc: "Consumers, regulators, and partners scan a QR code to see the full journey." },
               { step: "04", title: "Report & Comply", desc: "Generate compliance reports for EUDR, organic certifications, and fair trade standards." },
             ].map((s) => (
-              <div key={s.step} className="flex gap-6 items-start glass rounded-2xl p-6">
+              <div key={s.step} className="flex gap-6 items-start bg-card border border-border shadow-sm rounded-lg p-6">
                 <span className="text-3xl font-display font-bold gradient-text shrink-0">{s.step}</span>
                 <div>
                   <h3 className="font-display font-semibold text-lg">{s.title}</h3>
@@ -112,12 +124,12 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Use Cases */}
-      <section className="py-24  section-card">
+      <section className="py-24 section-card">
         <div className="container mx-auto">
           <SectionHeading label="Use Cases" title="Built for Multiple Industries" />
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {useCases.map((u) => (
-              <div key={u.title} className="glass rounded-2xl p-6 text-center group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
+              <div key={u.title} className="bg-card border border-border shadow-sm rounded-lg p-6 text-center group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
                 <u.icon className="mx-auto text-primary mb-3 group-hover:scale-110 transition-transform" size={32} />
                 <h3 className="font-display font-semibold">{u.title}</h3>
                 <p className="text-xs text-muted-foreground mt-2">{u.desc}</p>
@@ -138,7 +150,7 @@ const TeevexaTrace = () => {
               { icon: Globe, label: "Cloud-Native" },
               { icon: Smartphone, label: "Mobile-First" },
             ].map((t) => (
-              <div key={t.label} className="glass rounded-2xl p-4 text-center">
+              <div key={t.label} className="bg-card border border-border shadow-sm rounded-lg p-4 text-center">
                 <t.icon className="mx-auto text-primary mb-2" size={24} />
                 <p className="text-sm font-medium">{t.label}</p>
               </div>
@@ -153,15 +165,15 @@ const TeevexaTrace = () => {
           <SectionHeading
             label="The Technology"
             title="Why Blockchain?"
-            description="Not every problem needs a blockchain — but supply chain trust is exactly the problem it was built to solve."
+            description="Not every problem needs a blockchain, but supply chain trust is exactly the problem it was built to solve."
           />
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {[
-              { icon: Database, title: "Immutable Ledger", desc: "Once a record is written, it cannot be altered or deleted — by anyone, including us. Every handoff, test result, and certification is permanent." },
+              { icon: Database, title: "Immutable Ledger", desc: "Once a record is written, it cannot be altered or deleted, by anyone, including us. Every handoff, test result, and certification is permanent." },
               { icon: Workflow, title: "Decentralised Verification", desc: "No single party controls the truth. Farmers, exporters, regulators, and consumers all read from the same tamper-proof source." },
               { icon: TrendingUp, title: "Polygon Network", desc: "We run on Polygon (an Ethereum L2), chosen for its low transaction cost, speed, and proven enterprise adoption in supply chain and ESG reporting." },
             ].map((item) => (
-              <div key={item.title} className="glass rounded-2xl p-6 group hover:border-primary/40 transition-all duration-300">
+              <div key={item.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all duration-300">
                 <item.icon className="text-primary mb-4" size={28} />
                 <h3 className="font-display font-semibold mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground">{item.desc}</p>
@@ -172,7 +184,7 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Competitive Differentiation */}
-      <section className="py-24  section-card">
+      <section className="py-24 section-card">
         <div className="container mx-auto">
           <SectionHeading
             label="Why Teevexa Trace"
@@ -227,7 +239,7 @@ const TeevexaTrace = () => {
           <SectionHeading
             label="Pricing"
             title="Free While We Launch"
-            description="Teevexa Trace and Teevexa Field are free to use today. Download them and start tracing — no credit card, no trial clock."
+            description="Teevexa Trace and Teevexa Field are free to use today. Download them and start tracing: no credit card, no trial clock."
           />
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
@@ -243,8 +255,8 @@ const TeevexaTrace = () => {
       <section className="section-card py-16">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="glass rounded-2xl p-7 hover:border-primary/40 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+            <div className="bg-card border border-border shadow-sm rounded-lg p-7 hover:border-primary/40 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                 <QrCode className="text-primary" size={20} />
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Verify a Product</h3>
@@ -255,8 +267,8 @@ const TeevexaTrace = () => {
                 <Link to="/verify">Open Verifier <ArrowRight className="ml-2" size={14} /></Link>
               </Button>
             </div>
-            <div className="glass rounded-2xl p-7 hover:border-primary/40 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+            <div className="bg-card border border-border shadow-sm rounded-lg p-7 hover:border-primary/40 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                 <Zap className="text-primary" size={20} />
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Developer API</h3>
@@ -272,7 +284,7 @@ const TeevexaTrace = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-navy py-24  network-bg">
+      <section className="section-navy py-24">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-display font-bold">
             Start Tracing <span className="gradient-text">Today</span>
