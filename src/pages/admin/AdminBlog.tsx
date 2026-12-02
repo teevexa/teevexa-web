@@ -149,12 +149,12 @@ const AdminBlog = () => {
       </div>
 
       {loading ? <p className="text-muted-foreground">Loading...</p> : posts.length === 0 ? (
-        <Card className="glass"><CardContent className="py-12 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center">
           <FileText className="mx-auto text-muted-foreground mb-4" size={48} />
           <p className="text-muted-foreground">No blog posts yet. Create your first one!</p>
         </CardContent></Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader><TableRow>
               <TableHead>Title</TableHead><TableHead>Status</TableHead>
@@ -187,7 +187,7 @@ const AdminBlog = () => {
       )}
 
       <Dialog open={showEditor} onOpenChange={setShowEditor}>
-        <DialogContent className="glass max-w-2xl max-h-[85vh] overflow-auto">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-2xl max-h-[85vh] overflow-auto">
           <DialogHeader><DialogTitle>{editing ? "Edit Post" : "New Post"}</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
@@ -289,7 +289,7 @@ const AdminBlog = () => {
                 </SelectContent>
               </Select>
             </div>
-            <Button className="w-full glow-primary" onClick={save} disabled={saving}>
+            <Button className="w-full" onClick={save} disabled={saving}>
               {saving ? "Saving..." : editing ? "Update Post" : "Create Post"}
             </Button>
           </div>

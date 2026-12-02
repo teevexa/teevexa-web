@@ -29,9 +29,9 @@ const ForgotPassword = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 gradient-hero network-bg">
+    <section className="min-h-screen flex items-center justify-center px-4 gradient-hero">
       <div className="w-full max-w-md">
-        <div className="glass rounded-2xl p-8 animate-fade-in">
+        <div className="bg-card border border-border shadow-sm rounded-lg p-8 animate-fade-in">
           <div className="text-center mb-6">
             <Mail className="mx-auto text-primary mb-3" size={32} />
             <h1 className="font-display font-bold text-2xl mb-1">Reset Password</h1>
@@ -55,7 +55,7 @@ const ForgotPassword = () => {
                 <Label>Email</Label>
                 <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
               </div>
-              <Button type="submit" className="w-full glow-primary" disabled={loading}>
+              <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? "Sending..." : "Send Reset Link"}
               </Button>
               <div className="text-center">

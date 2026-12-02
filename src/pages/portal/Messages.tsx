@@ -118,9 +118,9 @@ const Messages = () => {
       <h1 className="font-display font-bold text-2xl shrink-0">Messages</h1>
 
       {isLoading ? (
-        <div className="flex-1 glass rounded-xl overflow-hidden"><ChatSkeleton /></div>
+        <div className="flex-1 bg-card border border-border shadow-sm rounded-lg overflow-hidden"><ChatSkeleton /></div>
       ) : projects.length === 0 ? (
-        <Card className="glass flex-1 flex items-center justify-center">
+        <Card className="bg-card border border-border shadow-sm flex-1 flex items-center justify-center">
           <div className="text-center py-12">
             <MessageSquare className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No active projects</p>
@@ -146,7 +146,7 @@ const Messages = () => {
           </div>
 
           {/* Chat panel — fills remaining height, input pinned to bottom */}
-          <Card className="glass flex flex-col flex-1 min-h-0">
+          <Card className="bg-card border border-border shadow-sm flex flex-col flex-1 min-h-0">
             <div className="border-b border-border px-4 py-3 shrink-0">
               <p className="font-medium text-sm">{projects.find((p) => p.id === selectedProject)?.title || "Select a project"}</p>
               <p className="text-xs text-muted-foreground">Visible to admins, project managers, and assigned developers</p>

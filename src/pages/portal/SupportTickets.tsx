@@ -134,7 +134,7 @@ const SupportTickets = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : tickets.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <LifeBuoy className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No support tickets yet</p>
@@ -145,7 +145,7 @@ const SupportTickets = () => {
       ) : (
         <div className="space-y-2">
           {tickets.map((t) => (
-            <Card key={t.id} className="glass cursor-pointer hover:border-primary/30 transition-colors" onClick={() => openTicket(t)}>
+            <Card key={t.id} className="bg-card border border-border shadow-sm cursor-pointer hover:border-primary/30 transition-colors" onClick={() => openTicket(t)}>
               <CardContent className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <MessageSquare size={18} className="text-primary shrink-0" />
@@ -166,7 +166,7 @@ const SupportTickets = () => {
 
       {/* New Ticket Dialog */}
       <Dialog open={showNew} onOpenChange={setShowNew}>
-        <DialogContent className="glass sm:max-w-md">
+        <DialogContent className="bg-card border border-border shadow-sm sm:max-w-md">
           <DialogHeader><DialogTitle>Create Support Ticket</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <Input placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} />
@@ -200,7 +200,7 @@ const SupportTickets = () => {
 
       {/* Ticket Detail Dialog */}
       <Dialog open={!!selectedTicket} onOpenChange={() => setSelectedTicket(null)}>
-        <DialogContent className="glass sm:max-w-lg flex flex-col max-h-[85vh]">
+        <DialogContent className="bg-card border border-border shadow-sm sm:max-w-lg flex flex-col max-h-[85vh]">
           <DialogHeader>
             <DialogTitle className="pr-6">{selectedTicket?.subject}</DialogTitle>
             <div className="flex gap-2 mt-1 flex-wrap">
@@ -212,7 +212,7 @@ const SupportTickets = () => {
           <p className="text-sm text-muted-foreground bg-muted/50 rounded-lg p-3">{selectedTicket?.description}</p>
           <div className="flex-1 overflow-y-auto space-y-3 py-2 min-h-[160px]">
             {replies.length === 0 ? (
-              <p className="text-xs text-muted-foreground text-center py-6">No replies yet — we'll respond soon.</p>
+              <p className="text-xs text-muted-foreground text-center py-6">No replies yet. We'll respond soon.</p>
             ) : replies.map((r) => (
               <div key={r.id} className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${r.sender_id === user?.id ? "ml-auto bg-primary text-primary-foreground" : "bg-muted"}`}>
                 {r.content}

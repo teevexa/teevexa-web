@@ -86,7 +86,7 @@ const NotificationPreferences = () => {
   if (loading) return null;
 
   return (
-    <Card className="glass">
+    <Card className="bg-card border border-border shadow-sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bell size={18} /> Email Notification Preferences

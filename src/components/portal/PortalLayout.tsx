@@ -52,7 +52,7 @@ const PortalLayout = () => {
   if (role === "field_agent") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
-        <div className="glass rounded-2xl p-8 max-w-md text-center space-y-4">
+        <div className="bg-card border border-border shadow-sm rounded-lg p-8 max-w-md text-center space-y-4">
           <Smartphone className="mx-auto text-primary" size={36} />
           <h1 className="font-display font-bold text-2xl">Use the Teevexa Field app</h1>
           <p className="text-sm text-muted-foreground">Your account is for field work, which happens in the mobile app. The client portal on the website isn't needed for it.</p>
@@ -69,7 +69,7 @@ const PortalLayout = () => {
         onClick={() => setSidebarOpen(!sidebarOpen)}
         aria-label={sidebarOpen ? "Close menu" : "Open menu"}
         aria-expanded={sidebarOpen}
-        className="lg:hidden fixed top-4 left-4 z-50 glass rounded-lg p-2"
+        className="lg:hidden fixed top-4 left-4 z-50 bg-card border border-border shadow-sm rounded-lg p-2"
       >
         {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
@@ -134,7 +134,7 @@ const PortalLayout = () => {
 
       <main className="flex-1 overflow-auto">
         <div className="flex justify-end px-6 pt-4 lg:px-8">
-          <NotificationCenter appTitle="Client Portal — Teevexa" />
+          <NotificationCenter appTitle="Client Portal | Teevexa" />
         </div>
         <div className="p-6 lg:p-8 pt-2 max-w-6xl mx-auto">
           <Outlet />

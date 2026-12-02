@@ -182,7 +182,7 @@ const Dashboard = () => {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {widgets.map((w) => (
           <Link key={w.label} to={w.href}>
-            <Card className={`glass hover:border-primary/40 transition-all ${w.label === "Unpaid Invoices" && unpaidCount > 0 ? "border-destructive/30" : ""}`}>
+            <Card className={`bg-card border border-border shadow-sm hover:border-primary/40 transition-all ${w.label === "Unpaid Invoices" && unpaidCount > 0 ? "border-destructive/30" : ""}`}>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">{w.label}</CardTitle>
                 <w.icon size={18} className={w.color} />
@@ -197,7 +197,7 @@ const Dashboard = () => {
 
       {/* Charts Row */}
       <div className="grid lg:grid-cols-3 gap-6">
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-lg">Project Status</CardTitle></CardHeader>
           <CardContent>
             {projectStatusData.length === 0 ? (
@@ -218,7 +218,7 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-lg">Progress Overview</CardTitle></CardHeader>
           <CardContent>
             {projectProgressData.length === 0 ? (
@@ -236,7 +236,7 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-lg">Invoice Breakdown</CardTitle></CardHeader>
           <CardContent>
             {invoiceStatusData.length === 0 ? (
@@ -260,7 +260,7 @@ const Dashboard = () => {
 
       {/* Active Projects & Milestones */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-lg">Active Projects</CardTitle>
             <Button variant="ghost" size="sm" asChild><Link to="/client-portal/projects">View All</Link></Button>
@@ -283,7 +283,7 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-lg">Milestones Awaiting Action</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             {milestones.length === 0 ? (
@@ -307,7 +307,7 @@ const Dashboard = () => {
       </div>
 
       {/* Outstanding Invoices */}
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Outstanding Invoices</CardTitle>
           <Button variant="ghost" size="sm" asChild><Link to="/client-portal/invoices">View All</Link></Button>
@@ -342,7 +342,7 @@ const Dashboard = () => {
 
       {/* Your Team */}
       {team.length > 0 && (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Users size={18} className="text-primary" /> Your Team
@@ -351,7 +351,7 @@ const Dashboard = () => {
           <CardContent>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {team.map((member) => (
-                <div key={member.user_id} className="flex items-center gap-3 p-3 rounded-xl bg-muted/30 border border-border/50">
+                <div key={member.user_id} className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 border border-border/50">
                   <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {member.avatar_url ? (
                       <img src={member.avatar_url} alt={member.display_name || ""} className="w-full h-full object-cover" />
@@ -363,7 +363,7 @@ const Dashboard = () => {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-medium truncate">{member.display_name || "Team Member"}</p>
-                    <p className="text-xs text-muted-foreground capitalize">{member.role.replace(/_/g, " ")}</p>
+                    <p className="text-xs text-muted-foreground capitalize">{member.role.replace(/_/g,"")}</p>
                   </div>
                 </div>
               ))}
@@ -373,7 +373,7 @@ const Dashboard = () => {
       )}
 
       {/* Trace Compliance Report */}
-      <Card className="glass border-border">
+      <Card className="bg-card border border-border shadow-sm border-border">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-semibold flex items-center gap-2">
             <FileText size={16} className="text-primary" />
@@ -387,7 +387,7 @@ const Dashboard = () => {
           <Button
             onClick={handleDownloadComplianceReport}
             disabled={reportDownloading}
-            className="w-full gap-2 glow-primary"
+            className="w-full gap-2"
           >
             {reportDownloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
             {reportDownloading ? "Generating Report…" : "Download Compliance Report (PDF)"}

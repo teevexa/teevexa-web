@@ -94,7 +94,7 @@ const AdminSettings = () => {
     <div className="space-y-6 animate-fade-in max-w-2xl">
       <h1 className="font-display font-bold text-2xl flex items-center gap-2"><Settings size={24} /> Settings</h1>
 
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span className="flex items-center gap-2"><User size={18} /> Profile</span>
@@ -122,13 +122,13 @@ const AdminSettings = () => {
             <Label htmlFor="phone">Phone</Label>
             <Input id="phone" value={profile.phone} onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))} />
           </div>
-          <Button onClick={saveProfile} disabled={saving || !isDirty} className="glow-primary">
+          <Button onClick={saveProfile} disabled={saving || !isDirty} className="">
             {saving ? "Saving…" : "Save Profile"}
           </Button>
         </CardContent>
       </Card>
 
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader><CardTitle className="flex items-center gap-2"><Lock size={18} /> Change Password</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">Choose a new password. You'll remain logged in on this device.</p>

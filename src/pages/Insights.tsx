@@ -47,14 +47,14 @@ const Insights = () => {
     <>
       <SEO route="/insights" />
       {/* ── Hero ── */}
-      <section className="relative py-32  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-32 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Insights</span>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
             Ideas, <span className="gradient-text">Perspectives</span> &amp; Craft
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Practical insights from our engineers, designers, and strategists — on technology, product, and building software that lasts.
+            Practical insights from our engineers, designers, and strategists, on technology, product, and building software that lasts.
           </p>
         </div>
       </section>
@@ -71,8 +71,8 @@ const Insights = () => {
                   onClick={() => setActiveTag(tag)}
                   className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
                     activeTag === tag
-                      ? "bg-primary text-primary-foreground border-primary glow-primary"
-                      : "glass border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      ? "bg-primary text-primary-foreground border-primary "
+                      : "bg-card border border-border shadow-sm border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
                   }`}
                 >
                   {tag !== "All" && <Tag size={11} />}
@@ -84,10 +84,10 @@ const Insights = () => {
 
           {loading ? (
             <div className="space-y-10">
-              <div className="glass rounded-2xl overflow-hidden animate-pulse h-72" />
+              <div className="bg-card border border-border shadow-sm rounded-lg overflow-hidden animate-pulse h-72" />
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[...Array(3)].map((_, i) => (
-                  <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse h-56" />
+                  <div key={i} className="bg-card border border-border shadow-sm rounded-lg overflow-hidden animate-pulse h-56" />
                 ))}
               </div>
             </div>
@@ -103,7 +103,7 @@ const Insights = () => {
               {featured && (
                 <Link
                   to={`/insights/${featured.slug}`}
-                  className="group block glass rounded-2xl overflow-hidden hover:border-primary/50 hover:shadow-xl transition-all duration-300 mb-12"
+                  className="group block bg-card border border-border shadow-sm rounded-lg overflow-hidden hover:border-primary/50 hover:shadow-xl transition-all duration-300 mb-12"
                 >
                   <div className="grid lg:grid-cols-2 min-h-[340px]">
                     <div className="relative bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center min-h-[200px]">
@@ -158,7 +158,7 @@ const Insights = () => {
                     <Link
                       key={post.id}
                       to={`/insights/${post.slug}`}
-                      className="glass rounded-2xl overflow-hidden group hover:border-primary/50 hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+                      className="bg-card border border-border shadow-sm rounded-lg overflow-hidden group hover:border-primary/50 hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
                     >
                       {post.cover_image_url ? (
                         <div className="aspect-video overflow-hidden relative">
@@ -213,10 +213,10 @@ const Insights = () => {
             Thinking About Building <span className="gradient-text">Something?</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-8">
-            Book a free consultation and let's talk through your ideas — no pitch, just honest advice.
+            Book a free consultation and let's talk through your ideas: no pitch, just honest advice.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="glow-primary px-8" asChild>
+            <Button size="lg" className="px-8" asChild>
               <Link to="/book-consultation">Book a Free Call <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
             <Button variant="outline" size="lg" className="px-8" asChild>

@@ -38,7 +38,7 @@ const CATEGORIES = [
     key: "necessary" as const,
     icon: Shield,
     label: "Strictly Necessary",
-    description: "Essential for the site to function — session management, security, and the client portal. Cannot be disabled.",
+    description: "Essential for the site to function: session management, security, and the client portal. Cannot be disabled.",
     locked: true,
   },
   {
@@ -102,11 +102,11 @@ export function CookieBanner() {
       aria-label="Cookie consent"
       className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 flex justify-center"
     >
-      <div className="w-full max-w-2xl bg-card border border-border/60 rounded-2xl shadow-2xl shadow-black/20 overflow-hidden">
+      <div className="w-full max-w-2xl bg-card border border-border/60 rounded-lg shadow-2xl shadow-black/20 overflow-hidden">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
               <Cookie size={17} className="text-primary" />
             </div>
             <div>

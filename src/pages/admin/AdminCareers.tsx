@@ -76,13 +76,13 @@ const AdminCareers = () => {
       </div>
 
       <Tabs defaultValue="jobs">
-        <TabsList className="glass"><TabsTrigger value="jobs">Jobs</TabsTrigger><TabsTrigger value="applications">Applications ({apps.length})</TabsTrigger></TabsList>
+        <TabsList className="bg-card border border-border shadow-sm"><TabsTrigger value="jobs">Jobs</TabsTrigger><TabsTrigger value="applications">Applications ({apps.length})</TabsTrigger></TabsList>
 
         <TabsContent value="jobs" className="mt-4">
           {loading ? <p className="text-muted-foreground">Loading...</p> : jobs.length === 0 ? (
-            <Card className="glass"><CardContent className="py-12 text-center"><Briefcase className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No jobs posted yet.</p></CardContent></Card>
+            <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center"><Briefcase className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No jobs posted yet.</p></CardContent></Card>
           ) : (
-            <Card className="glass overflow-auto">
+            <Card className="bg-card border border-border shadow-sm overflow-auto">
               <Table>
                 <TableHeader><TableRow>
                   <TableHead>Title</TableHead><TableHead>Department</TableHead><TableHead>Location</TableHead><TableHead>Status</TableHead><TableHead>Created</TableHead>
@@ -107,7 +107,7 @@ const AdminCareers = () => {
           {apps.length === 0 ? (
             <p className="text-muted-foreground">No applications yet.</p>
           ) : (
-            <Card className="glass overflow-auto">
+            <Card className="bg-card border border-border shadow-sm overflow-auto">
               <Table>
                 <TableHeader><TableRow>
                   <TableHead>Name</TableHead><TableHead>Email</TableHead><TableHead>Job</TableHead><TableHead>Status</TableHead><TableHead>Date</TableHead><TableHead></TableHead>
@@ -117,7 +117,7 @@ const AdminCareers = () => {
                     <TableRow key={a.id}>
                       <TableCell className="font-medium">{a.full_name}</TableCell>
                       <TableCell>{a.email}</TableCell>
-                      <TableCell>{jobMap[a.job_id] || "—"}</TableCell>
+                      <TableCell>{jobMap[a.job_id] || "–"}</TableCell>
                       <TableCell><Badge variant="outline">{a.status}</Badge></TableCell>
                       <TableCell>{new Date(a.created_at).toLocaleDateString()}</TableCell>
                       <TableCell><Button size="icon" variant="ghost" onClick={() => setSelectedApp(a)}><Eye size={16} /></Button></TableCell>
@@ -131,7 +131,7 @@ const AdminCareers = () => {
       </Tabs>
 
       <Dialog open={showCreate} onOpenChange={setShowCreate}>
-        <DialogContent className="glass max-w-lg max-h-[80vh] overflow-auto">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg max-h-[80vh] overflow-auto">
           <DialogHeader><DialogTitle>Create Job Posting</DialogTitle></DialogHeader>
           <div className="space-y-3">
             <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} /></div>
@@ -145,22 +145,22 @@ const AdminCareers = () => {
             <div><Label>Responsibilities</Label><Textarea value={form.responsibilities} onChange={(e) => setForm((f) => ({ ...f, responsibilities: e.target.value }))} rows={3} /></div>
             <div><Label>Requirements</Label><Textarea value={form.requirements} onChange={(e) => setForm((f) => ({ ...f, requirements: e.target.value }))} rows={3} /></div>
             <div><Label>Benefits</Label><Textarea value={form.benefits} onChange={(e) => setForm((f) => ({ ...f, benefits: e.target.value }))} rows={3} /></div>
-            <Button className="w-full glow-primary" onClick={createJob}>Create Job</Button>
+            <Button className="w-full" onClick={createJob}>Create Job</Button>
           </div>
         </DialogContent>
       </Dialog>
 
       <Dialog open={!!selectedApp} onOpenChange={() => setSelectedApp(null)}>
-        <DialogContent className="glass max-w-lg">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg">
           <DialogHeader><DialogTitle>Application Details</DialogTitle></DialogHeader>
           {selectedApp && (
             <div className="space-y-3 text-sm">
               <div><span className="text-muted-foreground">Name:</span> {selectedApp.full_name}</div>
               <div><span className="text-muted-foreground">Email:</span> {selectedApp.email}</div>
-              <div><span className="text-muted-foreground">Phone:</span> {selectedApp.phone || "—"}</div>
-              <div><span className="text-muted-foreground">LinkedIn:</span> {selectedApp.linkedin || "—"}</div>
-              <div><span className="text-muted-foreground">Portfolio:</span> {selectedApp.portfolio || "—"}</div>
-              <div><span className="text-muted-foreground">Cover Letter:</span> {selectedApp.cover_letter || "—"}</div>
+              <div><span className="text-muted-foreground">Phone:</span> {selectedApp.phone || "–"}</div>
+              <div><span className="text-muted-foreground">LinkedIn:</span> {selectedApp.linkedin || "–"}</div>
+              <div><span className="text-muted-foreground">Portfolio:</span> {selectedApp.portfolio || "–"}</div>
+              <div><span className="text-muted-foreground">Cover Letter:</span> {selectedApp.cover_letter || "–"}</div>
               <div><span className="text-muted-foreground">Status:</span> <Badge variant="outline">{selectedApp.status}</Badge></div>
             </div>
           )}

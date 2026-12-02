@@ -18,7 +18,7 @@ function CodeBlock({ code, lang = "json" }: { code: string; lang?: string }) {
   };
 
   return (
-    <div className="relative rounded-xl border border-border/60 overflow-hidden bg-[#0d1117] font-mono text-sm">
+    <div className="relative rounded-lg border border-border/60 overflow-hidden bg-[#0d1117] font-mono text-sm">
       <div className="flex items-center justify-between px-4 py-2 bg-white/4 border-b border-border/40">
         <span className="text-xs text-slate-400">{lang}</span>
         <button
@@ -76,11 +76,11 @@ console.log(data.trust_score); // 87
 console.log(data.verified);    // true`;
 
 const errorCodes = [
-  { code: "200", desc: "OK — batch found, data returned" },
-  { code: "400", desc: "Bad Request — missing batchId parameter" },
-  { code: "401", desc: "Unauthorized — invalid or revoked API key" },
-  { code: "404", desc: "Not Found — batch ID does not exist" },
-  { code: "429", desc: "Too Many Requests — rate limit exceeded" },
+  { code: "200", desc: "OK: batch found, data returned" },
+  { code: "400", desc: "Bad Request: missing batchId parameter" },
+  { code: "401", desc: "Unauthorized: invalid or revoked API key" },
+  { code: "404", desc: "Not Found: batch ID does not exist" },
+  { code: "429", desc: "Too Many Requests: rate limit exceeded" },
   { code: "500", desc: "Internal Server Error" },
 ];
 
@@ -90,7 +90,7 @@ export default function ApiDocs() {
       <SEO route="/api-docs" />
 
       {/* Hero */}
-      <section className="relative py-20  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-20 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
             Developer API
@@ -102,13 +102,13 @@ export default function ApiDocs() {
             Verify batch provenance, trust scores, and blockchain anchors programmatically. Integrate supply chain transparency into any workflow.
           </p>
           <div className="mt-6 flex items-center justify-center gap-3 flex-wrap">
-            <span className="glass rounded-full px-3 py-1.5 text-xs font-medium text-primary border border-primary/30">
+            <span className="bg-card border border-border shadow-sm rounded-full px-3 py-1.5 text-xs font-medium text-primary border border-primary/30">
               REST / JSON
             </span>
-            <span className="glass rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground border border-border">
+            <span className="bg-card border border-border shadow-sm rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground border border-border">
               API Key Auth
             </span>
-            <span className="glass rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground border border-border">
+            <span className="bg-card border border-border shadow-sm rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground border border-border">
               60 req/min
             </span>
           </div>
@@ -116,15 +116,15 @@ export default function ApiDocs() {
       </section>
 
       {/* Quick features */}
-      <section className="py-16  section-teal">
+      <section className="py-16 section-teal">
         <div className="container mx-auto">
           <div className="grid sm:grid-cols-3 gap-6">
             {[
               { icon: Shield, title: "Blockchain Verified", desc: "Each event response includes the Polygon tx hash and a direct Polygonscan link." },
-              { icon: Zap, title: "Real-Time Data", desc: "Responses reflect live supply chain data — no cache delay." },
+              { icon: Zap, title: "Real-Time Data", desc: "Responses reflect live supply chain data, with no cache delay." },
               { icon: Globe, title: "CORS Enabled", desc: "Call directly from browser frontends, mobile apps, or server-side." },
             ].map((f) => (
-              <div key={f.title} className="glass rounded-2xl p-5 flex flex-col gap-3">
+              <div key={f.title} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-3">
                 <f.icon size={22} className="text-primary" />
                 <h2 className="font-semibold text-sm">{f.title}</h2>
                 <p className="text-xs text-muted-foreground">{f.desc}</p>
@@ -140,7 +140,7 @@ export default function ApiDocs() {
           <SectionHeading align="left" label="Authentication" title="API Key Setup" />
           <div className="mt-6 space-y-4 text-sm text-muted-foreground leading-relaxed">
             <p>
-              API access is available on request while we launch — <a href="/contact" className="text-primary hover:underline">contact us</a> to enable it, then generate and manage keys from your{" "}
+              API access is available on request while we launch: <a href="/contact" className="text-primary hover:underline">contact us</a> to enable it, then generate and manage keys from your{""}
               <a href="/client-portal/api-keys" className="text-primary hover:underline">client portal</a>.
             </p>
             <p>
@@ -152,11 +152,11 @@ export default function ApiDocs() {
       </section>
 
       {/* Endpoint */}
-      <section className="py-6  section-card">
+      <section className="py-6 section-card">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Endpoint" title="GET /batch-verify" />
           <div className="mt-6 space-y-2">
-            <div className="flex items-center gap-3 glass rounded-xl px-4 py-3 border border-border">
+            <div className="flex items-center gap-3 bg-card border border-border shadow-sm rounded-lg px-4 py-3 border border-border">
               <Code size={14} className="text-primary shrink-0" />
               <span className="font-mono text-sm text-primary break-all">
                 GET /functions/v1/batch-verify?batchId={"{batchId}"}
@@ -166,7 +166,7 @@ export default function ApiDocs() {
 
           <div className="mt-8 space-y-3">
             <h3 className="text-sm font-semibold">Query Parameters</h3>
-            <div className="glass rounded-xl border border-border overflow-x-auto">
+            <div className="bg-card border border-border shadow-sm rounded-lg border border-border overflow-x-auto">
               <table className="w-full text-sm min-w-[480px]">
                 <thead>
                   <tr className="border-b border-border/50 bg-white/4">
@@ -209,7 +209,7 @@ export default function ApiDocs() {
       <section className="py-16">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Response" title="Response Fields" />
-          <div className="mt-6 glass rounded-xl border border-border overflow-x-auto">
+          <div className="mt-6 bg-card border border-border shadow-sm rounded-lg border border-border overflow-x-auto">
             <table className="w-full text-sm min-w-[480px]">
               <thead>
                 <tr className="border-b border-border/50 bg-white/4">
@@ -245,12 +245,12 @@ export default function ApiDocs() {
       </section>
 
       {/* Error codes */}
-      <section className="py-16  section-card">
+      <section className="py-16 section-card">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Errors" title="HTTP Status Codes" />
           <div className="mt-6 space-y-2">
             {errorCodes.map((e) => (
-              <div key={e.code} className="glass rounded-xl border border-border px-4 py-3 flex items-center gap-4">
+              <div key={e.code} className="bg-card border border-border shadow-sm rounded-lg border border-border px-4 py-3 flex items-center gap-4">
                 <span className={`font-mono text-sm font-bold w-10 shrink-0 ${
                   e.code === "200" ? "text-success"
                   : e.code.startsWith("4") ? "text-warning"
@@ -271,7 +271,7 @@ export default function ApiDocs() {
             description="Contact our team to get an API key and discuss your integration."
           />
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="glow-primary text-base px-8" asChild>
+            <Button size="lg" className="text-base px-8" asChild>
               <a href="/pricing">Get API Access</a>
             </Button>
             <Button variant="outline" size="lg" className="text-base px-8" asChild>

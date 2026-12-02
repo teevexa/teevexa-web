@@ -113,7 +113,7 @@ const AuditLogs = () => {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   const renderDetails = (details: Json) => {
-    if (!details || typeof details !== "object") return <span className="text-muted-foreground">—</span>;
+    if (!details || typeof details !== "object") return <span className="text-muted-foreground">–</span>;
     return (
       <pre className="text-xs bg-muted/50 p-3 rounded-lg overflow-auto max-h-60 whitespace-pre-wrap">
         {JSON.stringify(details, null, 2)}
@@ -179,7 +179,7 @@ const AuditLogs = () => {
       {loading ? (
         <div className="space-y-2">{[...Array(6)].map((_, i) => <div key={i} className="h-10 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : logs.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-12 text-center">
             <ScrollText className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="text-muted-foreground">No audit logs match your filters.</p>
@@ -187,7 +187,7 @@ const AuditLogs = () => {
         </Card>
       ) : (
         <>
-          <Card className="glass overflow-auto">
+          <Card className="bg-card border border-border shadow-sm overflow-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -204,15 +204,15 @@ const AuditLogs = () => {
                     <TableCell>
                       <Badge className={actionColor[l.action] || "bg-muted text-muted-foreground"}>{l.action}</Badge>
                     </TableCell>
-                    <TableCell className="capitalize">{l.entity_type.replace(/_/g, " ")}</TableCell>
+                    <TableCell className="capitalize">{l.entity_type.replace(/_/g,"")}</TableCell>
                     <TableCell className="font-mono text-xs">
-                      {l.entity_id ? l.entity_id.slice(0, 8) + "…" : "—"}
+                      {l.entity_id ? l.entity_id.slice(0, 8) + "…" : "–"}
                     </TableCell>
                     <TableCell className="text-sm">{new Date(l.created_at).toLocaleString()}</TableCell>
                     <TableCell className="text-right">
                       {l.details ? (
                         <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedLog(l); }}>View</Button>
-                      ) : "—"}
+                      ) : "–"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -237,7 +237,7 @@ const AuditLogs = () => {
       )}
 
       <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
-        <DialogContent className="glass max-w-lg">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg">
           <DialogHeader><DialogTitle>Audit Log Detail</DialogTitle></DialogHeader>
           {selectedLog && (
             <div className="space-y-4">
@@ -252,11 +252,11 @@ const AuditLogs = () => {
                 </div>
                 <div>
                   <p className="text-muted-foreground">Entity Type</p>
-                  <p className="font-medium capitalize">{selectedLog.entity_type.replace(/_/g, " ")}</p>
+                  <p className="font-medium capitalize">{selectedLog.entity_type.replace(/_/g,"")}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Entity ID</p>
-                  <p className="font-mono text-xs">{selectedLog.entity_id || "—"}</p>
+                  <p className="font-mono text-xs">{selectedLog.entity_id || "–"}</p>
                 </div>
                 <div className="col-span-2">
                   <p className="text-muted-foreground">Timestamp</p>

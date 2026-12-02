@@ -23,11 +23,11 @@ export default function VerifyBatch() {
     <>
       <SEO route="/verify" />
 
-      <div className="min-h-screen gradient-hero network-bg flex items-center justify-center pb-16 px-4">
+      <div className="min-h-screen gradient-hero flex items-center justify-center pb-16 px-4">
         <div className="w-full max-w-lg text-center">
 
           {/* Icon */}
-          <div className="w-20 h-20 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6 animate-float">
+          <div className="w-20 h-20 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6 animate-float">
             <QrCode size={36} className="text-primary" />
           </div>
 
@@ -37,7 +37,7 @@ export default function VerifyBatch() {
           </p>
 
           {/* Search card */}
-          <div className="glass rounded-2xl p-6 border border-white/8 mb-5 text-left">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-6 border border-white/8 mb-5 text-left">
             <label className="block text-sm font-semibold mb-1.5">Batch ID</label>
             <p className="text-xs text-muted-foreground mb-3">
               Found on the product label, packaging, or QR code (e.g. <span className="font-mono">BATCH-2024-COFFEE-001</span>)
@@ -51,7 +51,7 @@ export default function VerifyBatch() {
                 className="font-mono"
                 autoFocus
               />
-              <Button onClick={handleVerify} className="glow-primary flex-shrink-0 gap-1.5">
+              <Button onClick={handleVerify} className="flex-shrink-0 gap-1.5">
                 <Search size={15} />
                 Verify
               </Button>
@@ -66,7 +66,7 @@ export default function VerifyBatch() {
               { icon: MapPin, label: "GPS Verified", desc: "Location-tracked at every step" },
               { icon: FileSearch, label: "Audit Ready", desc: "Full chain of custody" },
             ].map((item) => (
-              <div key={item.label} className="glass rounded-xl p-3.5 border border-white/6 text-center">
+              <div key={item.label} className="bg-card border border-border shadow-sm rounded-lg p-3.5 border border-white/6 text-center">
                 <item.icon size={18} className="text-primary mx-auto mb-1.5" />
                 <p className="text-[11px] font-semibold leading-tight">{item.label}</p>
                 <p className="text-[9px] text-muted-foreground leading-tight mt-1">{item.desc}</p>

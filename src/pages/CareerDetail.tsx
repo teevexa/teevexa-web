@@ -121,7 +121,7 @@ const CareerDetail = () => {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-5 px-4 text-center">
         <SEO title="Position not found" description="This role may have been filled or removed." noindex />
-        <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
+        <div className="w-16 h-16 rounded-lg bg-muted flex items-center justify-center">
           <Briefcase className="text-muted-foreground" size={32} />
         </div>
         <div>
@@ -162,7 +162,7 @@ const CareerDetail = () => {
         })}
       />
       {/* ── Hero ── */}
-      <section className="relative pt-32 pb-16  gradient-hero network-bg overflow-hidden">
+      <section className="relative pt-32 pb-16 gradient-hero overflow-hidden">
         <div className="container mx-auto relative z-10 animate-fade-in">
           <Link
             to="/careers"
@@ -200,8 +200,8 @@ const CareerDetail = () => {
               { icon: TrendingUp, label: "Learning Budget",     desc: "Annual personal learning allowance" },
               { icon: Users,      label: "Inclusive Culture",   desc: "50%+ women, 8+ nationalities" },
             ].map((b) => (
-              <div key={b.label} className="flex items-center gap-3 glass rounded-xl p-4">
-                <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+              <div key={b.label} className="flex items-center gap-3 bg-card border border-border shadow-sm rounded-lg p-4">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <b.icon size={17} className="text-primary" />
                 </div>
                 <div>
@@ -232,7 +232,7 @@ const CareerDetail = () => {
 
             {/* Right — application form */}
             <div className="lg:sticky lg:top-8 h-fit">
-              <div className="glass rounded-2xl p-7">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-7">
                 {submitted ? (
                   <div className="text-center py-8 animate-fade-in">
                     <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
@@ -298,7 +298,7 @@ const CareerDetail = () => {
                       <div className="space-y-1.5">
                         <Label>Resume (PDF)</Label>
                         <div
-                          className="glass rounded-xl border-dashed border-2 border-border p-4 text-center cursor-pointer hover:border-primary/50 transition-colors"
+                          className="bg-card border border-border shadow-sm rounded-lg border-dashed border-2 border-border p-4 text-center cursor-pointer hover:border-primary/50 transition-colors"
                           onClick={() => document.getElementById("resume-upload")?.click()}
                         >
                           <Upload size={18} className="mx-auto text-muted-foreground mb-1" />
@@ -327,7 +327,7 @@ const CareerDetail = () => {
                           placeholder="Why are you a great fit for this role?"
                         />
                       </div>
-                      <Button type="submit" size="lg" className="w-full glow-primary" disabled={submitting}>
+                      <Button type="submit" size="lg" className="w-full" disabled={submitting}>
                         {submitting ? "Submitting..." : <>Submit Application <ArrowRight size={16} className="ml-1" /></>}
                       </Button>
                       <p className="text-xs text-muted-foreground text-center">

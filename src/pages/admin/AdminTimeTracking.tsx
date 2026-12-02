@@ -62,7 +62,7 @@ const AdminTimeTracking = () => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin-time-tracking"] });
 
   const getProjectTitle = (id: string) => projects.find((p) => p.id === id)?.title || "Unknown";
-  const getTaskTitle = (id: string | null) => id ? (tasks.find((t) => t.id === id)?.title || "—") : "—";
+  const getTaskTitle = (id: string | null) => id ? (tasks.find((t) => t.id === id)?.title || "–") : "–";
   const getUserName = (id: string) => profiles.find((p) => p.user_id === id)?.display_name || "Unknown";
 
   const projectTasks = tasks.filter((t) => t.project_id === form.project_id);
@@ -164,15 +164,15 @@ const AdminTimeTracking = () => {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><Clock className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{totalHours.toFixed(1)}h</p><p className="text-sm text-muted-foreground">Total Hours</p></div>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><Calendar className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{filteredEntries.length}</p><p className="text-sm text-muted-foreground">Entries</p></div>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><User className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{hoursByUser.length}</p><p className="text-sm text-muted-foreground">Team Members</p></div>
         </CardContent></Card>
@@ -180,7 +180,7 @@ const AdminTimeTracking = () => {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-base flex items-center gap-2"><BarChart3 size={16} /> Hours by Project</CardTitle></CardHeader>
           <CardContent>
             {hoursByProject.length > 0 ? (
@@ -196,7 +196,7 @@ const AdminTimeTracking = () => {
             ) : <p className="text-sm text-muted-foreground text-center py-8">No data yet</p>}
           </CardContent>
         </Card>
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-base flex items-center gap-2"><User size={16} /> Hours by Team Member</CardTitle></CardHeader>
           <CardContent>
             {hoursByUser.length > 0 ? (
@@ -233,7 +233,7 @@ const AdminTimeTracking = () => {
       </div>
 
       {/* Table */}
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="p-4 space-y-2">{[...Array(5)].map((_, i) => <div key={i} className="h-10 rounded bg-muted animate-pulse" />)}</div>
@@ -255,7 +255,7 @@ const AdminTimeTracking = () => {
                     <TableCell className="text-sm">{getTaskTitle(e.task_id)}</TableCell>
                     <TableCell className="text-sm">{getUserName(e.user_id)}</TableCell>
                     <TableCell><span className="font-semibold">{Number(e.hours).toFixed(1)}h</span></TableCell>
-                    <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">{e.description || "—"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">{e.description || "–"}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         {e.user_id === user?.id && (
@@ -276,7 +276,7 @@ const AdminTimeTracking = () => {
 
       {/* Create / Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={(open) => { if (!open) { setDialogOpen(false); setEditingId(null); setForm(emptyForm()); } }}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>{editingId ? "Edit Time Entry" : "Log Time Entry"}</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <Select value={form.project_id} onValueChange={(v) => setForm((f) => ({ ...f, project_id: v, task_id: "" }))}>
@@ -294,7 +294,7 @@ const AdminTimeTracking = () => {
               <Input type="date" value={form.date} onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))} />
             </div>
             <Textarea placeholder="What did you work on?" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
-            <Button onClick={handleSubmit} className="w-full glow-primary">{editingId ? "Update Entry" : "Save Entry"}</Button>
+            <Button onClick={handleSubmit} className="w-full">{editingId ? "Update Entry" : "Save Entry"}</Button>
           </div>
         </DialogContent>
       </Dialog>

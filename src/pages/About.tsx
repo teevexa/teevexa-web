@@ -45,7 +45,7 @@ const About = () => (
   <>
     <SEO route="/about" />
     {/* ── Hero ── */}
-    <section className="relative min-h-[70vh] flex items-center gradient-hero network-bg overflow-hidden">
+    <section className="relative min-h-[70vh] flex items-center gradient-hero overflow-hidden">
       <div className="container mx-auto py-24 relative z-10 animate-fade-in">
         <div className="max-w-3xl">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">About Teevexa Ltd</span>
@@ -54,10 +54,10 @@ const About = () => (
             <span className="gradient-text">a Mark</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
-            A Nairobi-born, Kenya-registered technology company. We design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions — and our own supply chain products, live on Google Play.
+            A Nairobi-born, Kenya-registered technology company. We design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions, as well as our own supply chain products, live on Google Play.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button size="lg" className="glow-primary" asChild>
+            <Button size="lg" className=""asChild>
               <Link to="/start-project">Work With Us <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
@@ -90,7 +90,7 @@ const About = () => (
             <SectionHeading label="Our Story" title="Born from Two Worlds" align="left" />
             <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Most technology companies are built by people who love technology. Teevexa was built by someone who loves <span className="text-foreground font-medium">process integrity</span> — knowing what happened, when, and being able to prove it.
+                Most technology companies are built by people who love technology. Teevexa was built by someone who loves <span className="text-foreground font-medium">process integrity</span>: knowing what happened, when, and being able to prove it.
               </p>
               <p>
                 That instinct led us to supply chains. Producers make excellent products but often can't prove where they came from, and lose premium markets because of it. So we built <span className="text-primary font-semibold">Teevexa Trace</span> and <span className="text-primary font-semibold">Teevexa Field</span>, now live on Google Play.
@@ -116,8 +116,8 @@ const About = () => (
 
           {/* Mission / Vision */}
           <div className="space-y-5">
-            <div className="rounded-2xl border border-border p-7 hover:border-primary/40 transition-colors">
-              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+            <div className="rounded-lg border border-border p-7 hover:border-primary/40 transition-colors">
+              <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                 <Target className="text-primary" size={22} />
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Our Mission</h3>
@@ -125,8 +125,8 @@ const About = () => (
                 To deliver innovative, secure, and scalable digital solutions that drive measurable growth for businesses worldwide - without compromising on quality, speed, or integrity.
               </p>
             </div>
-            <div className="rounded-2xl border border-border p-7 hover:border-accent/40 transition-colors">
-              <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+            <div className="rounded-lg border border-border p-7 hover:border-accent/40 transition-colors">
+              <div className="w-11 h-11 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
                 <Globe className="text-accent" size={22} />
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Our Vision</h3>
@@ -134,8 +134,8 @@ const About = () => (
                 To be a globally trusted technology partner - the company that powers the next generation of enterprise applications and gives producers worldwide transparent, verifiable access to global markets.
               </p>
             </div>
-            <div className="rounded-2xl border border-primary/20 bg-primary/5 p-7">
-              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+            <div className="rounded-lg border border-primary/20 bg-primary/5 p-7">
+              <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                 <Leaf className="text-primary" size={22} />
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Why It Matters</h3>
@@ -162,7 +162,7 @@ const About = () => (
                     <span className="text-[9px] font-bold text-primary text-center leading-tight">{item.year}</span>
                   </div>
                 </div>
-                <div className="rounded-2xl border border-border p-6 hover:border-primary/30 hover:shadow-sm transition-all">
+                <div className="rounded-lg border border-border p-6 hover:border-primary/30 hover:shadow-sm transition-all">
                   <span className="sm:hidden text-xs font-bold text-primary block mb-1">{item.year}</span>
                   <h3 className="font-display font-bold text-base mb-2">{item.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
@@ -202,11 +202,11 @@ const About = () => (
           {/* Headshot */}
           <div className="flex flex-col items-center lg:items-start gap-5">
             <div className="relative">
-              <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-br from-primary/30 to-accent/20 blur-sm" />
+              <div className="absolute -inset-1.5 rounded-lg bg-gradient-to-br from-primary/30 to-accent/20 blur-sm" />
               <img
                 src={benjaminHeadshot}
                 alt="Benjamin Baya, Founder & Lead Software Engineer of Teevexa Ltd"
-                className="relative w-64 h-72 lg:w-full lg:h-80 object-cover object-top rounded-2xl"
+                className="relative w-64 h-72 lg:w-full lg:h-80 object-cover object-top rounded-lg"
               />
             </div>
             <div className="text-center lg:text-left">
@@ -233,7 +233,7 @@ const About = () => (
                 { icon: FlaskConical, label: "B.Eng Chemical Engineering" },
                 { icon: Code2,        label: "Software Engineer" },
               ].map((c) => (
-                <span key={c.label} className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-xs font-semibold text-foreground/80">
+                <span key={c.label} className="inline-flex items-center gap-2 bg-card border border-border shadow-sm rounded-full px-4 py-2 text-xs font-semibold text-foreground/80">
                   <c.icon size={13} className="text-primary" /> {c.label}
                 </span>
               ))}
@@ -248,7 +248,7 @@ const About = () => (
               </p>
               <p className="text-foreground/70 italic text-sm border-l-2 border-primary/40 pl-4">
                 "The problem with African supply chains isn't the quality of what's produced. It's the inability to prove it. That's a technology problem - and technology is exactly what we're here to fix."
-                <br /><span className="not-italic font-semibold text-foreground/80 text-xs mt-1 block">— Benjamin Baya</span>
+                <br /><span className="not-italic font-semibold text-foreground/80 text-xs mt-1 block">– Benjamin Baya</span>
               </p>
             </div>
           </div>
@@ -275,10 +275,10 @@ const About = () => (
           Ready to Build <span className="gradient-text">With Us?</span>
         </h2>
         <p className="text-muted-foreground mb-10 leading-relaxed">
-          Whether you want to start a project, explore Teevexa Trace, or join our growing team — we'd love to hear from you.
+          Whether you want to start a project, explore Teevexa Trace, or join our growing team, we'd love to hear from you.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" className="glow-primary px-8" asChild>
+          <Button size="lg" className="px-8" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
           <Button variant="outline" size="lg" className="px-8 bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10 hover:border-foreground/50" asChild>

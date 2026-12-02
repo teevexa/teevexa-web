@@ -116,7 +116,7 @@ const AdminMeetingNotes = () => {
     setDialogOpen(true);
   };
 
-  const getProjectTitle = (id: string) => projects.find((p) => p.id === id)?.title || "—";
+  const getProjectTitle = (id: string) => projects.find((p) => p.id === id)?.title || "–";
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -135,16 +135,16 @@ const AdminMeetingNotes = () => {
               {projects.map((p) => <SelectItem key={p.id} value={p.id}>{p.title}</SelectItem>)}
             </SelectContent>
           </Select>
-          <Button className="glow-primary" onClick={openNew}>
+          <Button className=""onClick={openNew}>
             <Plus size={16} className="mr-2" /> Add Notes
           </Button>
         </div>
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : notes.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">No meeting notes yet</p>
@@ -152,7 +152,7 @@ const AdminMeetingNotes = () => {
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -178,7 +178,7 @@ const AdminMeetingNotes = () => {
                       <span className="flex items-center gap-1.5 text-xs text-primary/80">
                         <CheckSquare size={12} /> {n.action_items.length}
                       </span>
-                    ) : <span className="text-xs text-muted-foreground">—</span>}
+                    ) : <span className="text-xs text-muted-foreground">–</span>}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
@@ -198,7 +198,7 @@ const AdminMeetingNotes = () => {
       )}
 
       <Dialog open={dialogOpen} onOpenChange={(o) => { setDialogOpen(o); if (!o) { setEditId(null); setForm(emptyForm); } }}>
-        <DialogContent className="glass max-w-xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-display flex items-center gap-2">
               <NotebookText size={18} className="text-primary" />
@@ -223,7 +223,7 @@ const AdminMeetingNotes = () => {
             </div>
             <div className="space-y-1.5">
               <Label>Title *</Label>
-              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g. Sprint Review — Week 4" />
+              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g. Sprint Review: Week 4" />
             </div>
             <div className="space-y-1.5">
               <Label>Attendees</Label>
@@ -241,7 +241,7 @@ const AdminMeetingNotes = () => {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => { setDialogOpen(false); setEditId(null); setForm(emptyForm); }}>Cancel</Button>
-            <Button className="glow-primary" disabled={!form.project_id || !form.title || !form.summary || saveMutation.isPending} onClick={() => saveMutation.mutate()}>
+            <Button className=""disabled={!form.project_id || !form.title || !form.summary || saveMutation.isPending} onClick={() => saveMutation.mutate()}>
               {saveMutation.isPending ? "Saving…" : editId ? "Save Changes" : "Save Notes"}
             </Button>
           </DialogFooter>

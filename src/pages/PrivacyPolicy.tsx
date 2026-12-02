@@ -54,7 +54,7 @@ const PrivacyPolicy = () => (
           <><Em>Contact Data:</Em> Email address, phone number, mailing address.</>,
           <><Em>Account Data:</Em> Username, password, account preferences and settings.</>,
           <><Em>Project Data:</Em> Project requirements, briefs, budgets, timelines, and files submitted through our portal.</>,
-          <><Em>Financial Data:</Em> Billing address and payment details (processed via PCI-DSS compliant third-party processors — we do not store raw card data).</>,
+          <><Em>Financial Data:</Em> Billing address and payment details (processed via PCI-DSS compliant third-party processors; we do not store raw card data).</>,
           <><Em>Communication Data:</Em> Messages, feedback, support tickets, consultation notes, and correspondence with us.</>,
           <><Em>Employment Data:</Em> CVs, cover letters, and portfolios submitted through our careers page.</>,
         ]} />
@@ -72,8 +72,8 @@ const PrivacyPolicy = () => (
       <p>We process your personal data under the following legal grounds:</p>
       <LegalList items={[
         <><Em>Contractual Necessity:</Em> To fulfil our obligations under a contract with you or your organization (e.g., delivering project services, managing the client portal).</>,
-        <><Em>Consent:</Em> Where you have provided explicit, informed consent — for example, to receive marketing communications or enable non-essential cookies. You may withdraw consent at any time.</>,
-        <><Em>Legitimate Interests:</Em> To improve our services, ensure platform security, conduct analytics, and communicate about related services — provided these interests are not overridden by your fundamental rights and freedoms.</>,
+        <><Em>Consent:</Em> Where you have provided explicit, informed consent, for example to receive marketing communications or enable non-essential cookies. You may withdraw consent at any time.</>,
+        <><Em>Legitimate Interests:</Em> To improve our services, ensure platform security, conduct analytics, and communicate about related services, provided these interests are not overridden by your fundamental rights and freedoms.</>,
         <><Em>Legal Obligation:</Em> To comply with applicable laws, regulations, tax obligations, or lawful requests from public authorities.</>,
       ]} />
     </LegalSection>
@@ -108,7 +108,7 @@ const PrivacyPolicy = () => (
 
     <LegalSection id="international-transfers" number="7" title="International Data Transfers">
       <p>
-        As a company that works with global clients and technology providers, your personal data may be transferred to, stored, and processed in countries outside your home jurisdiction — including countries that may have different data protection standards.
+        As a company that works with global clients and technology providers, your personal data may be transferred to, stored, and processed in countries outside your home jurisdiction, including countries that may have different data protection standards.
       </p>
       <p>
         When we transfer personal data internationally, we implement appropriate safeguards, including:
@@ -211,7 +211,7 @@ const PrivacyPolicy = () => (
     <LegalSection id="contact" number="14" title="Contact Us">
       <p>For questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact our Data Protection Officer:</p>
       <LegalContactBox>
-        <p className="font-semibold text-foreground">TEEVEXA — Data Protection Officer</p>
+        <p className="font-semibold text-foreground">TEEVEXA, Data Protection Officer</p>
         <p>Email: <span className="text-primary font-medium">hello@teevexa.com</span></p>
         <p>Phone: <span className="text-foreground/70">+254 783 797 132</span></p>
         <p>Address: <span className="text-foreground/70">Nairobi, Kenya</span></p>

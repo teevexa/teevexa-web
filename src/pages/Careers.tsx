@@ -24,10 +24,10 @@ interface Job {
 const benefits = [
   { icon: Globe,         title: "Remote-First",          desc: "Work from anywhere in the world. We've built async-first processes that keep every team member aligned." },
   { icon: TrendingUp,    title: "Annual Learning Budget", desc: "Every team member gets a personal budget for courses, conferences, books, and certifications." },
-  { icon: Heart,         title: "Mental Health Days",     desc: "Generous leave policy plus dedicated mental health days — great work comes from energised people." },
+  { icon: Heart,         title: "Mental Health Days",     desc: "Generous leave policy plus dedicated mental health days, because great work comes from energised people." },
   { icon: GraduationCap, title: "Mentorship Program",    desc: "Senior engineers mentor juniors. Every new hire gets a dedicated guide for their first 90 days." },
   { icon: DollarSign,    title: "Competitive Pay",        desc: "Market-leading salaries benchmarked against global standards, not just local norms." },
-  { icon: Coffee,        title: "Team Retreats",          desc: "Twice-yearly in-person team gatherings — Nairobi and our global hubs — to bond, plan, and celebrate wins." },
+  { icon: Coffee,        title: "Team Retreats",          desc: "Twice-yearly in-person team gatherings in Nairobi and our global hubs, to bond, plan, and celebrate wins." },
 ];
 
 const Careers = () => {
@@ -59,7 +59,7 @@ const Careers = () => {
     <>
       <SEO route="/careers" />
       {/* ── Hero ── */}
-      <section className="relative py-32  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-32 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Careers at Teevexa</span>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
@@ -71,7 +71,7 @@ const Careers = () => {
           <div className="flex flex-wrap justify-center gap-4">
             <Button
               size="lg"
-              className="glow-primary px-8"
+              className="px-8"
               onClick={() => document.getElementById("positions")?.scrollIntoView({ behavior: "smooth" })}
             >
               View Open Positions <ArrowRight size={18} className="ml-2" />
@@ -108,15 +108,15 @@ const Careers = () => {
           <SectionHeading
             label="Why Teevexa"
             title="A Place Where You'll Thrive"
-            description="We invest in our people the same way we invest in our products — with intention and craft."
+            description="We invest in our people the same way we invest in our products: with intention and craft."
           />
           <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((b) => (
               <div
                 key={b.title}
-                className="glass rounded-2xl p-7 group hover:border-primary/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300"
+                className="bg-card border border-border shadow-sm rounded-lg p-7 group hover:border-primary/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
                   <b.icon className="text-primary group-hover:scale-110 transition-transform" size={24} />
                 </div>
                 <h3 className="font-display font-bold text-base mb-2">{b.title}</h3>
@@ -141,8 +141,8 @@ const Careers = () => {
               { icon: Zap,    title: "Ambitious",       desc: "We tackle problems that most companies avoid." },
               { icon: Shield, title: "Accountable",     desc: "We own our work, our mistakes, and our solutions." },
             ].map((v) => (
-              <div key={v.title} className="rounded-2xl border border-border p-7 hover:border-primary/40 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 mx-auto">
+              <div key={v.title} className="rounded-lg border border-border p-7 hover:border-primary/40 transition-colors">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 mx-auto">
                   <v.icon className="text-primary" size={22} />
                 </div>
                 <h3 className="font-display font-bold mb-2">{v.title}</h3>
@@ -156,12 +156,12 @@ const Careers = () => {
       {/* ── Open Positions ── */}
       <section id="positions" className="py-24">
         <div className="container mx-auto">
-          <SectionHeading label="Open Positions" title="Current Openings" description="We hire for talent, potential, and cultural fit — not just credentials." />
+          <SectionHeading label="Open Positions" title="Current Openings" description="We hire for talent, potential, and cultural fit, not just credentials." />
 
           {jobs.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-3">
               <Select value={deptFilter} onValueChange={setDeptFilter}>
-                <SelectTrigger className="w-52 glass">
+                <SelectTrigger className="w-52 bg-card border border-border shadow-sm">
                   <SelectValue placeholder="Department" />
                 </SelectTrigger>
                 <SelectContent>
@@ -170,7 +170,7 @@ const Careers = () => {
                 </SelectContent>
               </Select>
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="w-48 glass">
+                <SelectTrigger className="w-48 bg-card border border-border shadow-sm">
                   <SelectValue placeholder="Employment Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -185,11 +185,11 @@ const Careers = () => {
             {loading ? (
               <div className="space-y-4">
                 {[...Array(3)].map((_, i) => (
-                  <div key={i} className="glass rounded-2xl p-6 animate-pulse h-24" />
+                  <div key={i} className="bg-card border border-border shadow-sm rounded-lg p-6 animate-pulse h-24" />
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="text-center py-20 glass rounded-2xl">
+              <div className="text-center py-20 bg-card border border-border shadow-sm rounded-lg">
                 <Briefcase className="mx-auto text-muted-foreground mb-4 opacity-30" size={56} />
                 <p className="text-lg font-display font-semibold mb-2">No open positions right now</p>
                 <p className="text-sm text-muted-foreground mb-6">
@@ -203,7 +203,7 @@ const Careers = () => {
               filtered.map((job) => (
                 <div
                   key={job.id}
-                  className="glass rounded-2xl p-6 group hover:border-primary/50 hover:shadow-md transition-all duration-300"
+                  className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/50 hover:shadow-md transition-all duration-300"
                 >
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex-1">
@@ -230,7 +230,7 @@ const Careers = () => {
                         </p>
                       )}
                     </div>
-                    <Button asChild className="shrink-0 glow-primary">
+                    <Button asChild className="shrink-0">
                       <Link to={`/careers/${job.slug}`}>
                         Apply Now <ArrowRight size={14} className="ml-1" />
                       </Link>
@@ -250,9 +250,9 @@ const Careers = () => {
             Don't See a <span className="gradient-text">Perfect Fit?</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-10">
-            We're always looking for exceptional people. Send an open application — we'll keep your profile on file and reach out when the right role opens.
+            We're always looking for exceptional people. Send an open application, and we'll keep your profile on file and reach out when the right role opens.
           </p>
-          <Button size="lg" className="glow-primary px-10" asChild>
+          <Button size="lg" className="px-10" asChild>
             <Link to="/contact">Send Open Application <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
         </div>

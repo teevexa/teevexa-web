@@ -165,25 +165,25 @@ const AdminDashboard = () => {
   const { stats, projectStatusData = [], revenueData = [], leadTrend = [], taskStats = [], recentLeads = [], overdueItems = { tasks: 0, milestones: 0, invoices: 0 } } = data || {};
 
   const statWidgets = [
-    ...(isFullAdmin || isPM ? [{ label: "Total Leads", value: stats?.leads ?? "—", icon: Target, color: "text-primary" }] : []),
-    { label: "Active Projects", value: stats?.projects ?? "—", icon: FolderKanban, color: "text-accent" },
+    ...(isFullAdmin || isPM ? [{ label: "Total Leads", value: stats?.leads ?? "–", icon: Target, color: "text-primary" }] : []),
+    { label: "Active Projects", value: stats?.projects ?? "–", icon: FolderKanban, color: "text-accent" },
     ...(isFullAdmin || isPM ? [
-      { label: "Revenue (KES)", value: stats ? `KSh ${stats.revenueByKES.toLocaleString()}` : "—", icon: TrendingUp, color: "text-success" },
+      { label: "Revenue (KES)", value: stats ? `KSh ${stats.revenueByKES.toLocaleString()}` : "–", icon: TrendingUp, color: "text-success" },
       ...(stats?.revenueByUSD ? [{ label: "Revenue (USD)", value: `$${stats.revenueByUSD.toLocaleString()}`, icon: TrendingUp, color: "text-success" }] : []),
       ...Object.entries(stats?.revenueOther ?? {}).map(([code, total]) => ({ label: `Revenue (${code})`, value: formatCurrency(total as number, code), icon: TrendingUp, color: "text-success" })),
-      { label: "Consultations", value: stats?.consultations ?? "—", icon: CalendarDays, color: "text-primary" },
-      { label: "Invoices", value: stats?.invoices ?? "—", icon: Receipt, color: "text-accent" },
+      { label: "Consultations", value: stats?.consultations ?? "–", icon: CalendarDays, color: "text-primary" },
+      { label: "Invoices", value: stats?.invoices ?? "–", icon: Receipt, color: "text-accent" },
     ] : []),
-    ...(isFullAdmin ? [{ label: "Users", value: stats?.users ?? "—", icon: Users, color: "text-primary" }] : []),
+    ...(isFullAdmin ? [{ label: "Users", value: stats?.users ?? "–", icon: Users, color: "text-primary" }] : []),
   ];
 
   const Skeleton = () => (
     <div className="space-y-8 animate-fade-in">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {[...Array(4)].map((_, i) => <div key={i} className="h-28 rounded-xl bg-muted animate-pulse" />)}
+        {[...Array(4)].map((_, i) => <div key={i} className="h-28 rounded-lg bg-muted animate-pulse" />)}
       </div>
       <div className="grid lg:grid-cols-2 gap-6">
-        {[...Array(2)].map((_, i) => <div key={i} className="h-64 rounded-xl bg-muted animate-pulse" />)}
+        {[...Array(2)].map((_, i) => <div key={i} className="h-64 rounded-lg bg-muted animate-pulse" />)}
       </div>
     </div>
   );
@@ -197,7 +197,7 @@ const AdminDashboard = () => {
           <h1 className="font-display font-bold text-2xl">
             {role === "developer" ? "Developer Dashboard" : role === "project_manager" ? "PM Dashboard" : "Admin Dashboard"}
           </h1>
-          <p className="text-sm text-muted-foreground mt-1 capitalize">{role?.replace("_", " ")} view</p>
+          <p className="text-sm text-muted-foreground mt-1 capitalize">{role?.replace("_","")} view</p>
         </div>
 
         {/* Quick Actions */}
@@ -222,7 +222,7 @@ const AdminDashboard = () => {
       {/* Stat Cards */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {statWidgets.map((w) => (
-          <Card key={w.label} className="glass">
+          <Card key={w.label} className="bg-card border border-border shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">{w.label}</CardTitle>
               <w.icon size={18} className={w.color} />
@@ -262,7 +262,7 @@ const AdminDashboard = () => {
       {/* Charts Row 1 */}
       {(isFullAdmin || isPM) && (
         <div className="grid lg:grid-cols-2 gap-6">
-          <Card className="glass">
+          <Card className="bg-card border border-border shadow-sm">
             <CardHeader><CardTitle className="text-lg">Revenue Trend</CardTitle></CardHeader>
             <CardContent>
               {revenueData.length === 0 ? (
@@ -296,7 +296,7 @@ const AdminDashboard = () => {
             </CardContent>
           </Card>
 
-          <Card className="glass">
+          <Card className="bg-card border border-border shadow-sm">
             <CardHeader><CardTitle className="text-lg">Leads & Consultations</CardTitle></CardHeader>
             <CardContent>
               {leadTrend.length === 0 ? (
@@ -320,7 +320,7 @@ const AdminDashboard = () => {
 
       {/* Charts Row 2 */}
       <div className="grid lg:grid-cols-3 gap-6">
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-lg">Project Status</CardTitle></CardHeader>
           <CardContent>
             {projectStatusData.length === 0 ? (
@@ -341,7 +341,7 @@ const AdminDashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardHeader><CardTitle className="text-lg">Task Distribution</CardTitle></CardHeader>
           <CardContent>
             {taskStats.length === 0 ? (
@@ -363,7 +363,7 @@ const AdminDashboard = () => {
         </Card>
 
         {(isFullAdmin || isPM) && (
-          <Card className="glass">
+          <Card className="bg-card border border-border shadow-sm">
             <CardHeader>
               <CardTitle className="text-lg flex items-center justify-between">
                 Recent Leads

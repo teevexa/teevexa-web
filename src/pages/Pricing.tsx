@@ -53,7 +53,7 @@ export default function Pricing() {
     <>
       <SEO route="/pricing" />
 
-      <section className="relative py-24  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-24 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">Pricing</span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight">
@@ -70,9 +70,9 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-20  section-card">
+      <section className="py-20 section-card">
         <div className="container mx-auto grid md:grid-cols-2 gap-6">
-          <div className="glass rounded-2xl border border-primary/40 p-8 shadow-lg shadow-primary/10 relative">
+          <div className="bg-card border border-border shadow-sm rounded-lg border border-primary/40 p-8 shadow-lg shadow-primary/10 relative">
             <span className="absolute -top-3 left-6 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30">Available now</span>
             <h2 className="font-display font-bold text-2xl">Free during launch</h2>
             <p className="text-sm text-muted-foreground mt-1 mb-6">Everything you need to start tracing.</p>
@@ -82,7 +82,7 @@ export default function Pricing() {
               ))}
             </ul>
           </div>
-          <div className="glass rounded-2xl border border-border p-8">
+          <div className="bg-card border border-border shadow-sm rounded-lg border border-border p-8">
             <h2 className="font-display font-bold text-2xl">Enterprise & integrations</h2>
             <p className="text-sm text-muted-foreground mt-1 mb-6">For larger organisations with custom needs.</p>
             <ul className="space-y-3 mb-8">
@@ -97,7 +97,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-16  section-teal">
+      <section className="py-16 section-teal">
         <div className="container mx-auto">
           <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
@@ -120,7 +120,7 @@ export default function Pricing() {
           <SectionHeading label="FAQ" title="Frequently Asked Questions" />
           <div className="mt-10 space-y-3">
             {faqs.map((faq, i) => (
-              <div key={faq.q} className="glass rounded-xl border border-border overflow-hidden">
+              <div key={faq.q} className="bg-card border border-border shadow-sm rounded-lg border border-border overflow-hidden">
                 <button
                   type="button"
                   aria-expanded={openFaq === i}

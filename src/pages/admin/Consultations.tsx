@@ -187,16 +187,16 @@ const Consultations = () => {
       </div>
 
       {loading ? (
-        <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : sorted.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-12 text-center">
             <CalendarDays className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="text-muted-foreground">No consultations found.</p>
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -222,7 +222,7 @@ const Consultations = () => {
                     {new Date(b.selected_date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                   </TableCell>
                   <TableCell className="text-sm">{b.selected_time}{b.starts_at ? "" : <span className="text-xs text-muted-foreground"> ({b.timezone})</span>}</TableCell>
-                  <TableCell className="text-sm">{b.company || "—"}</TableCell>
+                  <TableCell className="text-sm">{b.company || "–"}</TableCell>
                   <TableCell>
                     <Badge className={STATUS_STYLES[b.status] || ""}>{STATUS_LABELS[b.status] || b.status}</Badge>
                   </TableCell>
@@ -233,7 +233,7 @@ const Consultations = () => {
                           <Video size={12} /> Start
                         </Button>
                       </a>
-                    ) : <span className="text-muted-foreground text-xs">—</span>}
+                    ) : <span className="text-muted-foreground text-xs">–</span>}
                   </TableCell>
                   <TableCell>
                     <Button size="icon" variant="ghost" onClick={() => openBooking(b)}>
@@ -249,7 +249,7 @@ const Consultations = () => {
 
       {/* Detail Dialog */}
       <Dialog open={!!selected} onOpenChange={(o) => { if (!o) { setSelected(null); setLeadNotes(""); setLeadCreated(null); } }}>
-        <DialogContent className="glass max-w-lg max-h-[88vh] overflow-auto">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg max-h-[88vh] overflow-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between pr-6">
               <span>Consultation Details</span>
@@ -265,10 +265,10 @@ const Consultations = () => {
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                 <div><span className="text-muted-foreground block">Name</span><p className="font-medium">{selected.full_name}</p></div>
                 <div><span className="text-muted-foreground block">Email</span><p><a href={`mailto:${selected.email}`} className="text-primary hover:underline">{selected.email}</a></p></div>
-                <div><span className="text-muted-foreground block">Phone</span><p>{selected.phone || "—"}</p></div>
-                <div><span className="text-muted-foreground block">Company</span><p>{selected.company || "—"}</p></div>
+                <div><span className="text-muted-foreground block">Phone</span><p>{selected.phone || "–"}</p></div>
+                <div><span className="text-muted-foreground block">Company</span><p>{selected.company || "–"}</p></div>
                 <div><span className="text-muted-foreground block">Date</span><p>{new Date(selected.selected_date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" })}</p></div>
-                <div><span className="text-muted-foreground block">{selected.starts_at ? "Time (Nairobi)" : "Time"}</span><p>{selected.selected_time}{selected.starts_at ? "" : ` (${selected.timezone})`}</p></div>
+                <div><span className="text-muted-foreground block">{selected.starts_at ? "Time (Nairobi)" : "Time"}</span><p>{selected.selected_time}{selected.starts_at ? "" :` (${selected.timezone})`}</p></div>
                 <div>
                   <span className="text-muted-foreground block">Visitor time zone</span>
                   <p className="text-xs">
@@ -280,7 +280,7 @@ const Consultations = () => {
                     })()}
                   </p>
                 </div>
-                <div><span className="text-muted-foreground block">Zoom ID</span><p className="text-xs">{selected.zoom_meeting_id || "—"}</p></div>
+                <div><span className="text-muted-foreground block">Zoom ID</span><p className="text-xs">{selected.zoom_meeting_id || "–"}</p></div>
               </div>
 
               {selected.notes && (
@@ -295,7 +295,7 @@ const Consultations = () => {
                 <div className="flex gap-2 flex-wrap">
                   {selected.zoom_start_url && (
                     <a href={selected.zoom_start_url} target="_blank" rel="noopener noreferrer">
-                      <Button size="sm" className="gap-1.5 glow-primary">
+                      <Button size="sm" className="gap-1.5">
                         <Video size={13} /> Start Meeting (Host)
                       </Button>
                     </a>

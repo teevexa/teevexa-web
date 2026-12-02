@@ -17,8 +17,8 @@ const DELETED_DATA = [
 ];
 
 const RETAINED_DATA = [
-  "Supply chain events you logged — anonymised (your identity is removed but the event record is kept to preserve the integrity of the supply chain timeline for your organisation's clients)",
-  "Blockchain transaction records on the Polygon network — these are immutable by design and cannot be erased from a public blockchain",
+  "Supply chain events you logged, anonymised (your identity is removed but the event record is kept to preserve the integrity of the supply chain timeline for your organisation's clients)",
+  "Blockchain transaction records on the Polygon network: these are immutable by design and cannot be erased from a public blockchain",
 ];
 
 export default function AccountDeletion() {

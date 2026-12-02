@@ -70,7 +70,7 @@ const Contact = () => {
       <SEO route="/contact" />
 
       {/* ── Hero ── */}
-      <section className="relative py-32  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-32 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Get in Touch</span>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
@@ -80,7 +80,7 @@ const Contact = () => {
             Have a question, a project idea, or just want to explore what's possible? We'd love to hear from you.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="glow-primary px-8" asChild>
+            <Button size="lg" className="px-8" asChild>
               <Link to="/book-consultation">Book a Free Call <CalendarDays className="ml-2" size={18} /></Link>
             </Button>
             <Button variant="outline" size="lg" className="px-8" asChild>
@@ -93,7 +93,7 @@ const Contact = () => {
       {/* ── Quick Actions ── */}
       <section className="section-teal py-10">
         <div className="container mx-auto">
-          <div className="flex flex-col sm:flex-row sm:divide-x divide-border/50 rounded-2xl border border-border/50 bg-background overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:divide-x divide-border/50 rounded-lg border border-border/50 bg-background overflow-hidden">
             {[
               { icon: MessageSquare, title: "Send a Message", desc: "General enquiries & questions", link: "#contact-form" },
               { icon: CalendarDays,  title: "Book a Call",    desc: "20-min free consultation",     link: "/book-consultation" },
@@ -128,7 +128,7 @@ const Contact = () => {
                 <p className="text-muted-foreground text-sm">We read every message and reply within one business day.</p>
               </div>
               {submitted ? (
-                <div className="glass rounded-2xl p-12 text-center animate-fade-in">
+                <div className="bg-card border border-border shadow-sm rounded-lg p-12 text-center animate-fade-in">
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
                     <CheckCircle className="text-primary" size={32} />
                   </div>
@@ -136,7 +136,7 @@ const Contact = () => {
                   <p className="text-muted-foreground text-sm">We'll get back to you within one business day.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 space-y-5">
+                <form onSubmit={handleSubmit} className="bg-card border border-border shadow-sm rounded-lg p-8 space-y-5">
                   {/* ── Honeypot — hidden from real users, bait for bots ── */}
                   <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
                     <label htmlFor="website">Website</label>
@@ -173,7 +173,7 @@ const Contact = () => {
                       placeholder="Tell us about your project, question, or idea..."
                     />
                   </div>
-                  <Button type="submit" size="lg" className="w-full glow-primary" disabled={loading}>
+                  <Button type="submit" size="lg" className="w-full" disabled={loading}>
                     {loading ? "Sending..." : "Send Message"}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
@@ -186,23 +186,23 @@ const Contact = () => {
 
             {/* Info sidebar */}
             <div className="lg:col-span-2 space-y-5">
-              <div className="glass rounded-2xl p-6">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6">
                 <h2 className="font-display font-semibold mb-5">Contact Information</h2>
                 <div className="space-y-4">
                   <a href="mailto:hello@teevexa.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors group">
-                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
                       <Mail size={16} className="text-primary" />
                     </div>
                     hello@teevexa.com
                   </a>
                   <a href="tel:+254783797132" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors group">
-                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
                       <Phone size={16} className="text-primary" />
                     </div>
                     +254 783 797 132
                   </a>
                   <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <MapPin size={16} className="text-primary" />
                     </div>
                     <div>
@@ -211,7 +211,7 @@ const Contact = () => {
                     </div>
                   </div>
                   <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Clock size={16} className="text-primary" />
                     </div>
                     <div>
@@ -223,7 +223,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="glass rounded-2xl p-6">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6">
                 <h2 className="font-display font-semibold mb-4">Follow Us</h2>
                 <div className="flex gap-3">
                   {[
@@ -238,7 +238,7 @@ const Contact = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="w-10 h-10 rounded-xl glass flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                      className="w-10 h-10 rounded-lg bg-card border border-border shadow-sm flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
                     >
                       <Icon size={18} />
                     </a>
@@ -262,11 +262,11 @@ const Contact = () => {
                 Questions people ask before reaching out
               </h2>
               <p className="text-muted-foreground text-sm leading-relaxed mb-8">
-                If you don't see what you're looking for, just send us a message — we're happy to help.
+                If you don't see what you're looking for, just send us a message. We're happy to help.
               </p>
-              <div className="glass rounded-2xl p-5 space-y-4">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-5 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <HelpCircle className="text-primary" size={16} />
                   </div>
                   <div>
@@ -274,7 +274,7 @@ const Contact = () => {
                     <p className="text-xs text-muted-foreground">We reply within one business day.</p>
                   </div>
                 </div>
-                <Button size="sm" className="w-full glow-primary" asChild>
+                <Button size="sm" className="w-full" asChild>
                   <a href="#contact-form">Send Us a Message</a>
                 </Button>
                 <Button size="sm" variant="outline" className="w-full" asChild>
@@ -290,7 +290,7 @@ const Contact = () => {
                   <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-primary mb-3">
                     {group.group}
                   </p>
-                  <Accordion type="single" collapsible className="glass rounded-2xl overflow-hidden divide-y divide-border">
+                  <Accordion type="single" collapsible className="bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
                     {group.items.map((faq, i) => (
                       <AccordionItem key={i} value={`${group.group}-${i}`} className="border-0 px-6">
                         <AccordionTrigger className="text-sm font-semibold text-left hover:no-underline hover:text-primary py-5 gap-4">

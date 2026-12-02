@@ -147,14 +147,14 @@ const AdminDeliverables = () => {
       {isLoading ? (
         <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-12 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : deliverables.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-12 text-center">
             <FileCheck className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="text-muted-foreground">No deliverables submitted yet.</p>
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -182,7 +182,7 @@ const AdminDeliverables = () => {
                         onClick={() => getFileUrl(d.file_path!)}>
                         <ExternalLink size={12} /> {d.file_name.length > 20 ? d.file_name.slice(0, 20) + "…" : d.file_name}
                       </Button>
-                    ) : "—"}
+                    ) : "–"}
                   </TableCell>
                   <TableCell><Badge className={statusColor[d.status] || ""}>{d.status}</Badge></TableCell>
                   <TableCell className="text-xs">{new Date(d.submitted_at).toLocaleDateString()}</TableCell>
@@ -208,7 +208,7 @@ const AdminDeliverables = () => {
       )}
 
       <Dialog open={showNew} onOpenChange={setShowNew}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>Submit Deliverable for Review</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <Select value={form.project_id} onValueChange={(v) => setForm({ ...form, project_id: v })}>

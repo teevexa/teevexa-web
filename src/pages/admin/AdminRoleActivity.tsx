@@ -90,26 +90,26 @@ const AdminRoleActivity = () => {
 
       {/* Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><Users className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{filtered.length}</p><p className="text-sm text-muted-foreground">Team Members</p></div>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><ListTodo className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{totalTasks}</p><p className="text-sm text-muted-foreground">Total Tasks</p></div>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><FolderKanban className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{totalCompleted}</p><p className="text-sm text-muted-foreground">Completed</p></div>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-6 flex items-center gap-4">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-6 flex items-center gap-4">
           <div className="p-3 rounded-lg bg-primary/10"><Clock className="text-primary" size={24} /></div>
           <div><p className="text-2xl font-bold">{totalHours.toFixed(1)}h</p><p className="text-sm text-muted-foreground">Total Hours</p></div>
         </CardContent></Card>
       </div>
 
       {/* Workload Chart */}
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader><CardTitle className="text-base">Team Workload Overview</CardTitle></CardHeader>
         <CardContent>
           {chartData.length > 0 ? (
@@ -143,7 +143,7 @@ const AdminRoleActivity = () => {
       </div>
 
       {/* Table — rows are clickable to drill into that member's tasks */}
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="p-4 space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-10 rounded bg-muted animate-pulse" />)}</div>

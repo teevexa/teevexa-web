@@ -53,7 +53,7 @@ const Projects = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : projects.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <FolderKanban className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No projects yet</p>
@@ -64,7 +64,7 @@ const Projects = () => {
         <div className="grid gap-4">
           {projects.map((p) => (
             <Link key={p.id} to={`/client-portal/projects/${p.id}`}>
-              <Card className="glass hover:border-primary/40 transition-all group">
+              <Card className="bg-card border border-border shadow-sm hover:border-primary/40 transition-all group">
                 <CardHeader className="flex flex-row items-start justify-between">
                   <div className="flex-1 min-w-0 pr-4">
                     <CardTitle className="text-lg group-hover:text-primary transition-colors">{p.title}</CardTitle>

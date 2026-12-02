@@ -131,14 +131,14 @@ const AdminSupportTickets = () => {
       {isLoading ? (
         <div className="space-y-2">{[...Array(5)].map((_, i) => <div key={i} className="h-12 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : filtered.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-12 text-center">
             <LifeBuoy className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="text-muted-foreground">No support tickets.</p>
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -166,7 +166,7 @@ const AdminSupportTickets = () => {
       )}
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="glass max-w-lg max-h-[85vh] flex flex-col">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg max-h-[85vh] flex flex-col">
           <DialogHeader>
             <DialogTitle>{selected?.subject}</DialogTitle>
             <div className="flex flex-wrap gap-2 mt-2">

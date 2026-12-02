@@ -90,9 +90,9 @@ const Proposals = () => {
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">{[...Array(3)].map((_, i) => <div key={i} className="h-20 rounded-xl bg-muted animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(3)].map((_, i) => <div key={i} className="h-20 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : proposals.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">No proposals yet</p>
@@ -102,12 +102,12 @@ const Proposals = () => {
       ) : (
         <div className="space-y-4">
           {proposals.map((p) => (
-            <Card key={p.id} className={`glass hover:border-primary/30 transition-all cursor-pointer ${p.status === "sent" && !isExpired(p) ? "border-primary/30" : ""}`} onClick={() => setSelected(p)}>
+            <Card key={p.id} className={`bg-card border border-border shadow-sm hover:border-primary/30 transition-all cursor-pointer ${p.status === "sent" && !isExpired(p) ? "border-primary/30" : ""}`} onClick={() => setSelected(p)}>
               <CardHeader className="flex flex-row items-start justify-between pb-2">
                 <div className="space-y-1">
                   <CardTitle className="text-base">{p.title}</CardTitle>
                   <p className="text-xs text-muted-foreground">
-                    Sent {p.sent_at ? new Date(p.sent_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}
+                    Sent {p.sent_at ? new Date(p.sent_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "N/A"}
                     {p.valid_until && !isExpired(p) && ` · Valid until ${new Date(p.valid_until).toLocaleDateString()}`}
                     {isExpired(p) && " · Expired"}
                   </p>
@@ -134,7 +134,7 @@ const Proposals = () => {
       {/* View + Respond Dialog */}
       <Dialog open={!!selected} onOpenChange={(o) => { if (!o) { setSelected(null); setResponding(null); } }}>
         {selected && (
-          <DialogContent className="glass max-w-xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="bg-card border border-border shadow-sm max-w-xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="font-display flex items-center gap-2">
                 <FileText size={18} className="text-primary" />
@@ -183,7 +183,7 @@ const Proposals = () => {
                   {responding === "rejected" && respondMutation.isPending ? "Declining…" : "Decline"}
                 </Button>
                 <Button
-                  className="flex-1 glow-primary"
+                  className="flex-1"
                   disabled={respondMutation.isPending}
                   onClick={() => { setResponding("approved"); respondMutation.mutate("approved"); }}
                 >

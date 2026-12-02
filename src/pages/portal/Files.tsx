@@ -97,7 +97,7 @@ const Files = () => {
           />
         </div>
         <Select value={filter} onValueChange={setFilter}>
-          <SelectTrigger className="w-48 glass"><SelectValue placeholder="Filter by project" /></SelectTrigger>
+          <SelectTrigger className="w-48 bg-card border border-border shadow-sm"><SelectValue placeholder="Filter by project" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Projects</SelectItem>
             {projects.map((p) => <SelectItem key={p.id} value={p.id}>{p.title}</SelectItem>)}
@@ -110,7 +110,7 @@ const Files = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : filtered.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <FolderOpen className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">{search ? "No files match your search" : "No files yet"}</p>
@@ -126,7 +126,7 @@ const Files = () => {
             const Icon = kindIcon[kind];
             const iconColor = kindColor[kind];
             return (
-              <Card key={f.id} className="glass hover:border-primary/30 transition-colors">
+              <Card key={f.id} className="bg-card border border-border shadow-sm hover:border-primary/30 transition-colors">
                 <CardContent className="py-3 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
                     <Icon size={20} className={`${iconColor} shrink-0`} />

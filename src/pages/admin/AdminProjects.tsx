@@ -70,9 +70,9 @@ const AdminProjects = () => {
       </div>
 
       {loading ? <p className="text-muted-foreground">Loading...</p> : projects.length === 0 ? (
-        <Card className="glass"><CardContent className="py-12 text-center"><FolderKanban className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No projects yet.</p></CardContent></Card>
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center"><FolderKanban className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No projects yet.</p></CardContent></Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader><TableRow>
               <TableHead>Title</TableHead><TableHead>Status</TableHead><TableHead>Progress</TableHead><TableHead>Created</TableHead>
@@ -92,7 +92,7 @@ const AdminProjects = () => {
       )}
 
       <Dialog open={showCreate} onOpenChange={setShowCreate}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>Create Project</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Title</Label><Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} /></div>
@@ -109,7 +109,7 @@ const AdminProjects = () => {
                 <SelectContent>{statusOptions.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <Button className="w-full glow-primary" onClick={createProject}>Create Project</Button>
+            <Button className="w-full" onClick={createProject}>Create Project</Button>
           </div>
         </DialogContent>
       </Dialog>

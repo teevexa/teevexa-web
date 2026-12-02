@@ -64,7 +64,7 @@ const AdminKanban = () => {
   const userId = data?.userId;
 
   const userName = (id: string | null) => id ? (users.find((u) => u.user_id === id)?.display_name || id.slice(0, 8)) : "Unassigned";
-  const projectName = (id: string) => projects.find((p) => p.id === id)?.title || "—";
+  const projectName = (id: string) => projects.find((p) => p.id === id)?.title || "–";
   const filtered = filterProject === "all" ? tasks : tasks.filter((t) => t.project_id === filterProject);
 
   const handleDragStart = (taskId: string) => setDraggedTask(taskId);
@@ -165,7 +165,7 @@ const AdminKanban = () => {
           return (
             <div
               key={col.id}
-              className={`min-h-[300px] rounded-xl border flex flex-col transition-all ${
+              className={`min-h-[300px] rounded-lg border flex flex-col transition-all ${
                 isDropTarget ? "border-primary/60 bg-primary/5 shadow-lg shadow-primary/10" : "border-border bg-card/50"
               }`}
               onDragOver={(e) => e.preventDefault()}
@@ -245,7 +245,7 @@ const AdminKanban = () => {
 
       {/* Quick-create dialog */}
       <Dialog open={!!quickCreate} onOpenChange={(open) => !open && setQuickCreate(null)}>
-        <DialogContent className="glass max-w-sm">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between">
               Add Task to {columns.find((c) => c.id === quickCreate)?.label}
@@ -286,7 +286,7 @@ const AdminKanban = () => {
                 </Select>
               </div>
             </div>
-            <Button className="w-full glow-primary" onClick={saveQuickTask} disabled={saving}>
+            <Button className="w-full" onClick={saveQuickTask} disabled={saving}>
               {saving ? "Creating…" : "Create Task"}
             </Button>
           </div>

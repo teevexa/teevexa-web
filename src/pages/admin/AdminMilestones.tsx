@@ -40,7 +40,7 @@ const AdminMilestones = () => {
 
   useEffect(() => { load(); }, []);
 
-  const projectName = (id: string) => projects.find((p) => p.id === id)?.title || "—";
+  const projectName = (id: string) => projects.find((p) => p.id === id)?.title || "–";
 
   const openCreate = () => { setEditing(null); setForm({ title: "", project_id: "", status: "pending", due_date: "" }); setShowEditor(true); };
   const openEdit = (m: MilestoneRow) => {
@@ -83,12 +83,12 @@ const AdminMilestones = () => {
       </div>
 
       {loading ? <p className="text-muted-foreground">Loading...</p> : milestones.length === 0 ? (
-        <Card className="glass"><CardContent className="py-12 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center">
           <Milestone className="mx-auto text-muted-foreground mb-4" size={48} />
           <p className="text-muted-foreground">No milestones yet.</p>
         </CardContent></Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader><TableRow>
               <TableHead>Title</TableHead><TableHead>Project</TableHead><TableHead>Status</TableHead>
@@ -100,7 +100,7 @@ const AdminMilestones = () => {
                   <TableCell className="font-medium">{m.title}</TableCell>
                   <TableCell>{projectName(m.project_id)}</TableCell>
                   <TableCell><Badge className={statusColor[m.status] || ""}>{m.status}</Badge></TableCell>
-                  <TableCell>{m.due_date ? new Date(m.due_date).toLocaleDateString() : "—"}</TableCell>
+                  <TableCell>{m.due_date ? new Date(m.due_date).toLocaleDateString() : "–"}</TableCell>
                   <TableCell>
                     <div className="flex gap-1">
                       <Button size="icon" variant="ghost" onClick={() => openEdit(m)}><Pencil size={14} /></Button>
@@ -115,7 +115,7 @@ const AdminMilestones = () => {
       )}
 
       <Dialog open={showEditor} onOpenChange={setShowEditor}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>{editing ? "Edit Milestone" : "New Milestone"}</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} /></div>
@@ -132,7 +132,7 @@ const AdminMilestones = () => {
               </Select>
             </div>
             <div><Label>Due Date</Label><Input type="date" value={form.due_date} onChange={(e) => setForm((f) => ({ ...f, due_date: e.target.value }))} /></div>
-            <Button className="w-full glow-primary" onClick={save}>{editing ? "Update" : "Create"}</Button>
+            <Button className="w-full" onClick={save}>{editing ? "Update" : "Create"}</Button>
           </div>
         </DialogContent>
       </Dialog>

@@ -111,7 +111,7 @@ const PortalSettings = () => {
       <h1 className="font-display font-bold text-2xl">Settings</h1>
 
       {/* Profile */}
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             Profile
@@ -137,14 +137,14 @@ const PortalSettings = () => {
             <Label htmlFor="phone">Phone</Label>
             <Input id="phone" value={profile.phone} onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))} placeholder="+254 ..." />
           </div>
-          <Button onClick={saveProfile} disabled={loading || !isDirty} className="glow-primary">
+          <Button onClick={saveProfile} disabled={loading || !isDirty} className="">
             {loading ? "Saving…" : "Save Changes"}
           </Button>
         </CardContent>
       </Card>
 
       {/* Password */}
-      <Card className="glass">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader><CardTitle>Change Password</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">Choose a new password for your account. You'll remain logged in on this device.</p>

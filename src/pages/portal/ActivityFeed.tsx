@@ -132,7 +132,7 @@ const ActivityFeed = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : filtered.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Activity className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No activity yet</p>
@@ -155,7 +155,7 @@ const ActivityFeed = () => {
                   <div className={`z-10 shrink-0 w-7 h-7 rounded-full bg-background border border-border flex items-center justify-center ${cfg.color}`}>
                     <Icon size={14} />
                   </div>
-                  <Card className={`glass flex-1 mb-2 transition-colors ${item.link ? "hover:border-primary/40" : ""}`}>
+                  <Card className={`bg-card border border-border shadow-sm flex-1 mb-2 transition-colors ${item.link ? "hover:border-primary/40" : ""}`}>
                     <CardContent className="py-3 px-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">

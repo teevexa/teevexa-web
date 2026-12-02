@@ -197,7 +197,7 @@ const Auth = () => {
               )}
             </div>
 
-            <Button type="submit" className="w-full glow-primary mt-2" disabled={loading} size="lg">
+            <Button type="submit" className="w-full mt-2" disabled={loading} size="lg">
               {loading ? "Signing in…" : "Sign In"}
             </Button>
           </form>

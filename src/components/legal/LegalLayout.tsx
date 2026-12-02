@@ -127,7 +127,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
           </aside>
 
           {/* Main content */}
-          <main className="bg-card/30 border border-border/40 rounded-2xl shadow-sm overflow-hidden print:border-none print:rounded-none print:shadow-none print:bg-white print:overflow-visible">
+          <main className="bg-card/30 border border-border/40 rounded-lg shadow-sm overflow-hidden print:border-none print:rounded-none print:shadow-none print:bg-white print:overflow-visible">
             <div className="divide-y divide-border/25 print:divide-slate-200">
               {children}
             </div>
@@ -198,7 +198,7 @@ export function LegalList({ items }: { items: (string | React.ReactNode)[] }) {
 
 export function LegalContactBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-2 rounded-xl border border-border/50 bg-background/50 px-5 py-4 space-y-1.5 text-sm print:bg-slate-50 print:border-slate-200 print:rounded-lg">
+    <div className="mt-2 rounded-lg border border-border/50 bg-background/50 px-5 py-4 space-y-1.5 text-sm print:bg-slate-50 print:border-slate-200 print:rounded-lg">
       {children}
     </div>
   );

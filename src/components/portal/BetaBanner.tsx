@@ -67,7 +67,7 @@ export function BetaBanner() {
 
   return (
     <div
-      className={`mx-6 lg:mx-8 mb-4 rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all ${
+      className={`mx-6 lg:mx-8 mb-4 rounded-lg border px-4 py-3 flex items-center justify-between gap-3 transition-all ${
         isUrgent
           ? "bg-destructive/10 border-destructive/30"
           : "bg-warning/10 border-warning/30"
@@ -83,7 +83,7 @@ export function BetaBanner() {
           <span
             className={`text-sm font-semibold ${isUrgent ? "text-destructive" : "text-warning"}`}
           >
-            Beta Ending Soon&nbsp;—&nbsp;
+            Beta Ending Soon:&nbsp;
           </span>
           <span className="text-sm text-muted-foreground">
             {message} Upgrade to keep full access.

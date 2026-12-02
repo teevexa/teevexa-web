@@ -155,7 +155,7 @@ function JourneyStop({
     <div className="flex items-start gap-0 flex-shrink-0">
       <div className="flex flex-col items-center">
         <div
-          className="relative w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-lg border"
+          className="relative w-14 h-14 rounded-lg flex items-center justify-center text-2xl shadow-lg border"
           style={{
             background: hasChain ? "rgba(34,197,94,0.12)" : "rgba(99,102,241,0.1)",
             borderColor: hasChain ? "rgba(34,197,94,0.3)" : "rgba(99,102,241,0.2)",
@@ -195,12 +195,12 @@ function TraceSkeleton() {
   return (
     <div className="animate-pulse space-y-4">
       <div className="h-8 w-48 bg-muted/20 rounded-full mx-auto" />
-      <div className="h-52 bg-muted/20 rounded-2xl" />
+      <div className="h-52 bg-muted/20 rounded-lg" />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[...Array(4)].map((_, i) => <div key={i} className="h-24 bg-muted/20 rounded-xl" />)}
+        {[...Array(4)].map((_, i) => <div key={i} className="h-24 bg-muted/20 rounded-lg" />)}
       </div>
-      <div className="h-36 bg-muted/20 rounded-2xl" />
-      {[...Array(3)].map((_, i) => <div key={i} className="h-28 bg-muted/20 rounded-xl" />)}
+      <div className="h-36 bg-muted/20 rounded-lg" />
+      {[...Array(3)].map((_, i) => <div key={i} className="h-28 bg-muted/20 rounded-lg" />)}
     </div>
   );
 }
@@ -270,7 +270,7 @@ export default function TraceBatch() {
     if (navigator.share && product) {
       try {
         await navigator.share({
-          title: `${product.product_name} — Teevexa Trace`,
+          title: `${product.product_name} | Teevexa Trace`,
           text: `Verify the supply chain of ${product.product_name} (Batch: ${batchId})`,
           url: window.location.href,
         });
@@ -323,7 +323,7 @@ export default function TraceBatch() {
 
   if (loading) {
     return (
-      <div className="min-h-screen gradient-hero network-bg pt-8 pb-16">
+      <div className="min-h-screen gradient-hero pt-8 pb-16">
         <div className="container mx-auto [&>*]:max-w-2xl [&>*]:mx-auto">
           <TraceSkeleton />
         </div>
@@ -334,8 +334,8 @@ export default function TraceBatch() {
   if (notFound) {
     return (
       <>
-        <SEO title="Batch Not Found — Teevexa Trace" description="This product batch could not be found." noindex />
-        <div className="min-h-screen gradient-hero network-bg flex items-center justify-center pt-16 pb-16 px-4">
+        <SEO title="Batch Not Found | Teevexa Trace" description="This product batch could not be found." noindex />
+        <div className="min-h-screen gradient-hero flex items-center justify-center pt-16 pb-16 px-4">
           <div className="text-center max-w-md">
             <div className="w-20 h-20 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center mx-auto mb-6">
               <AlertCircle size={36} className="text-destructive" />
@@ -350,7 +350,7 @@ export default function TraceBatch() {
               <Button asChild variant="outline">
                 <Link to="/verify">Try Another Batch</Link>
               </Button>
-              <Button asChild className="glow-primary">
+              <Button asChild className="">
                 <Link to="/teevexa-trace">About Teevexa Trace</Link>
               </Button>
             </div>
@@ -365,13 +365,13 @@ export default function TraceBatch() {
   return (
     <>
       <SEO
-        title={`${product.product_name} — Verified | Teevexa Trace`}
+        title={`${product.product_name} | Verified | Teevexa Trace`}
         description={`Verify the complete supply chain of ${product.product_name} (Batch: ${product.batch_id}) from ${product.origin ?? "origin"} to destination. ${events.length} events recorded, ${onChainEvents.length} anchored on Polygon blockchain.`}
         canonical={`/trace/${product.batch_id}`}
         noindex
       />
 
-      <div className="min-h-screen gradient-hero network-bg pt-8 pb-16">
+      <div className="min-h-screen gradient-hero pt-8 pb-16">
         <div className="container mx-auto [&>*]:max-w-2xl [&>*]:mx-auto">
 
           {/* Verification badge */}
@@ -381,7 +381,7 @@ export default function TraceBatch() {
           </div>
 
           {/* Hero card */}
-          <div className="glass rounded-2xl p-6 mb-4 border border-white/8">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-6 mb-4 border border-white/8">
             <div className="flex flex-col sm:flex-row gap-6 items-center">
               <div className="flex-1 text-center sm:text-left">
                 <h1 className="text-2xl sm:text-3xl font-bold mb-1.5 gradient-text">{product.product_name}</h1>
@@ -424,11 +424,11 @@ export default function TraceBatch() {
                 label: "Last Updated",
                 value: lastEvent
                   ? formatDistanceToNow(new Date(lastEvent.recorded_at), { addSuffix: true })
-                  : "—",
+                  : "None",
                 sub: lastEvent ? format(new Date(lastEvent.recorded_at), "MMM d, yyyy") : "no events",
               },
             ].map((stat) => (
-              <div key={stat.label} className="glass rounded-xl p-3.5 border border-white/6">
+              <div key={stat.label} className="bg-card border border-border shadow-sm rounded-lg p-3.5 border border-white/6">
                 <div className="text-xl mb-1.5">{stat.icon}</div>
                 <div className="font-bold text-sm leading-tight">{stat.value}</div>
                 <div className="text-[10px] text-muted-foreground mt-0.5 font-medium">{stat.label}</div>
@@ -439,7 +439,7 @@ export default function TraceBatch() {
 
           {/* Journey flow */}
           {events.length > 0 && (
-            <div className="glass rounded-2xl p-5 mb-4 border border-white/8">
+            <div className="bg-card border border-border shadow-sm rounded-lg p-5 mb-4 border border-white/8">
               <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
                 <span>🗺️</span>
                 Supply Chain Journey
@@ -481,12 +481,12 @@ export default function TraceBatch() {
                 {events.map((event, i) => (
                   <div
                     key={event.id}
-                    className="glass rounded-xl p-4 border border-white/6 animate-fade-in"
+                    className="bg-card border border-border shadow-sm rounded-lg p-4 border border-white/6 animate-fade-in"
                     style={{ animationDelay: `${i * 0.04}s` }}
                   >
                     <div className="flex items-start gap-3">
                       <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0 border"
+                        className="w-10 h-10 rounded-lg flex items-center justify-center text-lg flex-shrink-0 border"
                         style={{
                           background: event.blockchain_tx_hash ? "rgba(34,197,94,0.1)" : "rgba(99,102,241,0.08)",
                           borderColor: event.blockchain_tx_hash ? "rgba(34,197,94,0.25)" : "rgba(99,102,241,0.15)",
@@ -534,7 +534,7 @@ export default function TraceBatch() {
                           <div className="mb-2">
                             <img
                               src={event.photo_url}
-                              alt={`Photo — ${event.event_type}`}
+                              alt={`Photo: ${event.event_type}`}
                               className="rounded-lg max-h-52 w-full object-cover border border-white/8"
                               loading="lazy"
                             />
@@ -560,7 +560,7 @@ export default function TraceBatch() {
           )}
 
           {events.length === 0 && (
-            <div className="glass rounded-2xl p-8 mb-4 border border-white/8 text-center">
+            <div className="bg-card border border-border shadow-sm rounded-lg p-8 mb-4 border border-white/8 text-center">
               <div className="text-4xl mb-3">📦</div>
               <p className="font-semibold mb-1">No Events Yet</p>
               <p className="text-sm text-muted-foreground">
@@ -571,7 +571,7 @@ export default function TraceBatch() {
 
           {/* Blockchain anchors */}
           {onChainEvents.length > 0 && (
-            <div className="glass rounded-2xl p-5 mb-4 border border-success/15 bg-success/2">
+            <div className="bg-card border border-border shadow-sm rounded-lg p-5 mb-4 border border-success/15 bg-success/2">
               <h2 className="text-sm font-semibold mb-1 flex items-center gap-2">
                 <span className="text-success">⛓️</span>
                 Blockchain Anchors
@@ -589,7 +589,7 @@ export default function TraceBatch() {
                     href={`${POLYGONSCAN_BASE}${event.blockchain_tx_hash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-xl border border-success/15 bg-success/5 hover:bg-success/10 transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-lg border border-success/15 bg-success/5 hover:bg-success/10 transition-colors group"
                   >
                     <span className="text-lg flex-shrink-0">{getEventIcon(event.event_type)}</span>
                     <div className="flex-1 min-w-0">
@@ -606,7 +606,7 @@ export default function TraceBatch() {
           )}
 
           {/* Share + Certificate section */}
-          <div className="glass rounded-2xl p-5 mb-4 border border-white/8">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-5 mb-4 border border-white/8">
             <h2 className="text-sm font-semibold mb-1 flex items-center gap-2">
               <Share2 size={14} />
               Share This Verification
@@ -622,7 +622,7 @@ export default function TraceBatch() {
                 {copied ? <Check size={14} className="text-success" /> : <Copy size={14} />}
                 <span className="text-xs">{copied ? "Copied!" : "Copy"}</span>
               </Button>
-              <Button size="sm" onClick={handleShare} className="flex-shrink-0 gap-1.5 glow-primary">
+              <Button size="sm" onClick={handleShare} className="flex-shrink-0 gap-1.5">
                 <Share2 size={14} />
                 <span className="text-xs">Share</span>
               </Button>
@@ -646,13 +646,13 @@ export default function TraceBatch() {
               <Link to="/teevexa-trace" className="text-primary hover:underline font-medium">
                 Teevexa Trace
               </Link>
-              {" "}— Blockchain-secured supply chain provenance
+              : Blockchain-secured supply chain provenance
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
               <Button asChild variant="outline" size="sm">
                 <Link to="/verify">Verify Another Batch</Link>
               </Button>
-              <Button asChild size="sm" className="glow-primary">
+              <Button asChild size="sm" className="">
                 <Link to="/teevexa-trace">Get Teevexa Trace for Your Business</Link>
               </Button>
             </div>

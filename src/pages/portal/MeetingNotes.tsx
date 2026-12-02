@@ -57,7 +57,7 @@ const MeetingNotes = () => {
     },
   });
 
-  const getProjectTitle = (id: string) => projects.find((p) => p.id === id)?.title || "—";
+  const getProjectTitle = (id: string) => projects.find((p) => p.id === id)?.title || "N/A";
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -80,9 +80,9 @@ const MeetingNotes = () => {
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-24 rounded-xl bg-muted animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-24 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : notes.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">No meeting notes yet</p>
@@ -92,7 +92,7 @@ const MeetingNotes = () => {
       ) : (
         <div className="space-y-4">
           {notes.map((note) => (
-            <Card key={note.id} className="glass hover:border-primary/30 transition-all cursor-pointer" onClick={() => setSelected(note)}>
+            <Card key={note.id} className="bg-card border border-border shadow-sm hover:border-primary/30 transition-all cursor-pointer" onClick={() => setSelected(note)}>
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -130,7 +130,7 @@ const MeetingNotes = () => {
       {/* Detail Dialog */}
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
         {selected && (
-          <DialogContent className="glass max-w-xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="bg-card border border-border shadow-sm max-w-xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="font-display flex items-center gap-2">
                 <NotebookText size={18} className="text-primary" />

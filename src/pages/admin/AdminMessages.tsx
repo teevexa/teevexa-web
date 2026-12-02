@@ -122,7 +122,7 @@ const AdminMessages = () => {
       <p className="text-sm text-muted-foreground">View and respond to client messages across all projects.</p>
 
       {projects.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-12 text-center">
             <MessageSquare className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="text-muted-foreground">No projects found.</p>
@@ -147,7 +147,7 @@ const AdminMessages = () => {
             ))}
           </div>
 
-          <Card className="glass flex flex-col" style={{ height: "70vh" }}>
+          <Card className="bg-card border border-border shadow-sm flex flex-col" style={{ height: "70vh" }}>
             <div className="border-b border-border px-4 py-3">
               <p className="font-medium text-sm">
                 {projects.find((p) => p.id === selectedProject)?.title || "Select a project"}

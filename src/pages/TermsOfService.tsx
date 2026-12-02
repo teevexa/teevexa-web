@@ -174,7 +174,7 @@ const TermsOfService = () => (
     <LegalSection id="liability" number="10" title="Limitation of Liability">
       <p className="uppercase text-xs font-semibold tracking-wide text-foreground/60 mb-1">Cap on Liability</p>
       <p>
-        To the maximum extent permitted by applicable law, TEEVEXA's total aggregate liability to you arising out of or related to these Terms or any SOW — whether in contract, tort, or otherwise — shall not exceed the <Em>total fees actually paid by you in the 12 months immediately preceding the event giving rise to the claim.</Em>
+        To the maximum extent permitted by applicable law, TEEVEXA's total aggregate liability to you arising out of or related to these Terms or any SOW, whether in contract, tort, or otherwise, shall not exceed the <Em>total fees actually paid by you in the 12 months immediately preceding the event giving rise to the claim.</Em>
       </p>
       <p className="uppercase text-xs font-semibold tracking-wide text-foreground/60 mb-1 mt-3">Exclusion of Consequential Damages</p>
       <p>
@@ -274,7 +274,7 @@ const TermsOfService = () => (
     <LegalSection id="contact" number="17" title="Contact Information">
       <p>For legal inquiries, notices, or questions about these Terms, please contact us at:</p>
       <LegalContactBox>
-        <p className="font-semibold text-foreground">TEEVEXA — Legal Department</p>
+        <p className="font-semibold text-foreground">TEEVEXA: Legal Department</p>
         <p>Email: <span className="text-primary font-medium">hello@teevexa.com</span></p>
         <p>Phone: <span className="text-foreground/70">+254 783 797 132</span></p>
         <p>Address: <span className="text-foreground/70">Nairobi, Kenya</span></p>

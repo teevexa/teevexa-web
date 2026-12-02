@@ -65,7 +65,7 @@ const BookConsultation = () => {
   const timezoneLabel = useMemo(() => {
     try {
       const now = new Date();
-      const long  = Intl.DateTimeFormat(undefined, { timeZoneName: "long"  }).formatToParts(now).find((p) => p.type === "timeZoneName")?.value ?? timezone;
+      const long  = Intl.DateTimeFormat(undefined, { timeZoneName: "long" }).formatToParts(now).find((p) => p.type === "timeZoneName")?.value ?? timezone;
       const short = Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(now).find((p) => p.type === "timeZoneName")?.value ?? "";
       return short ? `${long} (${short})` : long;
     } catch {
@@ -194,7 +194,7 @@ const BookConsultation = () => {
 
   if (phase === "done" && selectedSlot) {
     return (
-      <section className="py-32  gradient-hero network-bg min-h-[70vh] flex items-center">
+      <section className="py-32 gradient-hero min-h-[70vh] flex items-center">
         <div className="container mx-auto text-center animate-fade-in">
           <CheckCircle className="mx-auto text-primary mb-6" size={64} />
           <h2 className="font-display font-bold text-3xl mb-4">Consultation Booked!</h2>
@@ -208,7 +208,7 @@ const BookConsultation = () => {
               href={zoomJoinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-xl mb-6 hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg mb-6 hover:opacity-90 transition-opacity"
             >
               <Video size={18} /> Join Zoom Meeting <ExternalLink size={14} />
             </a>
@@ -229,14 +229,14 @@ const BookConsultation = () => {
     <>
       <SEO route="/book-consultation" />
       {/* ── Hero ── */}
-      <section className="relative py-28  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-28 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Free Consultation</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-4">
             Book a <span className="gradient-text">20-Minute Call</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-            A focused discovery call with our team. No sales pitch — just honest advice on whether and how we can help.
+            A focused discovery call with our team. No sales pitch, just honest advice on whether and how we can help.
           </p>
           <div className="flex flex-wrap justify-center gap-6 mt-8 text-sm text-muted-foreground">
             {["Free of charge", "No commitment required", "Zoom video call", "Monday – Saturday (Nairobi hours)", "All time zones welcome"].map((p) => (
@@ -251,18 +251,18 @@ const BookConsultation = () => {
 
       <section className="py-16">
         <div className="container mx-auto">
-          <div className="glass rounded-2xl p-4 mb-6 flex items-start gap-3 border-primary/20 max-w-3xl mx-auto">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-4 mb-6 flex items-start gap-3 border-primary/20 max-w-3xl mx-auto">
             <Sparkles size={18} className="text-primary mt-0.5 shrink-0" />
             <p className="text-sm text-muted-foreground">
               <span className="text-foreground font-medium">Haven&apos;t told us about your project yet?</span> We ask
-              everyone to share a quick project brief first — it takes about a minute and helps us make the most of the
+              everyone to share a quick project brief first; it takes about a minute and helps us make the most of the
               call. <Link to="/start-project" className="text-primary hover:underline font-semibold">Start here</Link>.
             </p>
           </div>
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Left – Calendar & Time */}
             <div className="space-y-6">
-              <div className="glass rounded-2xl p-6">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6">
                 <h2 className="font-display font-semibold mb-4 flex items-center gap-2">
                   <CalendarDays size={18} className="text-primary" /> Select a Date
                 </h2>
@@ -276,7 +276,7 @@ const BookConsultation = () => {
                 />
               </div>
 
-              <div className="glass rounded-2xl p-6">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6">
                 <h2 className="font-display font-semibold mb-4 flex items-center gap-2">
                   <Clock size={18} className="text-primary" /> Select a Time
                   {loadingSlots && (
@@ -305,7 +305,7 @@ const BookConsultation = () => {
                             taken
                               ? "border-border bg-muted text-muted-foreground cursor-not-allowed opacity-50 line-through"
                               : active
-                                ? "bg-primary text-primary-foreground border-primary glow-primary"
+                                ? "bg-primary text-primary-foreground border-primary "
                                 : "border-border bg-card hover:border-primary/50"
                           }`}
                         >
@@ -322,8 +322,8 @@ const BookConsultation = () => {
               </div>
 
               {/* Zoom badge */}
-              <div className="glass rounded-2xl p-5 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-5 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <Video size={20} className="text-primary" />
                 </div>
                 <div>
@@ -335,7 +335,7 @@ const BookConsultation = () => {
 
             {/* Right – Contact Info */}
             <div className="space-y-6">
-              <div className="glass rounded-2xl p-6 space-y-4">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6 space-y-4">
                 <h2 className="font-display font-semibold">Your Details</h2>
                 <div className="space-y-2">
                   <Label>Full Name *</Label>
@@ -353,13 +353,13 @@ const BookConsultation = () => {
                   )}
                   {leadCheck === "ok" && (
                     <p className="text-xs text-success flex items-center gap-1.5">
-                      <CheckCircle2 size={12} /> Thanks — we have your project details.
+                      <CheckCircle2 size={12} /> Thanks! We have your project details.
                     </p>
                   )}
                   {leadCheck === "missing" && (
                     <div className="rounded-lg border border-warning/30 bg-warning/5 px-3 py-2.5 text-xs space-y-1.5">
                       <p className="text-warning">
-                        We don&apos;t have a project description from you yet — tell us about your project first so we
+                        We don&apos;t have a project description from you yet. Tell us about your project first so we
                         can make the most of the call.
                       </p>
                       <Link
@@ -381,7 +381,7 @@ const BookConsultation = () => {
                 </div>
               </div>
 
-              <div className="glass rounded-2xl p-6 space-y-4">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6 space-y-4">
                 <h2 className="font-display font-semibold">Notes (optional)</h2>
                 <Textarea
                   rows={4}
@@ -393,7 +393,7 @@ const BookConsultation = () => {
 
               {/* Summary */}
               {selectedDate && selectedSlot && (
-                <div className="glass rounded-2xl p-6 border-primary/30 animate-fade-in">
+                <div className="bg-card border border-border shadow-sm rounded-lg p-6 border-primary/30 animate-fade-in">
                   <h2 className="font-display font-semibold mb-3">Booking Summary</h2>
                   <div className="space-y-1 text-sm text-muted-foreground">
                     <p><span className="text-foreground font-medium">Date:</span> {format(selectedDate, "EEEE, MMMM d, yyyy")}</p>
@@ -404,7 +404,7 @@ const BookConsultation = () => {
                 </div>
               )}
 
-              <Button onClick={submit} size="lg" className="w-full glow-primary" disabled={submitting || leadCheck === "missing"}>
+              <Button onClick={submit} size="lg" className="w-full" disabled={submitting || leadCheck === "missing"}>
                 {submitting ? "Creating your Zoom meeting…" : "Confirm Booking"}
               </Button>
               <p className="text-xs text-muted-foreground text-center">

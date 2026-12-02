@@ -103,7 +103,7 @@ const ProjectTimeline = () => {
         const end = new Date(ganttProject.end_date).getTime();
         const elapsed = Math.min(100, Math.max(0, ((Date.now() - start) / (end - start)) * 100));
         return (
-          <Card className="glass">
+          <Card className="bg-card border border-border shadow-sm">
             <CardContent className="py-4 space-y-3">
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>{new Date(ganttProject.start_date).toLocaleDateString()}</span>
@@ -134,7 +134,7 @@ const ProjectTimeline = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : filtered.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <CalendarDays className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No timeline items yet</p>
@@ -161,7 +161,7 @@ const ProjectTimeline = () => {
                         <div className={`z-10 shrink-0 w-7 h-7 rounded-full bg-background border-2 flex items-center justify-center ${overdue ? "border-destructive text-destructive" : `border-border ${cfg.color}`}`}>
                           {item.type === "milestone" ? <Milestone size={13} /> : <Icon size={13} />}
                         </div>
-                        <Card className={`glass flex-1 ${overdue ? "border-destructive/30" : ""}`}>
+                        <Card className={`bg-card border border-border shadow-sm flex-1 ${overdue ? "border-destructive/30" : ""}`}>
                           <CardContent className="py-3 px-4">
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <div className="flex items-center gap-2 flex-wrap">

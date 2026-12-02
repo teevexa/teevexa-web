@@ -81,7 +81,7 @@ const AdminReports = () => {
   @media print { body { padding: 20px; } }
 </style></head><body>
   <h1>${project.title}</h1>
-  <p class="subtitle">Project Summary Report — Generated ${format(new Date(), "MMMM d, yyyy")}</p>
+  <p class="subtitle">Project Summary Report · Generated ${format(new Date(), "MMMM d, yyyy")}</p>
   
   <div class="meta">
     <div class="meta-item"><div class="label">Status</div><div class="value">${project.status}</div></div>
@@ -104,7 +104,7 @@ const AdminReports = () => {
   <table><thead><tr><th>Title</th><th>Due Date</th><th>Status</th></tr></thead><tbody>
     ${milestones.map(m => `<tr>
       <td>${m.title}</td>
-      <td>${m.due_date ? format(parseISO(m.due_date), "MMM d, yyyy") : "—"}</td>
+      <td>${m.due_date ? format(parseISO(m.due_date), "MMM d, yyyy") : "–"}</td>
       <td><span class="badge ${m.status === 'completed' ? 'badge-done' : 'badge-pending'}">${m.status}</span></td>
     </tr>`).join("")}
   </tbody></table>` : ""}
@@ -117,7 +117,7 @@ const AdminReports = () => {
       <td>${t.assigned_to ? getName(t.assigned_to) : "Unassigned"}</td>
       <td>${t.priority}</td>
       <td><span class="badge ${t.status === 'done' ? 'badge-done' : t.status === 'in-progress' ? 'badge-active' : 'badge-pending'}">${t.status}</span></td>
-      <td>${t.due_date ? format(parseISO(t.due_date), "MMM d") : "—"}</td>
+      <td>${t.due_date ? format(parseISO(t.due_date), "MMM d") : "–"}</td>
     </tr>`).join("")}
   </tbody></table>` : ""}
 
@@ -128,7 +128,7 @@ const AdminReports = () => {
       <td>${i.invoice_number}</td>
       <td>${i.currency} ${Number(i.amount).toLocaleString()}</td>
       <td><span class="badge ${i.status === 'paid' ? 'badge-paid' : i.status === 'overdue' ? 'badge-overdue' : 'badge-pending'}">${i.status}</span></td>
-      <td>${i.due_date ? format(parseISO(i.due_date), "MMM d, yyyy") : "—"}</td>
+      <td>${i.due_date ? format(parseISO(i.due_date), "MMM d, yyyy") : "–"}</td>
     </tr>`).join("")}
   </tbody></table>` : ""}
 
@@ -139,12 +139,12 @@ const AdminReports = () => {
       <td>${format(parseISO(t.date), "MMM d, yyyy")}</td>
       <td>${getName(t.user_id)}</td>
       <td>${Number(t.hours).toFixed(1)}h</td>
-      <td>${t.description || "—"}</td>
+      <td>${t.description || "–"}</td>
     </tr>`).join("")}
   </tbody></table>` : ""}
 
   <div class="footer">
-    <p>Teevexa Ltd — Confidential Project Report</p>
+    <p>Teevexa Ltd · Confidential Project Report</p>
     <p>Generated on ${format(new Date(), "MMMM d, yyyy 'at' h:mm a")}</p>
   </div>
 </body></html>`;

@@ -46,7 +46,7 @@ const ResetPassword = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: invited ? "Password set — welcome!" : "Password updated successfully" });
+      toast({ title: invited ? "Password set, welcome!" : "Password updated successfully" });
       // An invited client is already signed in: take them straight to their workspace.
       navigate(invited ? "/client-portal" : "/auth");
     }
@@ -55,9 +55,9 @@ const ResetPassword = () => {
   if (!valid) return null;
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 gradient-hero network-bg">
+    <section className="min-h-screen flex items-center justify-center px-4 gradient-hero">
       <div className="w-full max-w-md">
-        <div className="glass rounded-2xl p-8 animate-fade-in">
+        <div className="bg-card border border-border shadow-sm rounded-lg p-8 animate-fade-in">
           <div className="text-center mb-6">
             <Lock className="mx-auto text-primary mb-3" size={32} />
             <h1 className="font-display font-bold text-2xl mb-1">{invited ? "Set your password" : "Set New Password"}</h1>
@@ -71,7 +71,7 @@ const ResetPassword = () => {
               <Label>Confirm Password</Label>
               <Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" required />
             </div>
-            <Button type="submit" className="w-full glow-primary" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Updating..." : "Update Password"}
             </Button>
           </form>

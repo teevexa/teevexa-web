@@ -93,7 +93,7 @@ const AdminInvoices = () => {
     toast({ title: "Invoice notification sent to client" });
   };
 
-  const clientName = (userId: string) => clients.find((c) => c.user_id === userId)?.display_name || "—";
+  const clientName = (userId: string) => clients.find((c) => c.user_id === userId)?.display_name || "–";
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -107,9 +107,9 @@ const AdminInvoices = () => {
           {[...Array(5)].map((_, i) => <div key={i} className="h-12 rounded-lg bg-muted animate-pulse" />)}
         </div>
       ) : invoices.length === 0 ? (
-        <Card className="glass"><CardContent className="py-12 text-center"><Receipt className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No invoices yet.</p></CardContent></Card>
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center"><Receipt className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No invoices yet.</p></CardContent></Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader><TableRow>
               <TableHead>Invoice #</TableHead>
@@ -127,9 +127,9 @@ const AdminInvoices = () => {
                   <TableCell className="text-sm">{clientName(inv.user_id)}</TableCell>
                   <TableCell className="font-medium">{formatCurrency(Number(inv.amount), inv.currency)}</TableCell>
                   <TableCell><Badge className={statusStyle[inv.status] || ""}>{inv.status}</Badge></TableCell>
-                  <TableCell className="text-sm">{inv.due_date ? new Date(inv.due_date).toLocaleDateString() : "—"}</TableCell>
+                  <TableCell className="text-sm">{inv.due_date ? new Date(inv.due_date).toLocaleDateString() : "–"}</TableCell>
                   <TableCell className="text-sm text-muted-foreground">
-                    {inv.paid_at ? new Date(inv.paid_at).toLocaleDateString() : "—"}
+                    {inv.paid_at ? new Date(inv.paid_at).toLocaleDateString() : "–"}
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-1 flex-wrap">
@@ -165,7 +165,7 @@ const AdminInvoices = () => {
       )}
 
       <Dialog open={showCreate} onOpenChange={setShowCreate}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>Create Invoice</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Invoice Number</Label><Input value={form.invoice_number} onChange={(e) => setForm((f) => ({ ...f, invoice_number: e.target.value }))} placeholder="INV-001" /></div>
@@ -187,7 +187,7 @@ const AdminInvoices = () => {
               </Select>
             </div>
             <div><Label>Due Date</Label><Input type="date" value={form.due_date} onChange={(e) => setForm((f) => ({ ...f, due_date: e.target.value }))} /></div>
-            <Button className="w-full glow-primary" onClick={create}>Create Invoice</Button>
+            <Button className="w-full" onClick={create}>Create Invoice</Button>
           </div>
         </DialogContent>
       </Dialog>

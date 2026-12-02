@@ -196,7 +196,7 @@ const ProjectDetail = () => {
           <div className="animate-pulse h-7 w-56 bg-muted rounded" />
         </div>
         <div className="animate-pulse h-2 w-full bg-muted rounded-full" />
-        <div className="animate-pulse h-64 w-full bg-muted rounded-xl" />
+        <div className="animate-pulse h-64 w-full bg-muted rounded-lg" />
       </div>
     );
   }
@@ -223,7 +223,7 @@ const ProjectDetail = () => {
       </div>
 
       <Tabs defaultValue="milestones">
-        <TabsList className="glass">
+        <TabsList className="bg-card border border-border shadow-sm">
           <TabsTrigger value="milestones">Milestones</TabsTrigger>
           <TabsTrigger value="files">Files</TabsTrigger>
           <TabsTrigger value="discussion">Discussion</TabsTrigger>
@@ -232,12 +232,12 @@ const ProjectDetail = () => {
         {/* ── Milestones ── */}
         <TabsContent value="milestones" className="space-y-3 mt-4">
           {milestones.length === 0 ? (
-            <div className="glass rounded-xl py-12 text-center">
+            <div className="bg-card border border-border shadow-sm rounded-lg py-12 text-center">
               <Clock className="mx-auto text-muted-foreground mb-3" size={40} />
               <p className="text-sm text-muted-foreground">No milestones defined yet.</p>
             </div>
           ) : milestones.map((m) => (
-            <Card key={m.id} className="glass">
+            <Card key={m.id} className="bg-card border border-border shadow-sm">
               <CardContent className="py-4">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div className="flex items-center gap-3">
@@ -285,14 +285,14 @@ const ProjectDetail = () => {
             <input id="file-upload" type="file" multiple hidden onChange={handleFileUpload} />
           </div>
           {files.length === 0 ? (
-            <div className="glass rounded-xl py-12 text-center">
+            <div className="bg-card border border-border shadow-sm rounded-lg py-12 text-center">
               <FileText className="mx-auto text-muted-foreground mb-3" size={40} />
               <p className="text-sm text-muted-foreground">No files uploaded yet.</p>
             </div>
           ) : (
             <div className="space-y-2">
               {files.map((f) => (
-                <Card key={f.id} className="glass">
+                <Card key={f.id} className="bg-card border border-border shadow-sm">
                   <CardContent className="py-3 flex items-center justify-between">
                     <div className="flex items-center gap-3 min-w-0">
                       <FileText size={18} className="text-primary shrink-0" />
@@ -313,7 +313,7 @@ const ProjectDetail = () => {
 
         {/* ── Discussion ── */}
         <TabsContent value="discussion" className="mt-4">
-          <Card className="glass flex flex-col h-[min(60vh,500px)]">
+          <Card className="bg-card border border-border shadow-sm flex flex-col h-[min(60vh,500px)]">
             <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
               {hasMoreMsgs && (
                 <div className="text-center">

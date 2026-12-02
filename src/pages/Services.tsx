@@ -35,7 +35,7 @@ const services = [
   {
     icon: Globe,
     title: "Web Development",
-    desc: "Custom, high-performance web applications built for scale — from corporate websites to complex SaaS platforms.",
+    desc: "Custom, high-performance web applications built for scale, from corporate websites to complex SaaS platforms.",
     highlights: ["Responsive & progressive web apps", "Custom CMS & headless", "API-first architecture", "SEO & Core Web Vitals"],
     path: "/services/web-development",
   },
@@ -79,7 +79,7 @@ const services = [
 const process = [
   { icon: Search,          step: "01", title: "Discovery",     desc: "Deep-dive into your business, users, and technical constraints. We ask hard questions before writing a line of code." },
   { icon: Lightbulb,       step: "02", title: "Strategy",      desc: "Define the architecture, technology stack, and roadmap. You approve the plan before any work begins." },
-  { icon: PenTool,         step: "03", title: "Design",        desc: "UI/UX prototypes in Figma — tested with real users. You see and approve every screen before development." },
+  { icon: PenTool,         step: "03", title: "Design",        desc: "UI/UX prototypes in Figma, tested with real users. You see and approve every screen before development." },
   { icon: Code2,           step: "04", title: "Development",   desc: "Agile sprints with bi-weekly demos. Full visibility into progress via your client portal." },
   { icon: Shield,          step: "05", title: "QA & Security", desc: "Automated test suites, manual testing, and a security review before anything reaches production." },
   { icon: Rocket,          step: "06", title: "Launch",        desc: "Staged deployment with monitoring, rollback capability, and a dedicated launch-day support window." },
@@ -91,7 +91,7 @@ const Services = () => (
   <>
     <SEO route="/services" />
     {/* ── Hero ── */}
-    <section className="relative py-32  gradient-hero network-bg overflow-hidden">
+    <section className="relative py-32 gradient-hero overflow-hidden">
       <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Our Services</span>
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
@@ -101,7 +101,7 @@ const Services = () => (
           End-to-end digital solutions tailored to real-world business needs. From MVP to enterprise scale.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Button size="lg" className="glow-primary px-8" asChild>
+          <Button size="lg" className="px-8" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
           <Button variant="outline" size="lg" className="px-8" asChild>
@@ -114,8 +114,8 @@ const Services = () => (
     {/* ── Services Grid ── */}
     <section className="py-24">
       <div className="container mx-auto">
-        <SectionHeading label="Services" title="How We Help You Win" description="Each service is delivered by specialists — not generalists — with deep experience in that domain." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-2xl overflow-hidden border border-border/60">
+        <SectionHeading label="Services" title="How We Help You Win" description="Each service is delivered by specialists (not generalists) with deep experience in that domain." />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-lg overflow-hidden border border-border/60">
           {services.map((s, i) => (
             <Link
               key={s.title}
@@ -151,10 +151,10 @@ const Services = () => (
         <SectionHeading label="How We Work" title="Our 7-Step Delivery Process" description="A structured, transparent process that eliminates surprises and maximises quality." />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {process.slice(0, 6).map((p) => (
-            <div key={p.step} className="rounded-2xl border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300">
+            <div key={p.step} className="rounded-lg border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-[11px] font-bold text-primary">{p.step}</span>
-                <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <p.icon className="text-primary" size={18} />
                 </div>
               </div>
@@ -163,10 +163,10 @@ const Services = () => (
             </div>
           ))}
           {/* Step 7 — Support — spans full width on its row */}
-          <div className="rounded-2xl border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300 sm:col-span-2 lg:col-span-3 xl:col-span-1 xl:col-start-4">
+          <div className="rounded-lg border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300 sm:col-span-2 lg:col-span-3 xl:col-span-1 xl:col-start-4">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-[11px] font-bold text-primary">07</span>
-              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                 <HeadphonesIcon className="text-primary" size={18} />
               </div>
             </div>
@@ -183,7 +183,7 @@ const Services = () => (
         <SectionHeading
           label="Industries"
           title="We Build Across Sectors"
-          description="Our engineering approach adapts to the domain — from government institutions to agriculture, we bring the same rigour to each."
+          description="Our engineering approach adapts to the domain: from government institutions to agriculture, we bring the same rigour to each."
         />
         <div className="mt-12 flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
           {[
@@ -205,7 +205,7 @@ const Services = () => (
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          Don't see yours? <a href="/contact" className="text-primary hover:underline font-medium">Get in touch</a> — we work across all sectors.
+          Don't see yours? <a href="/contact" className="text-primary hover:underline font-medium">Get in touch</a>, we work across all sectors.
         </p>
       </div>
     </section>
@@ -227,7 +227,7 @@ const Services = () => (
             {
               icon: Cloud,
               title: "Dedicated Team",
-              desc: "A full-time embedded team — engineers, designer, PM. Ideal for product companies that want senior talent without hiring overhead.",
+              desc: "A full-time embedded team: engineers, designer, PM. Ideal for product companies that want senior talent without hiring overhead.",
               cta: "Book a Call",
               link: "/book-consultation",
               accent: true,
@@ -241,8 +241,8 @@ const Services = () => (
               accent: false,
             },
           ].map((model) => (
-            <div key={model.title} className={`rounded-2xl p-7 flex flex-col ${model.accent ? "bg-primary text-primary-foreground shadow-lg glow-primary" : "glass hover:border-primary/40 hover:shadow-md transition-all"}`}>
-              <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-5 ${model.accent ? "bg-white/20" : "bg-primary/10"}`}>
+            <div key={model.title} className={`rounded-lg p-7 flex flex-col ${model.accent ? "bg-primary text-primary-foreground shadow-lg" : "bg-card border border-border shadow-sm hover:border-primary/40 hover:shadow-md transition-all"}`}>
+              <div className={`w-11 h-11 rounded-lg flex items-center justify-center mb-5 ${model.accent ? "bg-white/20" : "bg-primary/10"}`}>
                 <model.icon size={22} className={model.accent ? "text-primary-foreground" : "text-primary"} />
               </div>
               <h3 className="font-display font-bold text-lg mb-3">{model.title}</h3>
@@ -265,7 +265,7 @@ const Services = () => (
         <p className="text-muted-foreground leading-relaxed mb-10">
           Book a free 20-minute consultation. We'll assess your needs and recommend the right approach - no sales pitch.
         </p>
-        <Button size="lg" className="glow-primary px-10" asChild>
+        <Button size="lg" className="px-10" asChild>
           <Link to="/book-consultation">Book Free Consultation <ArrowRight className="ml-2" size={18} /></Link>
         </Button>
       </div>

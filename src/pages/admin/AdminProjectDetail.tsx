@@ -63,7 +63,7 @@ const AdminProjectDetail = () => {
   useEffect(() => { load(); }, [id]);
 
   const userName = (uid: string | null) => {
-    if (!uid) return "—";
+    if (!uid) return "–";
     return teamMembers.find((u) => u.user_id === uid)?.display_name || uid.slice(0, 8);
   };
 
@@ -140,20 +140,20 @@ const AdminProjectDetail = () => {
 
       {/* Project Overview */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <Badge className={statusColor[project.status] || ""}>{project.status}</Badge>
           <p className="text-xs text-muted-foreground mt-1">Status</p>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold">{project.progress}%</p>
           <Progress value={project.progress} className="h-2 mt-1" />
           <p className="text-xs text-muted-foreground mt-1">Progress</p>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold">{tasksDone}/{tasks.length}</p>
           <p className="text-xs text-muted-foreground mt-1">Tasks Done</p>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold">{milestonesDone}/{milestones.length}</p>
           <p className="text-xs text-muted-foreground mt-1">Milestones</p>
         </CardContent></Card>
@@ -161,7 +161,7 @@ const AdminProjectDetail = () => {
 
       {/* Edit project form */}
       {editProject && (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="pt-6 space-y-4">
             <div className="grid grid-cols-3 gap-4">
               <div><Label>Status</Label>
@@ -199,7 +199,7 @@ const AdminProjectDetail = () => {
           {assignments.length === 0 ? (
             <p className="text-muted-foreground text-center py-8">No team members assigned yet.</p>
           ) : (
-            <Card className="glass overflow-auto">
+            <Card className="bg-card border border-border shadow-sm overflow-auto">
               <Table>
                 <TableHeader><TableRow>
                   <TableHead>Member</TableHead><TableHead>Role</TableHead><TableHead>Assigned</TableHead><TableHead></TableHead>
@@ -228,7 +228,7 @@ const AdminProjectDetail = () => {
           {tasks.length === 0 ? (
             <p className="text-muted-foreground text-center py-8">No tasks yet. Create tasks from the Task Management page.</p>
           ) : (
-            <Card className="glass overflow-auto">
+            <Card className="bg-card border border-border shadow-sm overflow-auto">
               <Table>
                 <TableHeader><TableRow>
                   <TableHead>Task</TableHead><TableHead>Assigned</TableHead><TableHead>Priority</TableHead>
@@ -245,7 +245,7 @@ const AdminProjectDetail = () => {
                         "bg-muted text-muted-foreground"
                       }>{t.priority}</Badge></TableCell>
                       <TableCell><Badge className={statusColor[t.status] || ""}>{t.status}</Badge></TableCell>
-                      <TableCell className="text-sm">{t.due_date ? new Date(t.due_date).toLocaleDateString() : "—"}</TableCell>
+                      <TableCell className="text-sm">{t.due_date ? new Date(t.due_date).toLocaleDateString() : "–"}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -259,7 +259,7 @@ const AdminProjectDetail = () => {
           {milestones.length === 0 ? (
             <p className="text-muted-foreground text-center py-8">No milestones yet.</p>
           ) : (
-            <Card className="glass overflow-auto">
+            <Card className="bg-card border border-border shadow-sm overflow-auto">
               <Table>
                 <TableHeader><TableRow>
                   <TableHead>Milestone</TableHead><TableHead>Status</TableHead><TableHead>Due</TableHead><TableHead>Completed</TableHead>
@@ -269,8 +269,8 @@ const AdminProjectDetail = () => {
                     <TableRow key={m.id}>
                       <TableCell className="font-medium">{m.title}</TableCell>
                       <TableCell><Badge className={statusColor[m.status] || ""}>{m.status}</Badge></TableCell>
-                      <TableCell className="text-sm">{m.due_date ? new Date(m.due_date).toLocaleDateString() : "—"}</TableCell>
-                      <TableCell className="text-sm">{m.completed_at ? new Date(m.completed_at).toLocaleDateString() : "—"}</TableCell>
+                      <TableCell className="text-sm">{m.due_date ? new Date(m.due_date).toLocaleDateString() : "–"}</TableCell>
+                      <TableCell className="text-sm">{m.completed_at ? new Date(m.completed_at).toLocaleDateString() : "–"}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -290,7 +290,7 @@ const AdminProjectDetail = () => {
           ) : (
             <div className="space-y-3">
               {notes.map((n) => (
-                <Card key={n.id} className="glass">
+                <Card key={n.id} className="bg-card border border-border shadow-sm">
                   <CardContent className="pt-4">
                     <div className="flex justify-between items-start">
                       <div>
@@ -310,7 +310,7 @@ const AdminProjectDetail = () => {
 
       {/* Assign dialog */}
       <Dialog open={showAssign} onOpenChange={setShowAssign}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>Assign Team Member</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Member</Label>
@@ -330,7 +330,7 @@ const AdminProjectDetail = () => {
                 </SelectContent>
               </Select>
             </div>
-            <Button className="w-full glow-primary" onClick={assignMember}>Assign</Button>
+            <Button className="w-full" onClick={assignMember}>Assign</Button>
           </div>
         </DialogContent>
       </Dialog>

@@ -138,7 +138,7 @@ export default function ApiKeys() {
             </a>
           </p>
         </div>
-        <Button onClick={() => setShowForm(!showForm)} className="gap-2 glow-primary">
+        <Button onClick={() => setShowForm(!showForm)} className="gap-2">
           <Plus size={16} />
           New API Key
         </Button>
@@ -146,13 +146,13 @@ export default function ApiKeys() {
 
       {/* Newly created key — show once */}
       {createdKey && (
-        <Card className="glass border-success/30 bg-success/5">
+        <Card className="bg-card border border-border shadow-sm border-success/30 bg-success/5">
           <CardContent className="pt-5">
             <div className="flex items-start gap-3 mb-3">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-success mb-1">API Key Created</p>
                 <p className="text-xs text-muted-foreground">
-                  Copy this key now — it will not be shown again.
+                  Copy this key now. It will not be shown again.
                 </p>
               </div>
               <AlertTriangle size={18} className="text-warning shrink-0 mt-0.5" />
@@ -172,7 +172,7 @@ export default function ApiKeys() {
               className="mt-2 text-xs text-muted-foreground"
               onClick={() => setCreatedKey(null)}
             >
-              I've saved this key — dismiss
+              I've saved this key, dismiss
             </Button>
           </CardContent>
         </Card>
@@ -180,7 +180,7 @@ export default function ApiKeys() {
 
       {/* Create form */}
       {showForm && (
-        <Card className="glass border-primary/20">
+        <Card className="bg-card border border-border shadow-sm border-primary/20">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Key size={16} className="text-primary" />
@@ -213,7 +213,7 @@ export default function ApiKeys() {
       )}
 
       {/* Keys list */}
-      <Card className="glass border-border">
+      <Card className="bg-card border border-border shadow-sm border-border">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-semibold flex items-center gap-2">
             <Key size={16} className="text-primary" />
@@ -234,7 +234,7 @@ export default function ApiKeys() {
               {keys.map((key) => (
                 <div
                   key={key.id}
-                  className={`flex items-center justify-between py-3 px-4 rounded-xl border transition-colors ${
+                  className={`flex items-center justify-between py-3 px-4 rounded-lg border transition-colors ${
                     key.revoked
                       ? "border-border/30 bg-muted/10 opacity-60"
                       : "border-border/60 bg-white/2 hover:border-primary/20"
@@ -285,7 +285,7 @@ export default function ApiKeys() {
       </Card>
 
       {/* Docs link */}
-      <Card className="glass border-border bg-primary/5">
+      <Card className="bg-card border border-border shadow-sm border-border bg-primary/5">
         <CardContent className="pt-5">
           <div className="flex items-start gap-3">
             <Key size={18} className="text-primary shrink-0 mt-0.5" />

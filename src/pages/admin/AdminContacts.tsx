@@ -91,10 +91,10 @@ const AdminContacts = () => {
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />)}
+          {[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}
         </div>
       ) : filtered.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">
@@ -106,7 +106,7 @@ const AdminContacts = () => {
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -150,7 +150,7 @@ const AdminContacts = () => {
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
         {selected && (
-          <DialogContent className="glass max-w-lg">
+          <DialogContent className="bg-card border border-border shadow-sm max-w-lg">
             <DialogHeader>
               <DialogTitle className="font-display">{selected.subject}</DialogTitle>
             </DialogHeader>
@@ -165,7 +165,7 @@ const AdminContacts = () => {
               <p className="text-sm leading-relaxed whitespace-pre-wrap border-t border-border pt-4">
                 {selected.message}
               </p>
-              <Button className="w-full glow-primary" asChild>
+              <Button className="w-full" asChild>
                 <a href={`mailto:${selected.email}?subject=Re: ${encodeURIComponent(selected.subject)}`}>
                   <Mail size={14} className="mr-2" /> Reply via Email
                 </a>

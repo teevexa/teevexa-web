@@ -170,15 +170,15 @@ const AdminProposals = () => {
           <h1 className="font-display font-bold text-2xl">Proposals & Quotes</h1>
           <p className="text-sm text-muted-foreground mt-1">Create and send proposals for clients to approve</p>
         </div>
-        <Button className="glow-primary" onClick={openNew}>
+        <Button className=""onClick={openNew}>
           <Plus size={16} className="mr-2" /> New Proposal
         </Button>
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : proposals.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">No proposals yet</p>
@@ -186,7 +186,7 @@ const AdminProposals = () => {
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -206,10 +206,10 @@ const AdminProposals = () => {
                     {clients.find((c) => c.id === p.client_id)?.email || p.client_id.slice(0, 8) + "…"}
                   </TableCell>
                   <TableCell className="text-sm">
-                    {p.amount ? `${p.currency} ${Number(p.amount).toLocaleString()}` : "—"}
+                    {p.amount ? `${p.currency} ${Number(p.amount).toLocaleString()}` : "–"}
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
-                    {p.valid_until ? new Date(p.valid_until).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}
+                    {p.valid_until ? new Date(p.valid_until).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "–"}
                   </TableCell>
                   <TableCell>
                     <Badge className={STATUS_STYLES[p.status]}>{p.status}</Badge>
@@ -241,7 +241,7 @@ const AdminProposals = () => {
 
       {/* Create / Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={(o) => { setDialogOpen(o); if (!o) { setEditId(null); setForm(emptyForm); } }}>
-        <DialogContent className="glass max-w-xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-display">{editId ? "Edit Proposal" : "New Proposal"}</DialogTitle>
           </DialogHeader>
@@ -311,7 +311,7 @@ const AdminProposals = () => {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => { setDialogOpen(false); setEditId(null); setForm(emptyForm); }}>Cancel</Button>
-            <Button className="glow-primary" disabled={!form.client_id || !form.title || saveMutation.isPending} onClick={() => saveMutation.mutate()}>
+            <Button className=""disabled={!form.client_id || !form.title || saveMutation.isPending} onClick={() => saveMutation.mutate()}>
               {saveMutation.isPending ? "Saving…" : editId ? "Save Changes" : "Create Proposal"}
             </Button>
           </DialogFooter>
@@ -321,7 +321,7 @@ const AdminProposals = () => {
       {/* View Dialog */}
       <Dialog open={!!viewProposal} onOpenChange={() => setViewProposal(null)}>
         {viewProposal && (
-          <DialogContent className="glass max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogContent className="bg-card border border-border shadow-sm max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="font-display flex items-center gap-2">
                 <FileText size={18} className="text-primary" />

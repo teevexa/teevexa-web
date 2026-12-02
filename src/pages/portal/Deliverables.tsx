@@ -114,7 +114,7 @@ const Deliverables = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : deliverables.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <FileText className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No deliverables yet</p>
@@ -130,7 +130,7 @@ const Deliverables = () => {
                 <Badge className="bg-accent/20 text-accent">{pending.length}</Badge>
               </h2>
               {pending.map((d) => (
-                <Card key={d.id} className="glass border-accent/30">
+                <Card key={d.id} className="bg-card border border-border shadow-sm border-accent/30">
                   <CardContent className="py-4">
                     <div className="flex items-start justify-between gap-4 flex-wrap">
                       <div className="flex-1 min-w-0">
@@ -173,7 +173,7 @@ const Deliverables = () => {
                 const cfg = statusConfig[d.status] || statusConfig.pending;
                 const Icon = cfg.icon;
                 return (
-                  <Card key={d.id} className="glass">
+                  <Card key={d.id} className="bg-card border border-border shadow-sm">
                     <CardContent className="py-4 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3 min-w-0">
                         <Icon size={18} className={d.status === "approved" ? "text-success shrink-0" : "text-destructive shrink-0"} />
@@ -202,7 +202,7 @@ const Deliverables = () => {
 
       {/* Reject Dialog */}
       <Dialog open={!!reviewId} onOpenChange={() => { setReviewId(null); setComment(""); }}>
-        <DialogContent className="glass">
+        <DialogContent className="bg-card border border-border shadow-sm">
           <DialogHeader><DialogTitle>Reject Deliverable</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <Textarea placeholder="Please explain what needs to be changed or improved…" value={comment} onChange={(e) => setComment(e.target.value)} rows={4} />
@@ -216,7 +216,7 @@ const Deliverables = () => {
 
       {/* Preview Dialog */}
       <Dialog open={!!previewUrl} onOpenChange={() => { setPreviewUrl(null); setPreviewName(""); }}>
-        <DialogContent className="glass max-w-3xl max-h-[90vh] flex flex-col">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-3xl max-h-[90vh] flex flex-col">
           <DialogHeader><DialogTitle className="truncate">{previewName}</DialogTitle></DialogHeader>
           <div className="flex-1 overflow-auto min-h-0">
             {previewUrl && isImageFile(previewName) && (

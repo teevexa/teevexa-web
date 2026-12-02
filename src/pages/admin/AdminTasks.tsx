@@ -71,7 +71,7 @@ const AdminTasks = () => {
   const refresh = () => { queryClient.invalidateQueries({ queryKey: ["admin-tasks"] }); setPage(0); };
 
   const userName = (id: string | null) => id ? (members.find((u) => u.user_id === id)?.display_name || id.slice(0, 8)) : "Unassigned";
-  const projectName = (id: string) => projects.find((p) => p.id === id)?.title || "—";
+  const projectName = (id: string) => projects.find((p) => p.id === id)?.title || "–";
 
   const filtered = tasks.filter((t) => {
     if (filterProject !== "all" && t.project_id !== filterProject) return false;
@@ -148,16 +148,16 @@ const AdminTasks = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold">{total}</p><p className="text-xs text-muted-foreground">Total Tasks</p>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold text-primary">{inProgress}</p><p className="text-xs text-muted-foreground">In Progress</p>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold text-success">{done}</p><p className="text-xs text-muted-foreground">Completed</p>
         </CardContent></Card>
-        <Card className="glass"><CardContent className="pt-4 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="pt-4 text-center">
           <p className="text-2xl font-bold text-destructive">{overdue}</p><p className="text-xs text-muted-foreground">Overdue</p>
         </CardContent></Card>
       </div>
@@ -195,13 +195,13 @@ const AdminTasks = () => {
       {isLoading ? (
         <div className="space-y-2">{[...Array(6)].map((_, i) => <div key={i} className="h-12 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : filtered.length === 0 ? (
-        <Card className="glass"><CardContent className="py-12 text-center">
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center">
           <ListTodo className="mx-auto text-muted-foreground mb-4" size={48} />
           <p className="text-muted-foreground">No tasks found.</p>
         </CardContent></Card>
       ) : (
         <>
-          <Card className="glass overflow-auto">
+          <Card className="bg-card border border-border shadow-sm overflow-auto">
             <Table>
               <TableHeader><TableRow>
                 <TableHead>Task</TableHead><TableHead>Project</TableHead><TableHead>Assigned To</TableHead>
@@ -243,7 +243,7 @@ const AdminTasks = () => {
                         <span className={new Date(t.due_date) < new Date() && t.status !== "done" ? "text-destructive font-medium" : ""}>
                           {new Date(t.due_date).toLocaleDateString()}
                         </span>
-                      ) : "—"}
+                      ) : "–"}
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
@@ -276,7 +276,7 @@ const AdminTasks = () => {
       )}
 
       <Dialog open={showEditor} onOpenChange={setShowEditor}>
-        <DialogContent className="glass max-w-lg">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg">
           <DialogHeader><DialogTitle>{editing ? "Edit Task" : "Create Task"}</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} /></div>
@@ -310,7 +310,7 @@ const AdminTasks = () => {
               </div>
               <div><Label>Due Date</Label><Input type="date" value={form.due_date} onChange={(e) => setForm((f) => ({ ...f, due_date: e.target.value }))} /></div>
             </div>
-            <Button className="w-full glow-primary" onClick={save}>{editing ? "Update Task" : "Create Task"}</Button>
+            <Button className="w-full" onClick={save}>{editing ? "Update Task" : "Create Task"}</Button>
           </div>
         </DialogContent>
       </Dialog>

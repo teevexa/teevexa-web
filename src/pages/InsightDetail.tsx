@@ -56,7 +56,7 @@ const InsightDetail = () => {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-5 px-4 text-center">
         <SEO title="Article not found" description="This article could not be found." noindex />
-        <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
+        <div className="w-16 h-16 rounded-lg bg-muted flex items-center justify-center">
           <FileText className="text-muted-foreground" size={32} />
         </div>
         <div>
@@ -106,7 +106,7 @@ const InsightDetail = () => {
         ]}
       />
       {/* ── Hero ── */}
-      <section className="relative pt-32 pb-16  gradient-hero network-bg overflow-hidden">
+      <section className="relative pt-32 pb-16 gradient-hero overflow-hidden">
         <div className="container mx-auto relative z-10 animate-fade-in [&>*]:max-w-3xl [&>*]:mx-auto">
           <Link
             to="/insights"
@@ -136,7 +136,7 @@ const InsightDetail = () => {
       {post.cover_image_url && (
         <section className="-mt-4">
           <div className="container mx-auto">
-            <div className="rounded-2xl overflow-hidden border border-border shadow-lg">
+            <div className="rounded-lg overflow-hidden border border-border shadow-lg">
               <img
                 src={post.cover_image_url}
                 alt={post.title}
@@ -180,10 +180,10 @@ const InsightDetail = () => {
             Ready to Put This Into <span className="gradient-text">Practice?</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-8">
-            Book a free consultation and let's talk through your specific situation — no pitch, just honest advice.
+            Book a free consultation and let's talk through your specific situation: no pitch, just honest advice.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="glow-primary px-8" asChild>
+            <Button size="lg" className="px-8" asChild>
               <Link to="/book-consultation">Book a Free Call <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
             <Button variant="outline" size="lg" className="px-8" asChild>

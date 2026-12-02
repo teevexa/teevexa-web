@@ -32,7 +32,7 @@ const serviceData: Record<string, {
     title: "E-Commerce & Digital Platforms",
     tagline: "Full-featured commerce platforms built for any market's payment landscape.",
     problem: "E-commerce adoption is accelerating globally, but businesses lack platforms that handle local payment methods, complex shipping logic, and high-traffic demand.",
-    gap: "Platforms that integrate Stripe, PayPal, Pesapal, Paystack, Flutterwave, M-Pesa and other regional gateways natively — not as afterthoughts — with intelligent inventory and multi-vendor capability.",
+    gap: "Platforms that integrate Stripe, PayPal, Pesapal, Paystack, Flutterwave, M-Pesa and other regional gateways natively, not as afterthoughts, with intelligent inventory and multi-vendor capability.",
     approach: "We build custom commerce platforms with local payment integration, multi-currency support, and intelligent inventory management as core features.",
     features: ["Global & local payment gateways (Stripe, PayPal, Pesapal, Paystack, Flutterwave, M-Pesa…)", "Multi-currency & international support", "Inventory & warehouse management", "Shipping logic & order tracking", "Coupon & discount engine", "Subscription & recurring orders", "Multi-vendor marketplace support", "Real-time analytics & reporting"],
   },
@@ -41,7 +41,7 @@ const serviceData: Record<string, {
     tagline: "Custom ERP, CRM, and automation for complex enterprises globally.",
     problem: "Enterprises are stuck with disconnected legacy systems, manual workflows, and data silos that slow decisions and compound operational costs.",
     gap: "Integrated, scalable software that unifies operations across departments without vendor lock-in or expensive licensing.",
-    approach: "We design and build custom ERP, CRM, and workflow automation solutions tailored to your processes — not the other way around.",
+    approach: "We design and build custom ERP, CRM, and workflow automation solutions tailored to your processes, not the other way around.",
     features: ["Custom ERP & CRM development", "Workflow & process automation", "Role-based access control (RBAC)", "Single Sign-On (SSO/LDAP)", "Data pipelines & business intelligence", "Real-time dashboards", "API integrations (REST/GraphQL)", "GDPR, HIPAA & compliance tooling"],
   },
   "ui-ux-design": {
@@ -49,15 +49,15 @@ const serviceData: Record<string, {
     tagline: "Research-driven design that works across devices, languages, and literacy levels.",
     problem: "Poor user experience drives high churn, low adoption, and missed revenue. Most design agencies optimise for Figma awards, not for users.",
     gap: "Design teams that combine global best practices with a deep understanding of how African users actually interact with digital products.",
-    approach: "We conduct real user research, build comprehensive design systems, and prototype everything in Figma — tested and approved before a line of code is written.",
+    approach: "We conduct real user research, build comprehensive design systems, and prototype everything in Figma, tested and approved before a line of code is written.",
     features: ["User research & usability testing", "Design systems in Figma", "Interactive & animated prototyping", "Accessibility (WCAG 2.2 AA compliance)", "Responsive design for all screen sizes", "Multi-language & RTL layout support", "Brand identity & visual language", "Developer handoff & style guides"],
   },
   "ai-agents": {
     title: "Artificial Intelligence Solutions",
     tagline: "AI-powered applications, intelligent agents and machine learning solutions that solve real operational problems.",
-    problem: "Businesses worldwide are drowning in manual, repetitive work — processing documents, responding to customers, qualifying leads, routing requests — tasks that consume staff time but add little strategic value.",
+    problem: "Businesses worldwide are drowning in manual, repetitive tasks that consume staff time but add little strategic value: processing documents, responding to customers, qualifying leads, routing requests.",
     gap: "Most automation tools are either too rigid (they break when anything changes) or too expensive (they rely on costly cloud AI APIs billed per use). There are very few partners who can build production-grade, intelligent systems tailored to your specific workflows.",
-    approach: "We design and build AI-powered applications, intelligent agents and knowledge-based systems, often using open-source language models that run on your own infrastructure — no per-query API costs, no data leaving your servers. Each solution is integrated directly into your existing systems via APIs and webhooks.",
+    approach: "We design and build AI-powered applications, intelligent agents and knowledge-based systems, often using open-source language models that run on your own infrastructure: no per-query API costs, no data leaving your servers. Each solution is integrated directly into your existing systems via APIs and webhooks.",
     features: [
       "AI agents & intelligent assistants",
       "Customer support automation (24/7, multi-channel)",
@@ -66,7 +66,7 @@ const serviceData: Record<string, {
       "Knowledge-based systems & internal search",
       "Lead qualification & CRM enrichment",
       "WhatsApp, email & SMS integrations",
-      "Self-hosted options — your data stays on your servers",
+      "Self-hosted options: your data stays on your servers",
     ],
   },
   "custom-software-development": {
@@ -106,13 +106,13 @@ const serviceData: Record<string, {
 };
 
 const processSteps = [
-  { icon: Search,         step: "01", title: "Discovery"   },
-  { icon: Lightbulb,      step: "02", title: "Strategy"    },
-  { icon: PenTool,        step: "03", title: "Design"      },
+  { icon: Search,         step: "01", title: "Discovery" },
+  { icon: Lightbulb,      step: "02", title: "Strategy" },
+  { icon: PenTool,        step: "03", title: "Design" },
   { icon: Code2,          step: "04", title: "Development" },
   { icon: Shield,         step: "05", title: "QA & Security"},
-  { icon: Rocket,         step: "06", title: "Launch"      },
-  { icon: HeadphonesIcon, step: "07", title: "Support"     },
+  { icon: Rocket,         step: "06", title: "Launch" },
+  { icon: HeadphonesIcon, step: "07", title: "Support" },
 ];
 
 const ServiceDetail = () => {
@@ -134,7 +134,7 @@ const ServiceDetail = () => {
     <>
       <SEO route={`/services/${slug}`} />
       {/* ── Hero ── */}
-      <section className="relative py-32  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-32 gradient-hero overflow-hidden">
         <div className="container mx-auto relative z-10 animate-fade-in">
           <Link
             to="/services"
@@ -150,7 +150,7 @@ const ServiceDetail = () => {
             {service.tagline}
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button size="lg" className="glow-primary px-8" asChild>
+            <Button size="lg" className="px-8" asChild>
               <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
             <Button variant="outline" size="lg" className="px-8" asChild>
@@ -169,7 +169,7 @@ const ServiceDetail = () => {
               { num: "02", label: "The Gap",        text: service.gap,      accent: "bg-accent/10 text-warning dark:text-accent" },
               { num: "03", label: "Our Approach",   text: service.approach, accent: "bg-primary/10 text-[#065e69] dark:text-primary" },
             ].map((item) => (
-              <div key={item.num} className="glass rounded-2xl p-7 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+              <div key={item.num} className="bg-card border border-border shadow-sm rounded-lg p-7 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                 <span className={`inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-4 ${item.accent}`}>
                   {item.label}
                 </span>
@@ -183,7 +183,7 @@ const ServiceDetail = () => {
       {/* ── Features ── */}
       <section className="section-card py-24">
         <div className="container mx-auto">
-          <SectionHeading label="What's Included" title="Everything You Need" description="A full-service offering — from architecture to launch and beyond." />
+          <SectionHeading label="What's Included" title="Everything You Need" description="A full-service offering, from architecture to launch and beyond." />
           <div className="mt-14 grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-3xl mx-auto">
             {service.features.map((f) => (
               <div key={f} className="flex items-start gap-3 pb-5 border-b border-border/50">
@@ -201,12 +201,12 @@ const ServiceDetail = () => {
           <SectionHeading
             label="How We Work"
             title="7-Step Delivery Process"
-            description="A transparent, structured process — so you always know where things stand."
+            description="A transparent, structured process, so you always know where things stand."
           />
           <div className="mt-14 grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
             {processSteps.map((p) => (
               <div key={p.step} className="flex flex-col items-center text-center gap-3 group">
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-200">
+                <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-200">
                   <p.icon size={20} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
                 <div>
@@ -226,10 +226,10 @@ const ServiceDetail = () => {
             Ready to Get <span className="gradient-text">Started?</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-10">
-            Tell us about your project and we'll prepare a tailored proposal — at no obligation.
+            Tell us about your project and we'll prepare a tailored proposal, at no obligation.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="glow-primary px-10" asChild>
+            <Button size="lg" className="px-10" asChild>
               <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
             <Button variant="outline" size="lg" className="px-8 bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10 hover:border-foreground/50" asChild>

@@ -334,19 +334,19 @@ const Leads = () => {
       </div>
 
       {loadError && (
-        <Card className="glass border-destructive/30"><CardContent className="py-4 text-sm text-destructive">Couldn't load all leads. Refresh the page or check your permissions.</CardContent></Card>
+        <Card className="bg-card border border-border shadow-sm border-destructive/30"><CardContent className="py-4 text-sm text-destructive">Couldn't load all leads. Refresh the page or check your permissions.</CardContent></Card>
       )}
       {loading ? (
-        <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : filteredLeads.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-12 text-center">
             <Target className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="text-muted-foreground">No leads found.</p>
           </CardContent>
         </Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -365,9 +365,9 @@ const Leads = () => {
                 <TableRow key={l.id} className={l.status === "onboarded" ? "opacity-60" : ""}>
                   <TableCell className="font-medium">{l.full_name}</TableCell>
                   <TableCell>{l.email}</TableCell>
-                  <TableCell>{l.company || "—"}</TableCell>
+                  <TableCell>{l.company || "N/A"}</TableCell>
                   <TableCell><Badge variant="outline">{l.project_type}</Badge></TableCell>
-                  <TableCell className="text-sm">{l.budget || "—"}</TableCell>
+                  <TableCell className="text-sm">{l.budget || "N/A"}</TableCell>
                   <TableCell>
                     <div className="flex flex-col gap-1 items-start">
                       <Badge className={STATUS_STYLES[l.status] || ""}>{STATUS_LABELS[l.status] || l.status}</Badge>
@@ -394,7 +394,7 @@ const Leads = () => {
       )}
 
       <Dialog open={!!selected} onOpenChange={(o) => { if (!o) { setSelected(null); setProjectTitle(""); setProjectDescription(""); setAttachmentUrls([]); } }}>
-        <DialogContent className="glass max-w-lg max-h-[85vh] overflow-auto">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg max-h-[85vh] overflow-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between pr-6">
               <span>Lead Details</span>
@@ -409,13 +409,13 @@ const Leads = () => {
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                 <div><span className="text-muted-foreground">Name</span><p className="font-medium">{selected.full_name}</p></div>
                 <div><span className="text-muted-foreground">Email</span><p><a href={`mailto:${selected.email}`} className="text-primary hover:underline">{selected.email}</a></p></div>
-                <div><span className="text-muted-foreground">Phone</span><p>{selected.phone || "—"}</p></div>
-                <div><span className="text-muted-foreground">Company</span><p>{selected.company || "—"}</p></div>
-                <div><span className="text-muted-foreground">Country</span><p>{selected.country || "—"}</p></div>
+                <div><span className="text-muted-foreground">Phone</span><p>{selected.phone || "N/A"}</p></div>
+                <div><span className="text-muted-foreground">Company</span><p>{selected.company || "N/A"}</p></div>
+                <div><span className="text-muted-foreground">Country</span><p>{selected.country || "N/A"}</p></div>
                 <div><span className="text-muted-foreground">Type</span><p><Badge variant="outline">{selected.project_type}</Badge></p></div>
-                <div><span className="text-muted-foreground">Internal guide</span><p>{selected.budget || "—"}</p></div>
-                <div><span className="text-muted-foreground">Timeline guide</span><p>{selected.timeline || "—"}</p></div>
-                <div><span className="text-muted-foreground">Urgency</span><p>{selected.urgency || "—"}</p></div>
+                <div><span className="text-muted-foreground">Internal guide</span><p>{selected.budget || "N/A"}</p></div>
+                <div><span className="text-muted-foreground">Timeline guide</span><p>{selected.timeline || "N/A"}</p></div>
+                <div><span className="text-muted-foreground">Urgency</span><p>{selected.urgency || "N/A"}</p></div>
                 <div><span className="text-muted-foreground">Account linked</span><p>{selected.user_id ? <span className="text-success">✓ Yes</span> : <span className="text-muted-foreground">Invited on onboarding</span>}</p></div>
               </div>
 
@@ -437,7 +437,7 @@ const Leads = () => {
 
               {selected.estimate && (
                 <div className="rounded-lg border border-primary/20 bg-primary/5 p-3">
-                  <span className="text-muted-foreground text-xs uppercase tracking-wide font-medium">Internal price guide — never shown to the client</span>
+                  <span className="text-muted-foreground text-xs uppercase tracking-wide font-medium">Internal price guide, never shown to the client</span>
                   <p className="font-medium mt-1">
                     {selected.estimate.packageName} · {selected.estimate.mode === "fixed"
                       ? `$${selected.estimate.low?.toLocaleString()} fixed`
@@ -479,7 +479,7 @@ const Leads = () => {
                     <Input value={loomUrl} onChange={(e) => setLoomUrl(e.target.value)} className="pl-9" placeholder="Loom / video link (optional)" aria-label="Video link" inputMode="url" />
                   </div>
                   <Button className="w-full" onClick={() => sendFirstResponse(selected)} disabled={sending || !subject.trim() || proposalText.trim().length < 20}>
-                    <Send size={14} className="mr-2" /> {sending ? "Sending…" : selected.first_response_at ? "Send another email" : `Email ${selected.full_name.split(" ")[0]}`}
+                    <Send size={14} className="mr-2" /> {sending ? "Sending…" : selected.first_response_at ? "Send another email" : `Email ${selected.full_name.split("")[0]}`}
                   </Button>
                 </div>
               )}
@@ -497,7 +497,7 @@ const Leads = () => {
                         href={a.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-xs text-primary hover:underline glass rounded-lg px-3 py-2"
+                        className="flex items-center gap-2 text-xs text-primary hover:underline bg-card border border-border shadow-sm rounded-lg px-3 py-2"
                       >
                         <Paperclip size={12} />
                         <span className="truncate flex-1">{a.path.replace(/^inquiries\/[^/]+\//, "").replace(/^\d+-/, "")}</span>
@@ -536,7 +536,7 @@ const Leads = () => {
                   <p className="text-xs text-muted-foreground">
                     Creates a project in the client portal, adds a Kickoff milestone, and emails the client.
                     {!selected.user_id && (
-                      <span className="block mt-1 text-muted-foreground">This client has no portal account yet — they'll be emailed an invite to set their password.</span>
+                      <span className="block mt-1 text-muted-foreground">This client has no portal account yet; they'll be emailed an invite to set their password.</span>
                     )}
                   </p>
                   <Input
@@ -545,12 +545,12 @@ const Leads = () => {
                     onChange={(e) => setProjectTitle(e.target.value)}
                   />
                   <Textarea
-                    placeholder="Project description (optional — defaults to lead details)"
+                    placeholder="Project description (optional, defaults to lead details)"
                     value={projectDescription}
                     onChange={(e) => setProjectDescription(e.target.value)}
                     rows={3}
                   />
-                  <Button className="w-full glow-primary" onClick={() => onboardClient(selected)} disabled={onboarding}>
+                  <Button className="w-full" onClick={() => onboardClient(selected)} disabled={onboarding}>
                     <Rocket size={14} className="mr-2" />
                     {onboarding ? "Creating project…" : "Create Project & Onboard"}
                   </Button>

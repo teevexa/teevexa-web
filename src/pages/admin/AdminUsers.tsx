@@ -99,9 +99,9 @@ const AdminUsers = () => {
       <h1 className="font-display font-bold text-2xl">Users</h1>
 
       {loading ? <p className="text-muted-foreground">Loading...</p> : profiles.length === 0 ? (
-        <Card className="glass"><CardContent className="py-12 text-center"><Users className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No users found.</p></CardContent></Card>
+        <Card className="bg-card border border-border shadow-sm"><CardContent className="py-12 text-center"><Users className="mx-auto text-muted-foreground mb-4" size={48} /><p className="text-muted-foreground">No users found.</p></CardContent></Card>
       ) : (
-        <Card className="glass overflow-auto">
+        <Card className="bg-card border border-border shadow-sm overflow-auto">
           <Table>
             <TableHeader><TableRow>
               <TableHead>Name</TableHead><TableHead>Company</TableHead><TableHead>Role</TableHead><TableHead>Joined</TableHead><TableHead>Change Role</TableHead>
@@ -109,9 +109,9 @@ const AdminUsers = () => {
             <TableBody>
               {profiles.map((p) => (
                 <TableRow key={p.id}>
-                  <TableCell className="font-medium">{p.display_name || "—"}</TableCell>
-                  <TableCell>{p.company || "—"}</TableCell>
-                  <TableCell><div className="flex flex-wrap gap-1">{(roles[p.user_id]?.length ? roles[p.user_id] : ["client"]).map((r) => <Badge key={r} className={roleColor[r] || roleColor.client}>{r.replace(/_/g, " ")}</Badge>)}</div></TableCell>
+                  <TableCell className="font-medium">{p.display_name || "–"}</TableCell>
+                  <TableCell>{p.company || "–"}</TableCell>
+                  <TableCell><div className="flex flex-wrap gap-1">{(roles[p.user_id]?.length ? roles[p.user_id] : ["client"]).map((r) => <Badge key={r} className={roleColor[r] || roleColor.client}>{r.replace(/_/g,"")}</Badge>)}</div></TableCell>
                   <TableCell>{new Date(p.created_at).toLocaleDateString()}</TableCell>
                   <TableCell>
                     <Select value={primaryOf(roles[p.user_id])} disabled={p.user_id === me?.id || (!iAmSuper && (roles[p.user_id] ?? []).some((r) => r === "admin" || r === "super_admin"))} onValueChange={(v) => requestRoleChange(p.user_id, v, p.display_name)}>
@@ -131,7 +131,7 @@ const AdminUsers = () => {
       )}
 
       <AlertDialog open={!!pending} onOpenChange={() => setPending(null)}>
-        <AlertDialogContent className="glass">
+        <AlertDialogContent className="bg-card border border-border shadow-sm">
           <AlertDialogHeader>
             <AlertDialogTitle>Confirm Role Change</AlertDialogTitle>
             <AlertDialogDescription>

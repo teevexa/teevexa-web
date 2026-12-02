@@ -29,7 +29,7 @@ const CookiePolicy = () => (
         Cookies are small text files that a website places on your device (computer, smartphone, or tablet) when you visit it. They allow the website to remember your actions and preferences over time so you don't have to re-enter them each time you visit.
       </p>
       <p>
-        Similar technologies — including <Em>pixel tags</Em> (web beacons), <Em>local storage</Em>, <Em>session storage</Em>, and <Em>device fingerprinting</Em> — may be used alongside or instead of cookies for comparable purposes. This policy covers all such technologies collectively.
+        Similar technologies, including <Em>pixel tags</Em> (web beacons), <Em>local storage</Em>, <Em>session storage</Em>, and <Em>device fingerprinting</Em>, may be used alongside or instead of cookies for comparable purposes. This policy covers all such technologies collectively.
       </p>
       <p>
         Cookies can be <Em>session cookies</Em> (deleted when you close your browser) or <Em>persistent cookies</Em> (which remain until they expire or you delete them). They can be set by us (<Em>first-party cookies</Em>) or by third-party services we use (<Em>third-party cookies</Em>).
@@ -58,7 +58,7 @@ const CookiePolicy = () => (
 
       <LegalSubSection title="Analytical / Performance">
         <p>
-          These cookies help us understand how visitors interact with our website — which pages are most popular, where visitors come from, and how long they spend on different sections. The data is aggregated and anonymized; we do not use it to identify individual users.
+          These cookies help us understand how visitors interact with our website: which pages are most popular, where visitors come from, and how long they spend on different sections. The data is aggregated and anonymized; we do not use it to identify individual users.
         </p>
         <p><Em>Examples:</Em> page view tracking, session duration, click heatmaps, error logging.</p>
         <p><Em>Legal basis: Consent.</Em></p>
@@ -66,7 +66,7 @@ const CookiePolicy = () => (
 
       <LegalSubSection title="Functional">
         <p>
-          Functional cookies enable enhanced personalization features that go beyond core functionality. They remember choices you make — such as your preferred communication language, timezone, or portal layout settings — to provide a more tailored experience.
+          Functional cookies enable enhanced personalization features that go beyond core functionality. They remember choices you make, such as your preferred communication language, timezone, or portal layout settings, to provide a more tailored experience.
         </p>
         <p><Em>Legal basis: Consent.</Em></p>
       </LegalSubSection>
@@ -168,7 +168,7 @@ const CookiePolicy = () => (
         Some browsers include a "Do Not Track" (DNT) feature that signals to websites that you do not want to be tracked across sites. Because there is no universally agreed technical standard for interpreting DNT signals, our website does not currently alter its data collection practices in response to DNT signals.
       </p>
       <p>
-        You can use our cookie consent controls (Section 6) to achieve equivalent outcomes — specifically, disabling analytical and marketing cookies.
+        You can use our cookie consent controls (Section 6) to achieve equivalent outcomes, specifically by disabling analytical and marketing cookies.
       </p>
     </LegalSection>
 
@@ -184,7 +184,7 @@ const CookiePolicy = () => (
     <LegalSection id="contact" number="9" title="Contact Us">
       <p>If you have questions about our use of cookies or this Cookie Policy, please reach out:</p>
       <LegalContactBox>
-        <p className="font-semibold text-foreground">TEEVEXA — Privacy Team</p>
+        <p className="font-semibold text-foreground">TEEVEXA Privacy Team</p>
         <p>Email: <span className="text-primary font-medium">hello@teevexa.com</span></p>
         <p>Phone: <span className="text-foreground/70">+254 783 797 132</span></p>
         <p>Address: <span className="text-foreground/70">Nairobi, Kenya</span></p>

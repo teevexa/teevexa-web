@@ -62,7 +62,7 @@ const Invoices = () => {
 
       {/* Outstanding summary bar */}
       {!isLoading && unpaid.length > 0 && (
-        <div className="glass rounded-xl px-5 py-4 flex flex-wrap items-center gap-4 border-warning/20 border">
+        <div className="bg-card border border-border shadow-sm rounded-lg px-5 py-4 flex flex-wrap items-center gap-4 border-warning/20 border">
           <AlertCircle size={18} className="text-warning shrink-0" />
           <div className="flex-1">
             <p className="text-sm font-medium">Outstanding balance</p>
@@ -85,7 +85,7 @@ const Invoices = () => {
       ) : error ? (
         <PortalError onRetry={refetch} />
       ) : invoices.length === 0 ? (
-        <Card className="glass">
+        <Card className="bg-card border border-border shadow-sm">
           <CardContent className="py-16 text-center">
             <Receipt className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No invoices yet</p>
@@ -97,14 +97,14 @@ const Invoices = () => {
           {invoices.map((inv) => {
             const isOverdue = inv.status === "overdue";
             return (
-              <Card key={inv.id} className={`glass transition-all ${isOverdue ? "border-l-2 border-l-destructive" : ""}`}>
+              <Card key={inv.id} className={`bg-card border border-border shadow-sm transition-all ${isOverdue ? "border-l-2 border-l-destructive" : ""}`}>
                 <CardContent className="flex items-center justify-between py-4 gap-4">
                   <div className="flex-1 min-w-0">
                     <p className="font-medium">{inv.invoice_number}</p>
                     <p className="text-sm text-muted-foreground mt-0.5">
                       {formatCurrency(Number(inv.amount), inv.currency)}
                       {inv.due_date && (
-                        <span className={isOverdue ? "text-destructive ml-2" : " ml-2"}>
+                        <span className={isOverdue ? "text-destructive ml-2" :" ml-2"}>
                           · Due {new Date(inv.due_date).toLocaleDateString()}
                         </span>
                       )}
