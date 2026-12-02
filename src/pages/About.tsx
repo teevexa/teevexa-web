@@ -36,8 +36,7 @@ const timeline = [
 const values = [
   { icon: Shield,   title: "Integrity",      desc: "We say what we'll do and do what we say. No surprises, no hidden costs, no excuses." },
   { icon: Sparkles, title: "Innovation",     desc: "We solve problems others haven't solved yet. First-principles thinking over template copying." },
-  { icon: Layers,   title: "Empowerment",    desc: "We build tools that give businesses ownership of their digital future, not dependency on us." },
-  { icon: Leaf,     title: "Sustainability", desc: "Technology built to last - environmentally conscious, socially aware, and economically viable." },
+  { icon: Layers,   title: "Empowerment",    desc: "We build tools that give the people who use them ownership of their own future, not dependency on us." },
   { icon: Eye,      title: "Transparency",   desc: "Open communication at every stage. You always know the status of your project." },
 ];
 
@@ -122,7 +121,7 @@ const About = () => (
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Our Mission</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                To deliver innovative, secure, and scalable digital solutions that drive measurable growth for businesses worldwide - without compromising on quality, speed, or integrity.
+                To give the people and organisations we work with a true, provable record of what actually happened, whether that's where a product came from or how their own operations are really running. We build that standard into our own products first, then bring it to every client project.
               </p>
             </div>
             <div className="rounded-lg border border-border p-7 hover:border-accent/40 transition-colors">
@@ -131,7 +130,7 @@ const About = () => (
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Our Vision</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                To be a globally trusted technology partner - the company that powers the next generation of enterprise applications and gives producers worldwide transparent, verifiable access to global markets.
+                A future where no one loses a market, a customer's trust, or their fair share, because they couldn't prove what actually happened. We want Teevexa's products to be the reason that proof is no longer out of reach.
               </p>
             </div>
             <div className="rounded-lg border border-primary/20 bg-primary/5 p-7">
@@ -140,7 +139,7 @@ const About = () => (
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Why It Matters</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Africa produces some of the world's finest commodities. The continent's producers deserve software and infrastructure that proves it - to buyers in Amsterdam, London, Tokyo, and everywhere in between.
+                Africa produces some of the world's finest commodities. Its producers deserve software and infrastructure that proves it, to buyers in Amsterdam, London, Tokyo and everywhere in between.
               </p>
             </div>
           </div>
@@ -178,7 +177,7 @@ const About = () => (
     <section className="section-teal py-24">
       <div className="container mx-auto">
         <SectionHeading label="Core Values" title="What Drives Every Decision" description="These aren't aspirational statements. They're the criteria we use when we're unsure what to do." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10 divide-y sm:divide-y-0 divide-border/60">
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 divide-y sm:divide-y-0 divide-border/60">
           {values.map((v, i) => (
             <div key={v.title} className="pt-6 sm:pt-0 lg:border-l lg:border-border/60 lg:pl-6 first:lg:border-l-0 first:lg:pl-0">
               <div className="flex items-baseline gap-2 mb-3">
