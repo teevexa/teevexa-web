@@ -31,7 +31,7 @@ async function createZoomMeeting(opts: {
     method: "POST",
     headers: { Authorization: `Bearer ${opts.accessToken}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      topic: `Teevexa Consultation — ${opts.guestName}`,
+      topic: `Teevexa Consultation: ${opts.guestName}`,
       type: 2,
       // Slots are defined in Nairobi time, so schedule the meeting in that zone.
       start_time: `${opts.eatDate}T${opts.eatTime}:00`,
@@ -65,7 +65,7 @@ function generateIcs(opts: { name: string; start: Date; joinUrl: string | null }
     `DTSTAMP:${icsStamp(new Date())}`,
     `DTSTART:${icsStamp(opts.start)}`,
     `DTEND:${icsStamp(end)}`,
-    `SUMMARY:Teevexa Discovery Call — ${safeName}`,
+    `SUMMARY:Teevexa Discovery Call: ${safeName}`,
     `DESCRIPTION:${opts.joinUrl ? `Join Zoom: ${opts.joinUrl}\\n` : "Meeting link will be emailed separately.\\n"}Duration: ${SLOT_DURATION_MINUTES} minutes`,
     ...(opts.joinUrl ? [`LOCATION:${opts.joinUrl}`] : []),
     "STATUS:CONFIRMED",
@@ -93,7 +93,7 @@ function userConfirmationHtml(o: { name: string; when: string; whenEat: string; 
       <div style="max-width:540px;margin:32px auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
         <div style="background:#0e7490;padding:32px 40px;">
           <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">Consultation Confirmed!</h1>
-          <p style="margin:8px 0 0;color:#a5f3fc;font-size:14px;">Teevexa — Free ${SLOT_DURATION_MINUTES}-Minute Discovery Call</p>
+          <p style="margin:8px 0 0;color:#a5f3fc;font-size:14px;">Teevexa: Free ${SLOT_DURATION_MINUTES}-Minute Discovery Call</p>
         </div>
         <div style="padding:32px 40px;">
           <p style="margin:0 0 20px;color:#334155;font-size:15px;">Hi ${escapeHtml(o.name)},<br/><br/>Your consultation with the Teevexa team is confirmed.</p>
@@ -135,7 +135,7 @@ Deno.serve(async (req) => {
     // may claim a call slot. Checked before anything is claimed so a rejection never costs a slot.
     if (!(await hasDescribedProject(supabase, email))) {
       return json(
-        { error: "Please tell us about your project first — it takes about a minute — then come back and book your call.", code: "NO_PROJECT_DESCRIPTION" },
+        { error: "Please tell us about your project first (it takes about a minute), then come back and book your call.", code: "NO_PROJECT_DESCRIPTION" },
         403,
       );
     }
@@ -205,7 +205,7 @@ Deno.serve(async (req) => {
 
     await sendEmail({
       to: email,
-      subject: `Your Teevexa consultation is confirmed — ${zonedParts(startsAt, visitorTz).date}`,
+      subject: `Your Teevexa consultation is confirmed for ${zonedParts(startsAt, visitorTz).date}`,
       html: userConfirmationHtml({ name: full_name, when, whenEat, joinUrl }),
       attachments: [{ filename: "teevexa-consultation.ics", content: icsBase64 }],
     });
@@ -213,21 +213,21 @@ Deno.serve(async (req) => {
     await sendEmail({
       to: ADMIN_INBOX,
       replyTo: email,
-      subject: `[Teevexa] New Consultation — ${full_name}, ${whenEat}`,
+      subject: `[Teevexa] New Consultation: ${full_name}, ${whenEat}`,
       html: `
         <h2 style="color:#0e7490;font-family:sans-serif;">New Consultation Booking</h2>
         <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
           <tr><td><strong>Name</strong></td><td>${escapeHtml(full_name)}</td></tr>
           <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
-          <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone || "—")}</td></tr>
-          <tr><td><strong>Company</strong></td><td>${escapeHtml(company || "—")}</td></tr>
+          <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone || "–")}</td></tr>
+          <tr><td><strong>Company</strong></td><td>${escapeHtml(company || "–")}</td></tr>
           <tr><td><strong>Nairobi time</strong></td><td>${escapeHtml(whenEat)}</td></tr>
           <tr><td><strong>Visitor time</strong></td><td>${escapeHtml(when)}</td></tr>
           <tr><td><strong>Notes</strong></td><td>${escapeHtml(notes || "None")}</td></tr>
         </table>
         ${zoom.start_url
           ? `<p style="font-family:sans-serif;font-size:14px;margin-top:20px;"><a href="${escapeHtml(zoom.start_url)}" style="background:#0e7490;color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;font-weight:600;">Start Zoom Meeting (Host Link)</a></p>`
-          : `<p style="font-family:sans-serif;font-size:14px;color:#b45309;"><strong>No Zoom link was created</strong> — please send the guest a meeting link manually.</p>`}
+          : `<p style="font-family:sans-serif;font-size:14px;color:#b45309;"><strong>No Zoom link was created.</strong> Please send the guest a meeting link manually.</p>`}
         <p style="font-family:sans-serif;font-size:12px;color:#64748b;">View in admin panel: <a href="${SITE_URL}/admin/consultations">${SITE_URL}/admin/consultations</a></p>
       `,
     });

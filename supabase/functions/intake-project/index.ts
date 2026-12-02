@@ -145,13 +145,13 @@ function templatedProposal(name: string, brief: Brief, est: Estimate): string {
   const scope = [...caps, ...ints].slice(0, 6).map((x) => `- ${x}`).join("\n");
   return `Hi ${name.split(" ")[0] || "there"},
 
-Thanks for sharing your ${kind.toLowerCase()} idea — ${brief.summary}
+Thanks for sharing your ${kind.toLowerCase()} idea: ${brief.summary}
 
 Here's how we'd approach it (${est.packageName}):
 ${scope ? `${scope}\n` : ""}
 Your quote: ${QUOTE_PLACEHOLDER}
 
-If it helps, we can talk it through on a quick 20-minute call: ${SITE_URL}/book-consultation — or just reply to this email with any questions.
+If it helps, we can talk it through on a quick 20-minute call at ${SITE_URL}/book-consultation, or just reply to this email with any questions.
 
 The Teevexa Team`;
 }
@@ -177,8 +177,8 @@ function clientEmailHtml(o: { name: string; brief: Brief; email: string }): stri
   const rows: [string, string][] = [
     ["Project type", label(KINDS, [o.brief.kind]).join(", ")],
     ["Starting point", label(STARTING_POINTS, [o.brief.startingPoint]).join(", ")],
-    ["Capabilities", label(CAPABILITIES, o.brief.capabilities).join(", ") || "—"],
-    ["Integrations", label(INTEGRATIONS, o.brief.integrations).join(", ") || "—"],
+    ["Capabilities", label(CAPABILITIES, o.brief.capabilities).join(", ") || "–"],
+    ["Integrations", label(INTEGRATIONS, o.brief.integrations).join(", ") || "–"],
     ["Timing", label(TIMINGS, [o.brief.timing]).join(", ")],
   ];
   return `
@@ -206,15 +206,15 @@ function adminEmailHtml(o: {
   description: string; link: string | null; brief: Brief; est: Estimate; proposal: string; files: number;
 }): string {
   const label = (list: { id: string; label: string }[], ids: string[]) =>
-    ids.map((id) => list.find((x) => x.id === id)?.label ?? id).join(", ") || "—";
+    ids.map((id) => list.find((x) => x.id === id)?.label ?? id).join(", ") || "–";
   return `
   <div style="font-family:sans-serif;font-size:14px;color:#1e293b;max-width:640px;">
-    <h2 style="color:#0e7490;">New project lead — send the quote within 24 hours</h2>
+    <h2 style="color:#0e7490;">New project lead: send the quote within 24 hours</h2>
     <table cellpadding="6" style="border-collapse:collapse;">
       <tr><td><strong>Name</strong></td><td>${escapeHtml(o.name)}</td></tr>
       <tr><td><strong>Email</strong></td><td>${escapeHtml(o.email)}</td></tr>
-      <tr><td><strong>Phone</strong></td><td>${escapeHtml(o.phone || "—")}</td></tr>
-      <tr><td><strong>Company / country</strong></td><td>${escapeHtml(o.company || "—")} / ${escapeHtml(o.country || "—")}</td></tr>
+      <tr><td><strong>Phone</strong></td><td>${escapeHtml(o.phone || "–")}</td></tr>
+      <tr><td><strong>Company / country</strong></td><td>${escapeHtml(o.company || "–")} / ${escapeHtml(o.country || "–")}</td></tr>
       <tr><td><strong>Type</strong></td><td>${escapeHtml(label(KINDS, [o.brief.kind]))}</td></tr>
       <tr><td><strong>Starting point</strong></td><td>${escapeHtml(label(STARTING_POINTS, [o.brief.startingPoint]))}</td></tr>
       <tr><td><strong>Capabilities</strong></td><td>${escapeHtml(label(CAPABILITIES, o.brief.capabilities))}</td></tr>
@@ -407,7 +407,7 @@ Deno.serve(async (req) => {
         emailed = await sendEmail({
           to: draft.email,
           replyTo: ADMIN_INBOX,
-          subject: "We've received your project request — your quote is on its way",
+          subject: "We've received your project request. Your quote is on its way",
           html: clientEmailHtml({ name: finalName, brief, email: draft.email }),
         });
 
@@ -415,7 +415,7 @@ Deno.serve(async (req) => {
         await sendEmail({
           to: ADMIN_INBOX,
           replyTo: draft.email,
-          subject: `[Teevexa] New lead: ${finalName} — quote due within 24h`,
+          subject: `[Teevexa] New lead: ${finalName}, quote due within 24h`,
           html: adminEmailHtml({
             id, name: finalName, email: draft.email, phone: (update.phone as string) ?? draft.phone, company: (update.company as string) ?? draft.company,
             country: (update.country as string) ?? draft.country, description: draft.description ?? "", link: draft.source_link, brief, est, proposal,

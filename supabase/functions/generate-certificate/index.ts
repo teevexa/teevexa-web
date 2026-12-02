@@ -123,7 +123,7 @@ function buildPdf(params: {
   cs("/F1 22 Tf");
   cs("1 1 1 rg");
   cs(`${MARGIN} ${PAGE_H - 55} Td`);
-  cs(`(${escPdf("TEEVEXA TRACE — SUPPLY CHAIN CERTIFICATE")}) Tj`);
+  cs(`(${escPdf("TEEVEXA TRACE: SUPPLY CHAIN CERTIFICATE")}) Tj`);
   cs("ET");
 
   cs("BT");
@@ -186,7 +186,7 @@ function buildPdf(params: {
     if (y < 80) break;
     const ts = new Date(ev.recorded_at).toLocaleString("en-KE", { timeZone: "Africa/Nairobi" });
     const typeLabel = String(ev.event_type).replace(/_/g, " ").toUpperCase();
-    const loc = ev.location ? ` — ${ev.location}` : "";
+    const loc = ev.location ? ` · ${ev.location}` : "";
     const chain = ev.blockchain_tx_hash ? " ✓ on-chain" : "";
 
     cs("BT");

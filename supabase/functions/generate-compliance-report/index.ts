@@ -96,7 +96,7 @@ function buildCompliancePdf(params: {
   // Title
   cs("BT /F1 18 Tf 1 1 1 rg");
   cs(`${MARGIN} ${PAGE_H - 45} Td`);
-  cs(`(${escPdf("TEEVEXA TRACE — COMPLIANCE REPORT")}) Tj`);
+  cs(`(${escPdf("TEEVEXA TRACE: COMPLIANCE REPORT")}) Tj`);
   cs("ET");
 
   cs("BT /F2 9 Tf 0.8 0.9 1 rg");
@@ -143,7 +143,7 @@ function buildCompliancePdf(params: {
     ["Total Supply Chain Events", String(totalEvents)],
     ["Blockchain-Verified Events", `${onChainEvents} (${totalEvents > 0 ? Math.round((onChainEvents / totalEvents) * 100) : 0}%)`],
     ["GPS-Tagged Events", `${gpsEvents} (${totalEvents > 0 ? Math.round((gpsEvents / totalEvents) * 100) : 0}%)`],
-    ["Verification Rate", onChainEvents === totalEvents && totalEvents > 0 ? "100% — Fully Verified ✓" : `${totalEvents > 0 ? Math.round((onChainEvents / totalEvents) * 100) : 0}%`],
+    ["Verification Rate", onChainEvents === totalEvents && totalEvents > 0 ? "100% · Fully Verified ✓" : `${totalEvents > 0 ? Math.round((onChainEvents / totalEvents) * 100) : 0}%`],
   ];
 
   for (const [label, value] of summaryItems) {

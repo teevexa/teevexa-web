@@ -179,7 +179,7 @@ export function computeEstimate(input: EstimateInput): Estimate {
   const factor = startingPoint === "existing" || startingPoint === "prototype" ? EXISTING_FACTOR : 1;
   const lineItems: LineItem[] = [
     {
-      label: `${KINDS.find((k) => k.id === input.kind)?.label ?? "Project"} — core build`,
+      label: `${KINDS.find((k) => k.id === input.kind)?.label ?? "Project"} (core build)`,
       low: round50(base.low * factor),
       high: round50(base.high * factor),
     },

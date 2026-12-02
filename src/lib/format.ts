@@ -1,10 +1,10 @@
 // ── Currency ──────────────────────────────────────────────────────────────────
 export const CURRENCIES: { code: string; label: string }[] = [
-  { code: "USD", label: "USD — US Dollar" },
-  { code: "KES", label: "KES — Kenyan Shilling" },
-  { code: "EUR", label: "EUR — Euro" },
-  { code: "GBP", label: "GBP — British Pound" },
-  { code: "CAD", label: "CAD — Canadian Dollar" },
+  { code: "USD", label: "USD · US Dollar" },
+  { code: "KES", label: "KES · Kenyan Shilling" },
+  { code: "EUR", label: "EUR · Euro" },
+  { code: "GBP", label: "GBP · British Pound" },
+  { code: "CAD", label: "CAD · Canadian Dollar" },
 ];
 
 const cache = new Map<string, Intl.NumberFormat>();
