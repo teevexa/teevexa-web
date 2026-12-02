@@ -1,22 +1,21 @@
-// Shared publish-time SEO validation for the blog and portfolio admin editors.
+// Shared publish-time SEO validation for the blog admin editor.
 // Only enforced when actually publishing: a draft can be messy while someone is still writing it.
 import { supabase } from "@/integrations/supabase/client";
 
 export interface SeoValidationInput {
-  table: "blog_posts" | "case_studies";
+  table: "blog_posts";
   /** The record being edited, so it doesn't collide with itself in the duplicate check. null when creating a new one. */
   excludeId: string | null;
   title: string;
   metaTitle: string;
   metaDescription: string;
-  /** `excerpt` for blog_posts, `description` for case_studies: whichever field the public page falls back to when no meta_description override is set. */
+  /** The field the public page falls back to when no meta_description override is set. */
   summary: string;
   status: string;
 }
 
 const RECORD_LABEL: Record<SeoValidationInput["table"], string> = {
   blog_posts: "post",
-  case_studies: "case study",
 };
 
 /** Returns a human-readable error to show the editor, or null if the record is safe to save as-is. */
@@ -29,12 +28,12 @@ export async function validateSeoFields(input: SeoValidationInput): Promise<stri
   if (input.status !== "published") return null;
 
   if (!input.summary.trim()) {
-    return `A ${input.table === "blog_posts" ? "excerpt" : "description"} is required before publishing: it becomes the search result snippet whenever no SEO description override is set.`;
+    return "An excerpt is required before publishing: it becomes the search result snippet whenever no SEO description override is set.";
   }
 
   const metaDescription = input.metaDescription.trim();
   if (metaDescription && (metaDescription.length < 50 || metaDescription.length > 300)) {
-    return `The SEO description override is ${metaDescription.length} characters; aim for 50-300 so it reads well as a search snippet. Leave it blank to use the ${input.table === "blog_posts" ? "excerpt" : "description"} instead.`;
+    return `The SEO description override is ${metaDescription.length} characters; aim for 50-300 so it reads well as a search snippet. Leave it blank to use the excerpt instead.`;
   }
 
   const metaTitle = input.metaTitle.trim();

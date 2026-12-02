@@ -101,75 +101,6 @@ export type Database = {
         }
         Relationships: []
       }
-      case_studies: {
-        Row: {
-          challenge: string | null
-          client_name: string | null
-          cover_image_url: string | null
-          created_at: string
-          created_by: string | null
-          description: string
-          gallery_urls: string[] | null
-          id: string
-          industry: string | null
-          meta_description: string | null
-          meta_title: string | null
-          published_at: string | null
-          results: string | null
-          seo_noindex: boolean
-          slug: string
-          solution: string | null
-          status: string
-          technologies: string[] | null
-          title: string
-          updated_at: string
-        }
-        Insert: {
-          challenge?: string | null
-          client_name?: string | null
-          cover_image_url?: string | null
-          created_at?: string
-          created_by?: string | null
-          description: string
-          gallery_urls?: string[] | null
-          id?: string
-          industry?: string | null
-          meta_description?: string | null
-          meta_title?: string | null
-          published_at?: string | null
-          results?: string | null
-          seo_noindex?: boolean
-          slug: string
-          solution?: string | null
-          status?: string
-          technologies?: string[] | null
-          title: string
-          updated_at?: string
-        }
-        Update: {
-          challenge?: string | null
-          client_name?: string | null
-          cover_image_url?: string | null
-          created_at?: string
-          created_by?: string | null
-          description?: string
-          gallery_urls?: string[] | null
-          id?: string
-          industry?: string | null
-          meta_description?: string | null
-          meta_title?: string | null
-          published_at?: string | null
-          results?: string | null
-          seo_noindex?: boolean
-          slug?: string
-          solution?: string | null
-          status?: string
-          technologies?: string[] | null
-          title?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       client_projects: {
         Row: {
           assigned_pm: string | null
@@ -1448,6 +1379,156 @@ export type Database = {
           full_name?: string
           id?: string
           industry?: string | null
+        }
+        Relationships: []
+      }
+      teeflow_waitlist: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string | null
+          phone: string | null
+          role: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
+      teeconnect_waitlist: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string | null
+          phone: string | null
+          role: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
+      teeservice_waitlist: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string | null
+          phone: string | null
+          role: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
+      teeschool_waitlist: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string | null
+          phone: string | null
+          role: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
+      teefleet_waitlist: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string | null
+          phone: string | null
+          role: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string | null
+          phone?: string | null
+          role?: string | null
         }
         Relationships: []
       }

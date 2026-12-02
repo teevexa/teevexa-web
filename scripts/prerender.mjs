@@ -62,7 +62,7 @@ function head(p) {
   ].join("\n");
 }
 
-const NAV = [["/", "Home"], ["/services", "Services"], ["/prototype-to-production", "Prototype to Production"], ["/portfolio", "Our Work"], ["/insights", "Insights"], ["/about", "About"], ["/contact", "Contact"], ["/start-project", "Get a Quote"]];
+const NAV = [["/", "Home"], ["/services", "Services"], ["/prototype-to-production", "Prototype to Production"], ["/products", "Products"], ["/insights", "Insights"], ["/about", "About"], ["/contact", "Contact"], ["/start-project", "Get a Quote"]];
 
 function fallback(p) {
   const h1 = p.h1 || fullTitle(p.title).split(" | ")[0];
@@ -87,11 +87,6 @@ function write(path, page) {
 function articleBody(title, dateLabel, markdown) {
   return `<article style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:40px 16px"><h1>${escText(title)}</h1>${dateLabel ? `<p><em>${escText(dateLabel)}</em></p>` : ""}${seo.renderMarkdown(markdown || "")}</article>`;
 }
-function caseStudyBody(r) {
-  const section = (t, text) => (text ? `<h2>${escText(t)}</h2><p>${escText(text)}</p>` : "");
-  return `<article style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:40px 16px"><h1>${escText(r.title)}</h1><p>${escText(r.description)}</p>${section("The challenge", r.challenge)}${section("Our solution", r.solution)}${section("Results", r.results)}</article>`;
-}
-
 // 1) Static pages
 for (const [path, meta] of Object.entries(seo.PAGES)) write(path, meta);
 
@@ -116,12 +111,6 @@ for (const d of DYNAMIC) {
           ...(faqs.length > 0 ? [seo.faqLd(faqs)] : []),
         ],
         bodyHtml: articleBody(r.title, dateLabel, r.content),
-      });
-    } else if (d.table === "case_studies") {
-      const description = trim(r.meta_description || r.description, 158);
-      write(path, {
-        title: r.meta_title || r.title, h1: r.title, description, crumb: r.title, image: r.cover_image_url,
-        noindex: !!r.seo_noindex, bodyHtml: caseStudyBody(r),
       });
     } else {
       const description = trim(`${r.title} (${r.employment_type}) in ${r.location}. Join Teevexa and help build AI-native software and supply chain products.`, 158);

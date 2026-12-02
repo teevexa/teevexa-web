@@ -38,4 +38,4 @@ describe("validateSeoFields", () => {
 // The duplicate-title check (the one branch that queries Supabase) is intentionally not unit
 // tested here: it would need a mocked or live database to exercise meaningfully, and every case
 // above already returns before that branch runs. It was verified manually against the real admin
-// editors and the live blog_posts/case_studies tables instead; see docs/seo/06-implementation-log.md.
+// blog editor and the live blog_posts table instead; see docs/seo/06-implementation-log.md.
