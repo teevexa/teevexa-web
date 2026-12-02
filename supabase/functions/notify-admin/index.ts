@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
       timeline: clip(raw.timeline, 120), meeting_type: clip(raw.meeting_type, 40), selected_date: clip(raw.selected_date, 20),
       title: clip(raw.title, 200), project_id: clip(raw.project_id, 64), invoice_number: clip(raw.invoice_number, 60),
       amount: clip(raw.amount, 30), client_name: clip(raw.client_name, 120), client_email: clip(raw.client_email, 254),
-      project_title: clip(raw.project_title, 200), user_id: clip(raw.user_id, 64),
+      project_title: clip(raw.project_title, 200), user_id: clip(raw.user_id, 64), product: clip(raw.product, 60),
     };
 
     // ── Email notifications ──────────────────────────────────────────────────
@@ -56,12 +56,12 @@ Deno.serve(async (req) => {
         html: `
           <h2 style="color:#0e7490;">New Contact Form Submission</h2>
           <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
-            <tr><td><strong>Name</strong></td><td>${escapeHtml(data.full_name) || "—"}</td></tr>
-            <tr><td><strong>Email</strong></td><td>${escapeHtml(data.email) || "—"}</td></tr>
-            <tr><td><strong>Subject</strong></td><td>${escapeHtml(data.subject) || "—"}</td></tr>
+            <tr><td><strong>Name</strong></td><td>${escapeHtml(data.full_name) || "–"}</td></tr>
+            <tr><td><strong>Email</strong></td><td>${escapeHtml(data.email) || "–"}</td></tr>
+            <tr><td><strong>Subject</strong></td><td>${escapeHtml(data.subject) || "–"}</td></tr>
           </table>
           <hr/>
-          <div style="font-family:sans-serif;font-size:14px;">${textToHtml(data.message || "—")}</div>
+          <div style="font-family:sans-serif;font-size:14px;">${textToHtml(data.message || "–")}</div>
           <hr/>
           <p style="font-family:sans-serif;font-size:12px;color:#64748b;">
             View in admin panel: <a href="${SITE_URL}/admin/contacts">${SITE_URL.replace(/^https?:\/\//, "")}/admin/contacts</a>
@@ -73,12 +73,12 @@ Deno.serve(async (req) => {
     if (type === "client_onboarded" && isEmail(data.client_email)) {
       await sendEmail({
         to: data.client_email,
-        subject: `Your project "${data.project_title || "New Project"}" is ready — Teevexa`,
+        subject: `Your project "${data.project_title || "New Project"}" is ready`,
         html: `
           <div style="font-family:sans-serif;font-size:15px;color:#1e293b;max-width:560px;margin:auto;">
             <h2 style="color:#0e7490;">Welcome to your project workspace!</h2>
             <p>Hi ${escapeHtml(data.client_name) || "there"},</p>
-            <p>Your project <strong>${escapeHtml(data.project_title) || "New Project"}</strong> has been set up and is ready for you in the Teevexa client portal. You can track progress, view milestones, download deliverables, and message the team — all in one place.</p>
+            <p>Your project <strong>${escapeHtml(data.project_title) || "New Project"}</strong> has been set up and is ready for you in the Teevexa client portal. You can track progress, view milestones, download deliverables, and message the team, all in one place.</p>
             <p style="margin:24px 0;">
               <a href="${SITE_URL}/client-portal" style="background:#0e7490;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;display:inline-block;">
                 Open Your Project Portal
@@ -88,6 +88,28 @@ Deno.serve(async (req) => {
             <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;"/>
             <p style="color:#94a3b8;font-size:12px;">Teevexa · teevexa.com</p>
           </div>
+        `,
+      });
+    }
+
+    if (type === "waitlist_signup") {
+      // Sent to the configured admin inbox plus hello@teevexa.com explicitly, regardless of
+      // whether they're the same address — every product waitlist signup should reach both.
+      const recipients = Array.from(new Set([ADMIN_INBOX, "hello@teevexa.com"]));
+      await sendEmail({
+        to: recipients,
+        replyTo: isEmail(data.email) ? data.email : undefined,
+        subject: `[Teevexa] New Waitlist Signup: ${data.product || "a product"}`,
+        html: `
+          <h2 style="color:#0e7490;font-family:sans-serif;">New Waitlist Signup</h2>
+          <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
+            <tr><td><strong>Product</strong></td><td>${escapeHtml(data.product) || "–"}</td></tr>
+            <tr><td><strong>Name</strong></td><td>${escapeHtml(data.full_name) || "–"}</td></tr>
+            <tr><td><strong>Email</strong></td><td>${escapeHtml(data.email) || "–"}</td></tr>
+          </table>
+          <p style="font-family:sans-serif;font-size:12px;color:#64748b;margin-top:16px;">
+            Full details (phone, role, message) are in the ${escapeHtml(data.product) || "product"} waitlist table in the admin panel: <a href="${SITE_URL}/admin/waitlist">${SITE_URL.replace(/^https?:\/\//, "")}/admin/waitlist</a>
+          </p>
         `,
       });
     }
@@ -169,7 +191,7 @@ Deno.serve(async (req) => {
       },
       waitlist_signup: {
         title: "New Waitlist Signup",
-        message: `${data.full_name || "Someone"} joined the Teevexa Trace waitlist.`,
+        message: `${data.full_name || "Someone"} joined the ${data.product || "product"} waitlist.`,
         notifyType: "info",
         link: "/admin/waitlist",
         targetRole: ["super_admin", "admin"],

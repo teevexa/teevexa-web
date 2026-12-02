@@ -32,7 +32,8 @@ export const adminClient = (): SupabaseClient =>
   createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 export interface EmailOpts {
-  to: string;
+  /** A single recipient, or several — e.g. notifying more than one admin inbox at once. */
+  to: string | string[];
   subject: string;
   html: string;
   replyTo?: string;
@@ -52,7 +53,7 @@ export async function sendEmail(o: EmailOpts): Promise<boolean> {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({
         from: "Teevexa <no-reply@teevexa.com>",
-        to: [o.to],
+        to: Array.isArray(o.to) ? o.to : [o.to],
         subject: o.subject,
         html: o.html,
         ...(o.replyTo ? { reply_to: o.replyTo } : {}),
