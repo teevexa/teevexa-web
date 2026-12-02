@@ -76,7 +76,7 @@
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://www.teevexa.com/portfolio</loc>
+    <loc>https://www.teevexa.com/products</loc>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -134,6 +134,36 @@
     <loc>https://www.teevexa.com/cyberguard-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/iot-custodian</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/products/teeflow</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/products/teeconnect</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/products/teeservice</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/products/teeschool</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/products/teefleet</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
   </url>
   <url>
     <loc>https://www.teevexa.com/insights/your-ai-prototype-works-here-is-what-production-actually-requires</loc>

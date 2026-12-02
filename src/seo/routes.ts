@@ -4,7 +4,7 @@
 
 import { prototypeFaqs, contactFaqGroups } from "../content/faqs";
 import {
-  CYBERGUARD_REPO, FIELD_PLAY_URL, TEEDESK_REPO, TRACE_PLAY_URL,
+  CYBERGUARD_REPO, FIELD_PLAY_URL, IOT_CUSTODIAN_REPO, TEEDESK_REPO, TRACE_PLAY_URL,
   androidAppLd, faqLd, openSourceLd, serviceLd, webPageLd, type JsonLd,
 } from "./site";
 
@@ -162,14 +162,14 @@ export const PAGES: Record<string, PageMeta> = {
     priority: 0.7,
     jsonLd: [webPageLd("AboutPage", "About Teevexa", "About Teevexa Ltd, a Nairobi-born technology engineering company.", "/about")],
   },
-  "/portfolio": {
-    title: "Our Work: Apps & Open-Source Projects | Teevexa",
+  "/products": {
+    title: "Teevexa Products: Live, Open Source & In Development",
     description:
-      "Products Teevexa built and ships: Teevexa Trace and Field on Google Play, plus open-source TeeDesk and CyberGuard AI, alongside client case studies.",
-    crumb: "Our Work",
+      "Teevexa's own products: Trace and Field (live on Google Play), open-source TeeDesk, CyberGuard AI and IoT Custodian, plus five new SaaS products in development.",
+    crumb: "Products",
     changefreq: "weekly",
     priority: 0.8,
-    jsonLd: [webPageLd("CollectionPage", "Our Work", "Products and case studies from Teevexa.", "/portfolio")],
+    jsonLd: [webPageLd("CollectionPage", "Products", "Live, open-source and in-development products built by Teevexa.", "/products")],
   },
   "/insights": {
     title: "Engineering Blog & Insights | Teevexa",
@@ -242,9 +242,9 @@ export const PAGES: Record<string, PageMeta> = {
 
   // ── Open source ──
   "/open-source": {
-    title: "Open-Source Projects: TeeDesk & CyberGuard AI | Teevexa",
+    title: "Open-Source Projects by Teevexa",
     description:
-      "Open-source projects by Teevexa for developers to use and contribute to: TeeDesk AI customer support and CyberGuard AI threat detection.",
+      "Open-source projects by Teevexa for developers to use and contribute to: TeeDesk AI customer support, CyberGuard AI threat detection and IoT Custodian.",
     crumb: "Open Source",
     changefreq: "monthly",
     priority: 0.6,
@@ -266,6 +266,57 @@ export const PAGES: Record<string, PageMeta> = {
     changefreq: "monthly",
     priority: 0.6,
     jsonLd: [openSourceLd("CyberGuard AI", "AI-enhanced cybersecurity threat detector.", "/cyberguard-ai", CYBERGUARD_REPO, "https://www.apache.org/licenses/LICENSE-2.0")],
+  },
+  "/iot-custodian": {
+    title: "IoT Custodian | Open-Source Device Monitoring",
+    description:
+      "Open-source real-time IoT device monitoring, anomaly detection and incident response for organisations running fleets of connected devices.",
+    crumb: "IoT Custodian",
+    changefreq: "monthly",
+    priority: 0.6,
+    jsonLd: [openSourceLd("IoT Custodian", "Open-source device monitoring, anomaly detection and incident response.", "/iot-custodian", IOT_CUSTODIAN_REPO, "https://opensource.org/license/mit/")],
+  },
+
+  // ── Commercial products in development ──
+  "/products/teeflow": {
+    title: "TeeFlow | Integrated Business Management Platform",
+    description:
+      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail and wholesale SMEs. In development. Join the waitlist.",
+    crumb: "TeeFlow",
+    changefreq: "monthly",
+    priority: 0.5,
+  },
+  "/products/teeconnect": {
+    title: "TeeConnect | Membership & Organisation Management",
+    description:
+      "TeeConnect helps associations, clubs and community organisations manage membership, dues and events. In development. Join the waitlist.",
+    crumb: "TeeConnect",
+    changefreq: "monthly",
+    priority: 0.5,
+  },
+  "/products/teeservice": {
+    title: "TeeService | Field Service Management",
+    description:
+      "TeeService gives field service businesses a shared record of jobs, technicians and customer history. In development. Join the waitlist.",
+    crumb: "TeeService",
+    changefreq: "monthly",
+    priority: 0.5,
+  },
+  "/products/teeschool": {
+    title: "TeeSchool | School Management Information System",
+    description:
+      "TeeSchool brings student records, attendance and fee tracking into one system for schools. In development. Join the waitlist.",
+    crumb: "TeeSchool",
+    changefreq: "monthly",
+    priority: 0.5,
+  },
+  "/products/teefleet": {
+    title: "TeeFleet | Fleet & Transport Management",
+    description:
+      "TeeFleet supports fleet operations and digital fare collection for transport SACCOs and operators. In development. Join the waitlist.",
+    crumb: "TeeFleet",
+    changefreq: "monthly",
+    priority: 0.5,
   },
 
   // ── Not indexed (kept out of the sitemap) ──
@@ -299,7 +350,6 @@ export const PAGES: Record<string, PageMeta> = {
 const SECTIONS: Record<string, { name: string; path: string }> = {
   services: { name: "Services", path: "/services" },
   insights: { name: "Insights", path: "/insights" },
-  portfolio: { name: "Our Work", path: "/portfolio" },
   careers: { name: "Careers", path: "/careers" },
 };
 

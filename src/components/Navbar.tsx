@@ -8,7 +8,7 @@ import logo from "@/assets/teevexa-logo.jpeg";
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "Services", path: "/services" },
-  { label: "Our Work", path: "/portfolio" },
+  { label: "Products", path: "/products" },
   { label: "Insights", path: "/insights" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
@@ -87,7 +87,7 @@ const Navbar = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/book-consultation">Book Consultation</Link>
           </Button>
-          <Button size="sm" className="glow-primary" asChild>
+          <Button size="sm" asChild>
             <Link to="/start-project">Get a Quote</Link>
           </Button>
           {user && (
@@ -146,7 +146,7 @@ const Navbar = () => {
               <Button variant="ghost" size="sm" asChild>
                 <Link to="/book-consultation" onClick={() => setMobileOpen(false)}>Book Consultation</Link>
               </Button>
-              <Button size="sm" className="glow-primary" asChild>
+              <Button size="sm" asChild>
                 <Link to="/start-project" onClick={() => setMobileOpen(false)}>Get a Quote</Link>
               </Button>
               {user && (

@@ -40,6 +40,11 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Teevexa Trace", to: "/teevexa-trace" },
       { label: "Teevexa Field", to: "/teevexa-field" },
+      { label: "TeeFlow", to: "/products/teeflow" },
+      { label: "TeeConnect", to: "/products/teeconnect" },
+      { label: "TeeService", to: "/products/teeservice" },
+      { label: "TeeSchool", to: "/products/teeschool" },
+      { label: "TeeFleet", to: "/products/teefleet" },
       { label: "Verify a Batch", to: "/verify" },
       { label: "Pricing", to: "/pricing" },
       { label: "API Docs", to: "/api-docs" },
@@ -50,13 +55,13 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "TeeDesk", to: "/teedesk" },
       { label: "CyberGuard AI", to: "/cyberguard-ai" },
+      { label: "IoT Custodian", to: "/iot-custodian" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About Us", to: "/about" },
-      { label: "Our Work", to: "/portfolio" },
       { label: "Insights", to: "/insights" },
       { label: "Careers", to: "/careers" },
       { label: "Contact", to: "/contact" },
@@ -71,13 +76,13 @@ const Footer = () => (
   <footer className="nav-dark-surface border-t">
     <div className="container mx-auto pt-16 pb-8">
       {/* Call to action */}
-      <div className="rounded-3xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-primary/30 bg-gradient-to-br from-primary/25 via-primary/10 to-transparent">
+      <div className="rounded-lg p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-primary/30 bg-gradient-to-br from-primary/25 via-primary/10 to-transparent">
         <div>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-white">Have a project in mind?</h2>
           <p className="text-white/70 mt-1.5">Tell us about it and get a tailored quote by email within 24 hours.</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-          <Button size="lg" className="glow-primary" asChild>
+          <Button size="lg" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={16} /></Link>
           </Button>
           <Button size="lg" variant="outline" className="bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" asChild>

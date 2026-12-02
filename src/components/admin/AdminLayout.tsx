@@ -9,7 +9,7 @@ import NotificationCenter from "@/components/NotificationCenter";
 import {
   LayoutDashboard, Users, FolderKanban, Milestone, Receipt, MessageSquare,
   FileText, Briefcase, Clock, ScrollText, Settings, LogOut, Menu, X,
-  Target, CalendarDays, ListTodo, Columns3, FileCheck, LifeBuoy, ClipboardList, NotebookText,
+  Target, CalendarDays, ListTodo, Columns3, FileCheck, LifeBuoy, ClipboardList, NotebookText, UserPlus,
 } from "lucide-react";
 
 const navSections = [
@@ -21,6 +21,7 @@ const navSections = [
     { path: "/admin/consultations", label: "Consultations", icon: CalendarDays },
     { path: "/admin/contacts", label: "Contact Messages", icon: MessageSquare },
     { path: "/admin/proposals", label: "Proposals & Quotes", icon: ClipboardList },
+    { path: "/admin/waitlist", label: "Product Waitlists", icon: UserPlus },
   ], roles: ["super_admin", "admin", "project_manager"] as AppRole[] },
   { label: "Projects", items: [
     { path: "/admin/projects", label: "Projects", icon: FolderKanban },
@@ -43,7 +44,6 @@ const navSections = [
   ], roles: ["super_admin", "admin"] as AppRole[] },
   { label: "Content", items: [
     { path: "/admin/blog", label: "Blog / Insights", icon: FileText },
-    { path: "/admin/portfolio", label: "Portfolio", icon: Briefcase },
     { path: "/admin/careers", label: "Careers", icon: Briefcase },
   ], roles: ["super_admin", "admin"] as AppRole[] },
   { label: "System", items: [
@@ -97,7 +97,7 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen flex bg-background">
-      <button onClick={() => setSidebarOpen(!sidebarOpen)} aria-label={sidebarOpen ? "Close menu" : "Open menu"} aria-expanded={sidebarOpen} className="lg:hidden fixed top-4 left-4 z-50 glass rounded-lg p-2">
+      <button onClick={() => setSidebarOpen(!sidebarOpen)} aria-label={sidebarOpen ? "Close menu" : "Open menu"} aria-expanded={sidebarOpen} className="lg:hidden fixed top-4 left-4 z-50 bg-card border border-border shadow-sm rounded-lg p-2">
         {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
@@ -130,7 +130,7 @@ const AdminLayout = () => {
 
           <div className="border-t border-sidebar-border pt-4 space-y-1">
             <p className="text-xs text-muted-foreground truncate px-3">{user.email}</p>
-            <p className="text-[10px] text-muted-foreground/60 px-3 capitalize mb-2">{role.replace("_", " ")}</p>
+            <p className="text-[10px] text-muted-foreground/60 px-3 capitalize mb-2">{role.replace("_","")}</p>
             <Link
               to="/"
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50 transition-colors"
@@ -149,7 +149,7 @@ const AdminLayout = () => {
 
       <main className="flex-1 overflow-auto">
         <div className="flex justify-end px-6 pt-4 lg:px-8">
-          <NotificationCenter appTitle="Admin Portal — Teevexa" />
+          <NotificationCenter appTitle="Admin Portal | Teevexa" />
         </div>
         <div className="p-6 lg:p-8 pt-2 max-w-7xl mx-auto"><Outlet /></div>
       </main>

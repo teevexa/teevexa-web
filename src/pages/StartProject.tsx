@@ -44,7 +44,7 @@ const emptyExtras: Extras = { phone: "", company: "", country: "", notes: "" };
 
 const ideaSchema = z.object({
   email: z.string().trim().email("Enter a valid email so we can send your quote").max(254),
-  description: z.string().trim().min(10, "Tell us a little more — a sentence or two is enough").max(4000),
+  description: z.string().trim().min(10, "Tell us a little more, a sentence or two is enough").max(4000),
   name: z.string().trim().max(100).optional(),
   link: z.string().trim().max(500).optional(),
 });
@@ -235,7 +235,7 @@ const StartProject = () => {
     setBusy(false);
     if (error) { toast({ title: "Couldn't save", description: error, variant: "destructive" }); return; }
     setExtrasSaved(true);
-    toast({ title: "Details added", description: "Thanks — this helps us tailor your proposal." });
+    toast({ title: "Details added", description: "Thanks, this helps us tailor your proposal." });
   };
 
   const bookUrl = `/book-consultation?${new URLSearchParams({
@@ -258,14 +258,14 @@ const StartProject = () => {
     <>
       <SEO route="/start-project" />
 
-      <section className="relative py-24  gradient-hero network-bg overflow-hidden">
+      <section className="relative py-24 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Get a quote</span>
           <h1 className="text-4xl md:text-5xl font-display font-bold leading-tight mb-4">
             Tell us your idea. <span className="gradient-text">Get your quote in 24 hours.</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Describe it in your own words and answer five quick questions. We'll email you a tailored quote within 24 hours — no account, no commitment.
+            Describe it in your own words and answer five quick questions. We'll email you a tailored quote within 24 hours: no account, no commitment.
           </p>
         </div>
       </section>
@@ -286,15 +286,15 @@ const StartProject = () => {
           </ol>
 
           {restored && step !== "idea" && (
-            <div className="glass rounded-xl p-3 mb-4 text-sm text-muted-foreground flex items-center justify-between gap-3">
-              <span>Welcome back — we saved your progress.</span>
+            <div className="bg-card border border-border shadow-sm rounded-lg p-3 mb-4 text-sm text-muted-foreground flex items-center justify-between gap-3">
+              <span>Welcome back. We saved your progress.</span>
               <button type="button" onClick={startOver} className="text-primary hover:underline font-medium shrink-0">Start over</button>
             </div>
           )}
 
           {/* ── Step 1: idea ── */}
           {step === "idea" && (
-            <form className="glass rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in" noValidate onSubmit={(e) => { e.preventDefault(); submitIdea(); }}>
+            <form className="bg-card border border-border shadow-sm rounded-lg p-6 sm:p-8 space-y-5 animate-fade-in" noValidate onSubmit={(e) => { e.preventDefault(); submitIdea(); }}>
               <h2 ref={headingRef} tabIndex={-1} className="font-display font-semibold text-xl outline-none">What do you want to build?</h2>
 
               <Field id="description" label="Describe your project" error={errors.description}>
@@ -311,7 +311,7 @@ const StartProject = () => {
                   placeholder="Prototype, Figma, competitor or reference site" />
               </Field>
 
-              <label className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${hasPrototype ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+              <label className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${hasPrototype ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
                 <Checkbox checked={hasPrototype} onCheckedChange={(v) => setHasPrototype(v === true)} className="mt-0.5" />
                 <span className="text-sm">
                   <span className="font-medium flex items-center gap-1.5"><Rocket size={14} className="text-primary" /> I already have an AI-built prototype</span>
@@ -320,7 +320,7 @@ const StartProject = () => {
               </label>
 
               <div className="grid sm:grid-cols-2 gap-4">
-                <Field id="email" label="Email — we'll send your quote here *" error={errors.email}>
+                <Field id="email" label="Email: we'll send your quote here *" error={errors.email}>
                   <Input id="email" type="email" value={idea.email} onChange={(e) => setI("email", e.target.value)} autoComplete="email"
                     aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} placeholder="you@company.com" />
                 </Field>
@@ -329,7 +329,7 @@ const StartProject = () => {
                 </Field>
               </div>
 
-              <Button type="submit" size="lg" className="w-full glow-primary" disabled={busy}>
+              <Button type="submit" size="lg" className="w-full" disabled={busy}>
                 {busy ? <><Loader2 className="mr-2 animate-spin" size={16} /> Reading your idea…</> : <>Continue <ArrowRight className="ml-2" size={16} /></>}
               </Button>
               <p className="text-xs text-muted-foreground text-center">
@@ -341,12 +341,12 @@ const StartProject = () => {
           {/* ── Step 2: five questions ── */}
           {step === "questions" && (
             <div className="space-y-4 animate-fade-in">
-              <div className="glass rounded-2xl p-6 sm:p-8 space-y-8">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6 sm:p-8 space-y-8">
                 <div>
                   <h2 ref={headingRef} tabIndex={-1} className="font-display font-semibold text-xl outline-none mb-1">Five quick questions</h2>
                   <p className="text-sm text-muted-foreground flex items-start gap-1.5">
                     {aiPrefilled && <Sparkles size={14} className="text-primary mt-0.5 shrink-0" />}
-                    {aiPrefilled ? "We pre-filled these from your description — adjust anything that's off." : "Answer these so we can quote accurately."}
+                    {aiPrefilled ? "We pre-filled these from your description; adjust anything that's off." : "Answer these so we can quote accurately."}
                   </p>
                 </div>
 
@@ -354,7 +354,7 @@ const StartProject = () => {
                   <legend className="font-medium text-sm mb-2">1. What are you building?</legend>
                   <RadioGroup value={answers.kind} onValueChange={(v) => setAnswers((a) => ({ ...a, kind: v as ProjectKind, startingPoint: v === "prototype" ? "prototype" : a.startingPoint }))} className="grid sm:grid-cols-2 gap-2">
                     {KINDS.map((k) => (
-                      <label key={k.id} className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${answers.kind === k.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+                      <label key={k.id} className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${answers.kind === k.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
                         <RadioGroupItem value={k.id} className="mt-0.5" />
                         <span><span className="text-sm font-medium block">{k.label}</span><span className="text-xs text-muted-foreground">{k.hint}</span></span>
                       </label>
@@ -366,7 +366,7 @@ const StartProject = () => {
                   <legend className="font-medium text-sm mb-2">2. Where are you starting from?</legend>
                   <RadioGroup value={answers.kind === "prototype" ? "prototype" : answers.startingPoint} onValueChange={(v) => setAnswers((a) => ({ ...a, startingPoint: v as StartingPoint, kind: a.kind === "prototype" && v !== "prototype" ? "webapp" : a.kind }))} className="space-y-2">
                     {STARTING_POINTS.map((s) => (
-                      <label key={s.id} className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${(answers.kind === "prototype" ? "prototype" : answers.startingPoint) === s.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+                      <label key={s.id} className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${(answers.kind === "prototype" ? "prototype" : answers.startingPoint) === s.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
                         <RadioGroupItem value={s.id} className="mt-0.5" />
                         <span><span className="text-sm font-medium block">{s.label}</span><span className="text-xs text-muted-foreground">{s.hint}</span></span>
                       </label>
@@ -378,7 +378,7 @@ const StartProject = () => {
                   <legend className="font-medium text-sm mb-2">3. What must it do? <span className="text-muted-foreground font-normal">(pick any)</span></legend>
                   <div className="grid sm:grid-cols-2 gap-2">
                     {CAPABILITIES.map((c) => (
-                      <label key={c.id} className={`flex items-center gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${answers.capabilities.includes(c.id) ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+                      <label key={c.id} className={`flex items-center gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${answers.capabilities.includes(c.id) ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
                         <Checkbox checked={answers.capabilities.includes(c.id)} onCheckedChange={() => toggle("capabilities", c.id)} />
                         <span className="text-sm">{c.label}</span>
                       </label>
@@ -390,7 +390,7 @@ const StartProject = () => {
                   <legend className="font-medium text-sm mb-2">4. Which integrations do you need? <span className="text-muted-foreground font-normal">(pick any)</span></legend>
                   <div className="grid sm:grid-cols-2 gap-2">
                     {INTEGRATIONS.map((c) => (
-                      <label key={c.id} className={`flex items-center gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${answers.integrations.includes(c.id) ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+                      <label key={c.id} className={`flex items-center gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${answers.integrations.includes(c.id) ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
                         <Checkbox checked={answers.integrations.includes(c.id)} onCheckedChange={() => toggle("integrations", c.id)} />
                         <span className="text-sm">{c.label}</span>
                       </label>
@@ -402,7 +402,7 @@ const StartProject = () => {
                   <legend className="font-medium text-sm mb-2">5. When do you need it?</legend>
                   <RadioGroup value={answers.timing} onValueChange={(v) => setAnswers((a) => ({ ...a, timing: v as Timing }))} className="grid sm:grid-cols-3 gap-2">
                     {TIMINGS.map((t) => (
-                      <label key={t.id} className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${answers.timing === t.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+                      <label key={t.id} className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${answers.timing === t.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
                         <RadioGroupItem value={t.id} className="mt-0.5" />
                         <span><span className="text-sm font-medium block">{t.label}</span><span className="text-xs text-muted-foreground">{t.hint}</span></span>
                       </label>
@@ -411,12 +411,12 @@ const StartProject = () => {
                 </fieldset>
               </div>
 
-              <div className="rounded-2xl p-4 sm:p-5 border border-primary/30 bg-background sticky bottom-3 shadow-xl z-10">
+              <div className="rounded-lg p-4 sm:p-5 border border-primary/30 bg-background sticky bottom-3 shadow-xl z-10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <p className="text-sm text-muted-foreground">You'll get your quote by email <strong className="text-foreground">within 24 hours</strong>.</p>
                   <div className="flex gap-2">
                     <Button variant="outline" className="flex-1 sm:flex-none" onClick={() => setStep("idea")}><ArrowLeft size={16} className="mr-1" /> Back</Button>
-                    <Button className="glow-primary flex-1 sm:flex-none" onClick={submitQuestions}>Request my quote <ArrowRight size={16} className="ml-1" /></Button>
+                    <Button className="flex-1 sm:flex-none" onClick={submitQuestions}>Request my quote <ArrowRight size={16} className="ml-1" /></Button>
                   </div>
                 </div>
               </div>
@@ -426,43 +426,43 @@ const StartProject = () => {
           {/* ── Result ── */}
           {step === "result" && (
             <div className="space-y-4 animate-fade-in">
-              <div className="glass rounded-2xl p-6 sm:p-8 border-primary/30 text-center">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6 sm:p-8 border-primary/30 text-center">
                 <CheckCircle2 className="mx-auto text-primary mb-4" size={48} />
-                <h2 ref={headingRef} tabIndex={-1} className="font-display font-bold text-2xl outline-none mb-2">Thank you — we've got your request</h2>
+                <h2 ref={headingRef} tabIndex={-1} className="font-display font-bold text-2xl outline-none mb-2">Thank you. We've got your request</h2>
                 <p className="text-muted-foreground">Your tailored quote will arrive by email at <strong className="text-foreground">{idea.email}</strong> <strong className="text-foreground">within 24 hours</strong>.</p>
               </div>
 
-              <div className="glass rounded-2xl p-6">
+              <div className="bg-card border border-border shadow-sm rounded-lg p-6">
                 <h3 className="font-display font-semibold mb-3">What you told us</h3>
                 <dl className="grid sm:grid-cols-[9rem_1fr] gap-x-4 gap-y-2 text-sm">
                   <dt className="text-muted-foreground">Project</dt><dd>{KINDS.find((k) => k.id === answers.kind)?.label}</dd>
                   <dt className="text-muted-foreground">Starting point</dt><dd>{STARTING_POINTS.find((x) => x.id === (answers.kind === "prototype" ? "prototype" : answers.startingPoint))?.label}</dd>
-                  <dt className="text-muted-foreground">Capabilities</dt><dd>{answers.capabilities.map((id) => CAPABILITIES.find((c) => c.id === id)?.label).filter(Boolean).join(", ") || "—"}</dd>
-                  <dt className="text-muted-foreground">Integrations</dt><dd>{answers.integrations.map((id) => INTEGRATIONS.find((c) => c.id === id)?.label).filter(Boolean).join(", ") || "—"}</dd>
+                  <dt className="text-muted-foreground">Capabilities</dt><dd>{answers.capabilities.map((id) => CAPABILITIES.find((c) => c.id === id)?.label).filter(Boolean).join(",") || "None"}</dd>
+                  <dt className="text-muted-foreground">Integrations</dt><dd>{answers.integrations.map((id) => INTEGRATIONS.find((c) => c.id === id)?.label).filter(Boolean).join(",") || "None"}</dd>
                   <dt className="text-muted-foreground">Timing</dt><dd>{TIMINGS.find((t) => t.id === answers.timing)?.label}</dd>
                 </dl>
                 <button type="button" onClick={() => setStep("questions")} className="mt-4 text-sm text-primary hover:underline">Change my answers</button>
               </div>
 
-              <div className={mail === "idle" ? "sr-only" : "glass rounded-2xl p-5"} role="status" aria-live="polite">
+              <div className={mail === "idle" ? "sr-only" : "bg-card border border-border shadow-sm rounded-lg p-5"} role="status" aria-live="polite">
                 {mail === "sending" && <p className="text-sm flex items-center gap-2"><Loader2 size={16} className="animate-spin text-primary" /> Sending your confirmation to <strong>{idea.email}</strong>…</p>}
                 {mail === "sent" && <p className="text-sm flex items-start gap-2"><Mail size={16} className="text-primary mt-0.5 shrink-0" /> <span>A confirmation is on its way to <strong>{idea.email}</strong>. Watch for your quote within 24 hours (check spam if you don't see it).</span></p>}
-                {mail === "failed" && <p className="text-sm text-muted-foreground flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0" /> <span>Your request is saved, but we couldn't send the confirmation email just now. Don't worry — your quote will still reach you within 24 hours.</span></p>}
+                {mail === "failed" && <p className="text-sm text-muted-foreground flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0" /> <span>Your request is saved, but we couldn't send the confirmation email just now. Don't worry, your quote will still reach you within 24 hours.</span></p>}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
-                <Button asChild size="lg" className="glow-primary"><Link to={bookUrl}><CalendarDays size={16} className="mr-2" /> Prefer to talk? Book a call</Link></Button>
+                <Button asChild size="lg" className=""><Link to={bookUrl}><CalendarDays size={16} className="mr-2" /> Prefer to talk? Book a call</Link></Button>
                 {answers.kind === "prototype" || answers.startingPoint === "prototype"
                   ? <Button asChild size="lg" variant="outline"><Link to="/prototype-to-production">How the sprint works <ArrowRight size={16} className="ml-2" /></Link></Button>
-                  : <Button asChild size="lg" variant="outline"><Link to="/portfolio">See our work <ArrowRight size={16} className="ml-2" /></Link></Button>}
+                  : <Button asChild size="lg" variant="outline"><Link to="/products">See our products <ArrowRight size={16} className="ml-2" /></Link></Button>}
               </div>
 
               {/* Optional details */}
               {draft && (
-                <div className="glass rounded-2xl p-6 space-y-4">
+                <div className="bg-card border border-border shadow-sm rounded-lg p-6 space-y-4">
                   <div>
                     <h3 className="font-display font-semibold">Want a sharper quote? <span className="text-muted-foreground font-normal text-sm">(optional)</span></h3>
-                    <p className="text-xs text-muted-foreground">Add a few details or files — it helps us quote more accurately.</p>
+                    <p className="text-xs text-muted-foreground">Add a few details or files to help us quote more accurately.</p>
                   </div>
                   <div className="grid sm:grid-cols-3 gap-3">
                     <Field id="phone" label="Phone / WhatsApp"><Input id="phone" value={extras.phone} onChange={(e) => setExtras((x) => ({ ...x, phone: e.target.value }))} autoComplete="tel" /></Field>
@@ -480,7 +480,7 @@ const StartProject = () => {
                     {attachments.length > 0 && (
                       <ul className="mt-3 space-y-1.5">
                         {attachments.map((p) => (
-                          <li key={p} className="flex items-center gap-2 text-sm glass rounded-lg px-3 py-1.5">
+                          <li key={p} className="flex items-center gap-2 text-sm bg-card border border-border shadow-sm rounded-lg px-3 py-1.5">
                             <FileText size={14} className="text-primary shrink-0" /><span className="truncate flex-1">{p.replace(/^inquiries\/[^/]+\/\d+-/, "")}</span>
                             <button type="button" aria-label="Remove file" className="text-muted-foreground hover:text-destructive" onClick={() => removeFile(p)}><X size={14} /></button>
                           </li>
@@ -488,7 +488,7 @@ const StartProject = () => {
                       </ul>
                     )}
                   </div>
-                  <Button onClick={saveExtras} disabled={busy}>{busy ? "Saving…" : extrasSaved ? "Saved ✓ — update" : "Save details"}</Button>
+                  <Button onClick={saveExtras} disabled={busy}>{busy ? "Saving…" : extrasSaved ? "Saved ✓ · update" : "Save details"}</Button>
                 </div>
               )}
 

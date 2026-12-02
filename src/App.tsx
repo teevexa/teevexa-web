@@ -35,9 +35,14 @@ const TeevexaTrace = lazy(() => import("@/pages/TeevexaTrace"));
 const TeeDesk = lazy(() => import("@/pages/TeeDesk"));
 const OpenSource = lazy(() => import("@/pages/OpenSource"));
 const CyberGuardAI = lazy(() => import("@/pages/CyberGuardAI"));
+const IoTCustodian = lazy(() => import("@/pages/IoTCustodian"));
+const TeeFlow = lazy(() => import("@/pages/products/TeeFlow"));
+const TeeConnect = lazy(() => import("@/pages/products/TeeConnect"));
+const TeeService = lazy(() => import("@/pages/products/TeeService"));
+const TeeSchool = lazy(() => import("@/pages/products/TeeSchool"));
+const TeeFleet = lazy(() => import("@/pages/products/TeeFleet"));
 const Accessibility = lazy(() => import("@/pages/Accessibility"));
-const Portfolio = lazy(() => import("@/pages/Portfolio"));
-const PortfolioDetail = lazy(() => import("@/pages/PortfolioDetail"));
+const Products = lazy(() => import("@/pages/Products"));
 const PrototypeToProduction = lazy(() => import("@/pages/PrototypeToProduction"));
 const TeevexaField = lazy(() => import("@/pages/TeevexaField"));
 const AccountDeletion = lazy(() => import("@/pages/AccountDeletion"));
@@ -58,6 +63,7 @@ const PortalSettings = lazy(() => import("@/pages/portal/PortalSettings"));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const Leads = lazy(() => import("@/pages/admin/Leads"));
+const AdminWaitlist = lazy(() => import("@/pages/admin/AdminWaitlist"));
 const Consultations = lazy(() => import("@/pages/admin/Consultations"));
 const AdminProjects = lazy(() => import("@/pages/admin/AdminProjects"));
 const AdminProjectDetail = lazy(() => import("@/pages/admin/AdminProjectDetail"));
@@ -86,7 +92,6 @@ const AdminTimeTracking = lazy(() => import("@/pages/admin/AdminTimeTracking"));
 const AdminRoleActivity = lazy(() => import("@/pages/admin/AdminRoleActivity"));
 const AdminReports = lazy(() => import("@/pages/admin/AdminReports"));
 const ApiKeys = lazy(() => import("@/pages/portal/ApiKeys"));
-const AdminPortfolio = lazy(() => import("@/pages/admin/AdminPortfolio"));
 
 const RouteFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-background">
@@ -131,9 +136,14 @@ const App = () => (
             <Route path="/teedesk" element={<TeeDesk />} />
             <Route path="/open-source" element={<OpenSource />} />
             <Route path="/cyberguard-ai" element={<CyberGuardAI />} />
+            <Route path="/iot-custodian" element={<IoTCustodian />} />
+            <Route path="/products/teeflow" element={<TeeFlow />} />
+            <Route path="/products/teeconnect" element={<TeeConnect />} />
+            <Route path="/products/teeservice" element={<TeeService />} />
+            <Route path="/products/teeschool" element={<TeeSchool />} />
+            <Route path="/products/teefleet" element={<TeeFleet />} />
             <Route path="/accessibility" element={<Accessibility />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
+            <Route path="/products" element={<Products />} />
             <Route path="/prototype-to-production" element={<PrototypeToProduction />} />
             {/* Retired product URLs: keep old inbound links working */}
             <Route path="/teevexa-desk" element={<Navigate to="/teedesk" replace />} />
@@ -180,6 +190,7 @@ const App = () => (
             <Route path="leads" element={<Leads />} />
             <Route path="consultations" element={<Consultations />} />
             <Route path="contacts" element={<AdminContacts />} />
+            <Route path="waitlist" element={<AdminWaitlist />} />
             <Route path="proposals" element={<AdminProposals />} />
             <Route path="projects" element={<AdminProjects />} />
             <Route path="projects/:id" element={<AdminProjectDetail />} />
@@ -196,7 +207,6 @@ const App = () => (
             <Route path="invoices" element={<AdminInvoices />} />
             <Route path="meeting-notes" element={<AdminMeetingNotes />} />
             <Route path="blog" element={<AdminBlog />} />
-            <Route path="portfolio" element={<AdminPortfolio />} />
             <Route path="careers" element={<AdminCareers />} />
             <Route path="audit-logs" element={<AuditLogs />} />
             <Route path="settings" element={<AdminSettings />} />
