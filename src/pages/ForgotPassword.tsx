@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import SEO from "@/components/SEO";
 
 const ForgotPassword = () => {
   const { toast } = useToast();
@@ -30,6 +31,7 @@ const ForgotPassword = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 gradient-hero">
+      <SEO title="Reset Your Password" description="Request a password reset link for your Teevexa client workspace." noindex />
       <div className="w-full max-w-md">
         <div className="bg-card border border-border shadow-sm rounded-lg p-8 animate-fade-in">
           <div className="text-center mb-6">

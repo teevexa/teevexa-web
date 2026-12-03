@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Lock } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -56,6 +57,7 @@ const ResetPassword = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 gradient-hero">
+      <SEO title={invited ? "Set Your Password" : "Set a New Password"} description="Set a new password for your Teevexa client workspace." noindex />
       <div className="w-full max-w-md">
         <div className="bg-card border border-border shadow-sm rounded-lg p-8 animate-fade-in">
           <div className="text-center mb-6">

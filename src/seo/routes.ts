@@ -25,7 +25,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/": {
     title: "Teevexa | Custom Software, AI Solutions & Automation",
     description:
-      "Teevexa designs and develops custom software, AI solutions and automation systems for businesses, organisations and government institutions.",
+      "Teevexa builds its own products, including Teevexa Trace and Field, plus custom software, AI solutions and automation for organisations worldwide.",
     crumb: "Home",
     changefreq: "weekly",
     priority: 1.0,
@@ -156,7 +156,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/about": {
     title: "About Teevexa | Technology Engineering Company",
     description:
-      "Teevexa is a Nairobi-born technology company building custom software, AI solutions and automation systems for organisations worldwide.",
+      "Teevexa is a Nairobi-born technology company that builds its own software products and delivers custom software, AI solutions and automation worldwide.",
     crumb: "About",
     changefreq: "monthly",
     priority: 0.7,
@@ -256,7 +256,7 @@ export const PAGES: Record<string, PageMeta> = {
     crumb: "TeeDesk",
     changefreq: "monthly",
     priority: 0.6,
-    jsonLd: [openSourceLd("TeeDesk", "Open-source AI-powered customer support platform.", "/teedesk", TEEDESK_REPO)],
+    jsonLd: [openSourceLd("TeeDesk", "Open-source AI-powered customer support platform.", "/teedesk", TEEDESK_REPO, "Python")],
   },
   "/cyberguard-ai": {
     title: "CyberGuard AI | Open-Source Threat Detection",
@@ -265,7 +265,7 @@ export const PAGES: Record<string, PageMeta> = {
     crumb: "CyberGuard AI",
     changefreq: "monthly",
     priority: 0.6,
-    jsonLd: [openSourceLd("CyberGuard AI", "AI-enhanced cybersecurity threat detector.", "/cyberguard-ai", CYBERGUARD_REPO, "https://www.apache.org/licenses/LICENSE-2.0")],
+    jsonLd: [openSourceLd("CyberGuard AI", "AI-enhanced cybersecurity threat detector.", "/cyberguard-ai", CYBERGUARD_REPO, "Python", "https://www.apache.org/licenses/LICENSE-2.0")],
   },
   "/iot-custodian": {
     title: "IoT Custodian | Open-Source Device Monitoring",
@@ -274,7 +274,7 @@ export const PAGES: Record<string, PageMeta> = {
     crumb: "IoT Custodian",
     changefreq: "monthly",
     priority: 0.6,
-    jsonLd: [openSourceLd("IoT Custodian", "Open-source device monitoring, anomaly detection and incident response.", "/iot-custodian", IOT_CUSTODIAN_REPO, "https://opensource.org/license/mit/")],
+    jsonLd: [openSourceLd("IoT Custodian", "Open-source device monitoring, anomaly detection and incident response.", "/iot-custodian", IOT_CUSTODIAN_REPO, "TypeScript", "https://opensource.org/license/mit/")],
   },
 
   // ── Commercial products in development ──

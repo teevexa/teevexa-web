@@ -45,7 +45,7 @@ export const globalJsonLd = (): JsonLd[] => [
     logo: `${SITE_URL}/icon-512.png`,
     image: DEFAULT_OG_IMAGE,
     description:
-      "Teevexa is a technology company that designs, develops and delivers custom software, AI solutions and automation systems for businesses, organisations and government institutions.",
+      "Teevexa is a technology company that builds its own software products, including Teevexa Trace and Teevexa Field for supply chain traceability, alongside custom software, AI solutions and automation systems for businesses, organisations and government institutions worldwide.",
     email: "hello@teevexa.com",
     telephone: "+254783797132",
     foundingDate: "2026-03-03",
@@ -119,14 +119,14 @@ export const androidAppLd = (name: string, description: string, path: string, pl
   publisher: { "@id": ORG_ID },
 });
 
-export const openSourceLd = (name: string, description: string, path: string, repo: string, license?: string): JsonLd => ({
+export const openSourceLd = (name: string, description: string, path: string, repo: string, programmingLanguage: string, license?: string): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   name,
   description,
   url: absoluteUrl(path),
   codeRepository: repo,
-  programmingLanguage: "Python",
+  programmingLanguage,
   ...(license ? { license } : {}),
   author: { "@id": ORG_ID },
 });

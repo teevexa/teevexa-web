@@ -1,5 +1,5 @@
 // Generates public/sitemap.xml at build time from the SEO route table (src/seo/routes.ts)
-// plus published blog posts, case studies and jobs. Never fails the build.
+// plus published blog posts and jobs. Never fails the build.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DYNAMIC, fetchRows, loadEnv, loadSeo, root } from "./seo-lib.mjs";
