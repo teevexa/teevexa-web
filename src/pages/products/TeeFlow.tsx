@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Boxes, Building2, FlaskConical, HelpCircle, ShoppingCart, Truck, Users, Wallet,
+  ArrowRight, Boxes, Building2, CreditCard, FlaskConical, HelpCircle, ShoppingCart, Truck, Users, Wallet, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WaitlistDialog } from "@/components/WaitlistDialog";
@@ -14,24 +14,22 @@ const challenges = [
   { title: "No single view of a customer", desc: "A sales relationship and a transaction history should be the same record, not two things an owner has to mentally reconcile." },
 ];
 
-const modules = {
-  foundational: [
-    { icon: Users, name: "CRM", desc: "Contacts, leads, pipelines and follow-up reminders. The first module we're building, deliberately." },
-    { icon: ShoppingCart, name: "POS & Sales", desc: "Checkout, transactions and receipts, connected to the same customer and stock records." },
-    { icon: Boxes, name: "Inventory", desc: "Stock levels and movements that update automatically when a sale happens, not a separate count to reconcile later." },
-  ],
-  planned: [
-    { icon: Wallet, name: "Finance", desc: "Income, expenses and payment reconciliation, including credit-sale balance tracking." },
-    { icon: Truck, name: "Procurement", desc: "Suppliers and purchase orders, for when stock replenishment needs its own workflow." },
-    { icon: Building2, name: "Multi-branch", desc: "Consolidated visibility across locations, once the single-branch experience is proven." },
-  ],
-};
+const modules = [
+  { icon: Users, name: "CRM", desc: "Contacts, leads, pipelines and follow-up reminders, tied to the same customer record as every sale and payment." },
+  { icon: ShoppingCart, name: "POS & Sales", desc: "Checkout, transactions and receipts, connected to the same customer and stock records." },
+  { icon: Boxes, name: "Inventory", desc: "Stock levels and movements that update automatically when a sale happens, not a separate count to reconcile later." },
+  { icon: Wallet, name: "Finance", desc: "Real double-entry bookkeeping, auto-posted from sales, payments and purchase orders. Not a simplified money tracker." },
+  { icon: Truck, name: "Procurement", desc: "Suppliers and purchase orders, with stock updating automatically when goods are received." },
+  { icon: Building2, name: "Multi-branch", desc: "Branch-scoped stock and consolidated reporting across locations." },
+  { icon: CreditCard, name: "Online payments", desc: "Per-organisation M-Pesa (Daraja) and card/mobile money (Pesapal) payment collection, built on the business's own credentials." },
+  { icon: Wrench, name: "Field service", desc: "Job scheduling, technician dispatch and work-order completion for businesses that send people out to do the work, not just sell from a counter." },
+];
 
 const openQuestions = [
   "What's the real competitive wedge beyond an integrated workflow: price, a specific underserved segment, or something else?",
-  "Should the Finance module replace real double-entry bookkeeping, or stay at an operational money-tracking level?",
-  "Which communication channels, if any, does the CRM module need: none, WhatsApp, or more?",
   "What should this actually cost a Kenyan SME, per month?",
+  "Which early businesses are the best fit to pilot the credit-tracking workflow with first, and what would earn their trust with this kind of data?",
+  "Which communication channels, if any, should the CRM module add next: WhatsApp, SMS, or is the current setup enough for now?",
 ];
 
 const TeeFlow = () => {
@@ -43,11 +41,11 @@ const TeeFlow = () => {
 
     <section className="relative min-h-[70vh] flex items-center justify-center gradient-hero overflow-hidden">
       <div className="container mx-auto text-center relative z-10 animate-fade-in py-24">
-        <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-primary">In Development · Integrated Business Management Platform</span>
+        <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-primary">Pilot Validation · Integrated Business Management Platform</span>
         <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6"><span className="gradient-text">TeeFlow</span></h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
           Customers, sales, stock and money: one connected system, not three disconnected tools. TeeFlow is
-          being built for businesses that sell repeatedly to known customers, often on credit terms, and are
+          built for businesses that sell repeatedly to known customers, often on credit terms, and are
           currently stitching that together by hand.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -55,8 +53,9 @@ const TeeFlow = () => {
           <Button size="lg" variant="outline" className="px-8" asChild><Link to="/book-consultation">Talk to Us About It</Link></Button>
         </div>
         <p className="mt-6 text-xs text-muted-foreground max-w-xl mx-auto">
-          TeeFlow is in active research and design, not yet available for purchase. We'd rather tell you that
-          plainly than let a page imply otherwise.
+          TeeFlow's MVP is built and running, and we're validating it with a small number of real pilot
+          businesses before a general launch. It's not yet publicly available to buy. We'd rather tell you
+          that plainly than let a page imply otherwise.
         </p>
       </div>
     </section>
@@ -87,11 +86,11 @@ const TeeFlow = () => {
           </p>
         </div>
         <div className="bg-card border border-border rounded-lg p-8">
-          <h2 className="font-display font-semibold text-lg mb-3">What ships first</h2>
+          <h2 className="font-display font-semibold text-lg mb-3">What's actually built</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            The CRM module, plus the minimum sale-to-stock connection needed to prove the platform's real
-            thesis, not every module at once. We're deliberately avoiding turning the first release into
-            an oversized ERP.
+            The full connected platform below is built, tested and running: CRM through to Finance,
+            Procurement, Multi-branch, online payment collection and Field Service. We're now focused on
+            pilot feedback from real businesses, not on writing more of the product.
           </p>
         </div>
       </div>
@@ -99,30 +98,14 @@ const TeeFlow = () => {
 
     <section className="py-24">
       <div className="container mx-auto">
-        <SectionHeading label="Planned capability" title="How we're thinking about the modules" description="Foundational modules ship first; the rest follows real usage, not a fixed roadmap." />
-        <div className="mt-14 grid md:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">Foundational</h3>
-            <div className="space-y-4">
-              {modules.foundational.map((m) => (
-                <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><m.icon className="text-primary" size={18} /></div>
-                  <div><h4 className="font-display font-semibold text-sm mb-1">{m.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p></div>
-                </div>
-              ))}
+        <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built and running in TeeFlow's pilot environment, not a roadmap item." />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {modules.map((m) => (
+            <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md transition-all duration-300">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center"><m.icon className="text-primary" size={18} /></div>
+              <div><h4 className="font-display font-semibold text-sm mb-1">{m.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p></div>
             </div>
-          </div>
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">Planned, later</h3>
-            <div className="space-y-4">
-              {modules.planned.map((m) => (
-                <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex items-start gap-4 opacity-80">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><m.icon className="text-primary" size={18} /></div>
-                  <div><h4 className="font-display font-semibold text-sm mb-1">{m.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p></div>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -132,15 +115,16 @@ const TeeFlow = () => {
         <div className="bg-card border border-border rounded-lg p-8 md:p-10 max-w-3xl mx-auto flex items-start gap-5">
           <FlaskConical className="text-primary shrink-0 mt-1" size={28} />
           <div>
-            <h2 className="font-display font-bold text-xl mb-3">How we're approaching this</h2>
+            <h2 className="font-display font-bold text-xl mb-3">How we got here</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               TeeFlow's direction is grounded in real Kenya-focused market and competitive research, not an
               assumption. We looked directly at Odoo (whose M-Pesa POS support turns out to require a paid
               third-party add-on, not a native feature), Vendly (a Kenyan all-in-one platform that already
               bundles CRM with ERP, real evidence this shape of product has local precedent), and WhatsApp-first
-              CRM tools like HelloDuty and ChatDaddy before deciding what TeeFlow should and shouldn't try to be.
-              We also ran a real discovery-interview programme design, targeting wholesale and distribution
-              businesses specifically, before committing engineering time.
+              CRM tools like HelloDuty and ChatDaddy, before deciding what TeeFlow should and shouldn't try to
+              be. We ran a real discovery-interview programme targeting wholesale and distribution businesses
+              before committing engineering time, then built the full platform above. We're now validating it
+              with real pilot businesses before a general launch.
             </p>
           </div>
         </div>
@@ -149,7 +133,7 @@ const TeeFlow = () => {
 
     <section className="py-24">
       <div className="container mx-auto">
-        <SectionHeading label="Still open" title="What we haven't decided yet" description="We'd rather show you the real open questions than a polished story with the uncertainty hidden." />
+        <SectionHeading label="Still open" title="What we haven't decided yet" description="Building the platform answered the technical questions. These are the ones only real pilot usage can answer." />
         <div className="mt-14 max-w-2xl mx-auto space-y-4">
           {openQuestions.map((q) => (
             <div key={q} className="flex items-start gap-3 bg-card border border-border rounded-lg p-5">
@@ -163,7 +147,7 @@ const TeeFlow = () => {
 
     <section className="section-card py-24">
       <div className="container mx-auto text-center">
-        <SectionHeading label="Get involved" title="Want to help shape TeeFlow?" description="We're talking to real businesses before we build. If this problem sounds familiar, we'd genuinely like to hear how you deal with it today." />
+        <SectionHeading label="Get involved" title="Want to help shape TeeFlow?" description="We're validating it with real businesses before a general launch. If this problem sounds familiar, we'd genuinely like to hear how you deal with it today." />
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" onClick={() => setWaitlistOpen(true)}>Join the Waitlist <ArrowRight className="ml-2" size={16} /></Button>
           <Button size="lg" variant="outline" asChild><Link to="/">Back to Teevexa</Link></Button>
