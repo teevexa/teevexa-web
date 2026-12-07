@@ -22,8 +22,8 @@ const services = [
   { icon: Building2,    title: "Enterprise & Institutional Solutions", bullets: ["ERP & CRM platforms", "Institutional portals", "Real-time data pipelines"],                          path: "/services/enterprise-software" },
 ];
 
-// The rest of the Teevexa lineup, beyond the Trace/Field pair above —
-// every product gets a name, a face and a link here, none of them left
+// The rest of the Teevexa lineup, beyond the Trace/Field pair above.
+// Every product gets a name, a face and a link here, none of them left
 // as a vague "and more" footnote.
 const moreProducts = [
   { icon: MessageSquare, name: "TeeDesk", path: "/teedesk", badge: "Open source", tint: "bg-success/15 text-success" },
@@ -131,7 +131,7 @@ const Index = () => (
       </div>
     </section>
 
-    {/* ── Our Products (flagship pair only — everything else lives on /products) ── */}
+    {/* ── Our Products (flagship pair only; everything else lives on /products) ── */}
     <section className="section-card py-24">
       <div className="container mx-auto">
         <SectionHeading
@@ -185,7 +185,7 @@ const Index = () => (
         </div>
         <div className="mt-12 max-w-3xl mx-auto text-center">
           <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-            And the rest of the lineup — open source, free to self-host, or still taking shape:
+            And the rest of the lineup: open source, free to self-host, or still taking shape.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {moreProducts.map((p) => (

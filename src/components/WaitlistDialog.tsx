@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 /**
- * One dedicated table per product, deliberately — never a single shared table with a
+ * One dedicated table per product, deliberately: never a single shared table with a
  * "product" column. This keeps every product's signups structurally separate: a bug in one
  * form, or a mistaken query, cannot mix one product's data into another's.
  */
@@ -72,7 +72,7 @@ export function WaitlistDialog({ product, open, onOpenChange }: WaitlistDialogPr
     }
 
     // Best-effort: notifies every admin in-app and emails the admin inbox. Never blocks the
-    // success state on this — the signup itself is already safely recorded above.
+    // success state on this, since the signup itself is already safely recorded above.
     supabase.functions.invoke("notify-admin", {
       body: {
         type: "waitlist_signup",

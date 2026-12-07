@@ -115,7 +115,7 @@ describe("consultation slots (Nairobi-defined)", () => {
   });
 
   it("accepts Saturday, rejects Sunday, off-grid times, the past and far future", () => {
-    expect(isBookableInstant(slotInstant("2026-09-26", "10:00"), now)).toBe(true); // Saturday — now a working day
+    expect(isBookableInstant(slotInstant("2026-09-26", "10:00"), now)).toBe(true); // Saturday, now a working day
     expect(isBookableInstant(slotInstant("2026-09-27", "10:00"), now)).toBe(false); // Sunday
     expect(isBookableInstant(slotInstant("2026-09-22", "13:00"), now)).toBe(false); // lunch (13:00-14:00)
     expect(isBookableInstant(slotInstant("2026-09-22", "12:00"), now)).toBe(true); // 12:00 is a working slot now

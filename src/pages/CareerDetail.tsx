@@ -219,7 +219,7 @@ const CareerDetail = () => {
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-[1fr_420px] gap-12">
 
-            {/* Left — job details */}
+            {/* Left: job details */}
             <div className="space-y-10">
               <div>
                 <h3 className="font-display font-bold text-lg mb-3">About the Role</h3>
@@ -230,7 +230,7 @@ const CareerDetail = () => {
               {renderSection("What We Offer", job.benefits)}
             </div>
 
-            {/* Right — application form */}
+            {/* Right: application form */}
             <div className="lg:sticky lg:top-8 h-fit">
               <div className="bg-card border border-border shadow-sm rounded-lg p-7">
                 {submitted ? (

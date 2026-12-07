@@ -19,7 +19,7 @@ interface WaitlistRow {
 }
 
 /**
- * Each product's waitlist lives in its own table and its own tab — deliberately not merged
+ * Each product's waitlist lives in its own table and its own tab, deliberately not merged
  * into one combined list, so one product's signups are never confused with another's.
  */
 function ProductWaitlistTable({ slug }: { slug: WaitlistProductSlug }) {

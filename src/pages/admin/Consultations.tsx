@@ -91,7 +91,7 @@ const Consultations = () => {
     return matchesSearch && matchesStatus;
   });
 
-  // Sort: upcoming future dates ascending, past dates descending — grouped
+  // Sort: upcoming future dates ascending, past dates descending, grouped
   const sorted = [...filtered].sort((a, b) => {
     const aFuture = !isPast(a.selected_date);
     const bFuture = !isPast(b.selected_date);

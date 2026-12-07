@@ -66,7 +66,7 @@ function persist(s: Saved | null) {
     if (s) localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
     else localStorage.removeItem(STORAGE_KEY);
   } catch {
-    /* storage unavailable (private mode) — progress just isn't kept locally */
+    /* storage unavailable (private mode): progress just isn't kept locally */
   }
 }
 

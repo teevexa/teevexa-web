@@ -162,7 +162,7 @@ const Services = () => (
               <p className="text-xs text-muted-foreground leading-relaxed">{p.desc}</p>
             </div>
           ))}
-          {/* Step 7 — Support — spans full width on its row */}
+          {/* Step 7 (Support): spans full width on its row */}
           <div className="rounded-lg border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300 sm:col-span-2 lg:col-span-3 xl:col-span-1 xl:col-start-4">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-[11px] font-bold text-primary">07</span>

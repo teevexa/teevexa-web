@@ -26,7 +26,7 @@ function savePrefs(prefs: CookiePreferences) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     window.dispatchEvent(new Event("teevexa:consent"));
   } catch {
-    // localStorage unavailable — fail silently
+    // localStorage unavailable; fail silently
   }
 }
 

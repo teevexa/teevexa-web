@@ -131,7 +131,7 @@ const Products = () => (
       </div>
     </section>
 
-    {/* In development — deliberately narrow & centred, not stretched: a short,
+    {/* In development: deliberately narrow and centred, not stretched. A short,
         hand-picked lineup reads as focused, not sparse. */}
     <section className="py-20">
       <div className="container mx-auto">

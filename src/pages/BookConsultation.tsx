@@ -51,7 +51,7 @@ const BookConsultation = () => {
     company: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  // "missing" = this email has not yet described a project — only state that blocks booking.
+  // "missing" = this email has not yet described a project; only state that blocks booking.
   // "idle"/"checking" never block: a slow or failed check must not lock out a legitimate visitor.
   // The server (book-consultation) re-checks this at submit regardless, so this is advisory only.
   const [leadCheck, setLeadCheck] = useState<"idle" | "checking" | "ok" | "missing">("idle");
@@ -108,7 +108,7 @@ const BookConsultation = () => {
   const isBooked = (slot: Slot) => (booked[slot.eatDate] ?? []).includes(slot.eatTime);
 
   // Early, friendly feedback while they type their email: have they already told us about their
-  // project? This never blocks on its own (see leadCheck's comment above) — book-consultation
+  // project? This never blocks on its own (see leadCheck's comment above); book-consultation
   // enforces the rule for real when they submit.
   useEffect(() => {
     const email = contact.email.trim();
@@ -175,7 +175,7 @@ const BookConsultation = () => {
 
     if (error) {
       if (status === 409) {
-        // Someone else took it while this visitor was deciding — mark it and let them pick again.
+        // Someone else took it while this visitor was deciding; mark it and let them pick again.
         setBooked((prev) => ({
           ...prev,
           [selectedSlot.eatDate]: [...(prev[selectedSlot.eatDate] ?? []), selectedSlot.eatTime],

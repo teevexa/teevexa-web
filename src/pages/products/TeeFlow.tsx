@@ -52,11 +52,6 @@ const TeeFlow = () => {
           <Button size="lg" className="px-8" onClick={() => setWaitlistOpen(true)}>Join the Waitlist</Button>
           <Button size="lg" variant="outline" className="px-8" asChild><Link to="/book-consultation">Talk to Us About It</Link></Button>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground max-w-xl mx-auto">
-          TeeFlow's MVP is built and running, and we're validating it with a small number of real pilot
-          businesses before a general launch. It's not yet publicly available to buy. We'd rather tell you
-          that plainly than let a page imply otherwise.
-        </p>
       </div>
     </section>
 

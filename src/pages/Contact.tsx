@@ -30,7 +30,7 @@ const Contact = () => {
     const formData = new FormData(e.currentTarget);
 
     // Honeypot: a hidden field real users never fill; bots almost always do.
-    // (No timing heuristic — browser autofill legitimately submits in under a few seconds.)
+    // (No timing heuristic: browser autofill legitimately submits in under a few seconds.)
     const honeypot = (formData.get("website") as string)?.trim();
     if (honeypot) {
       // Silently fake success so the bot doesn't know it was caught.
@@ -59,7 +59,7 @@ const Contact = () => {
     setSubmitted(true);
     toast({ title: "Message sent!", description: "We'll get back to you within one business day." });
 
-    // Notify admin — pass full payload so the edge function can forward by email
+    // Notify admin: pass full payload so the edge function can forward by email
     supabase.functions.invoke("notify-admin", {
       body: { type: "new_contact", data: { full_name, email, subject, message } },
     });
@@ -137,7 +137,7 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="bg-card border border-border shadow-sm rounded-lg p-8 space-y-5">
-                  {/* ── Honeypot — hidden from real users, bait for bots ── */}
+                  {/* ── Honeypot: hidden from real users, bait for bots ── */}
                   <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
                     <label htmlFor="website">Website</label>
                     <input

@@ -77,7 +77,7 @@ const AdminDashboard = () => {
         consultations = consultsRes.count || 0;
         invoices = invoicesRes.count || 0;
 
-        // Revenue separated by currency — no cross-currency summing
+        // Revenue separated by currency: no cross-currency summing
         (paidInvoices.data || []).forEach((inv) => {
           const amt = Number(inv.amount);
           const code = (inv.currency || "KES").toUpperCase();
@@ -90,7 +90,7 @@ const AdminDashboard = () => {
           (i) => i.status !== "paid" && i.due_date && i.due_date < today
         ).length;
 
-        // Revenue trend by month — track KES and USD separately
+        // Revenue trend by month: track KES and USD separately
         const monthlyKES: Record<string, number> = {};
         const monthlyUSD: Record<string, number> = {};
         (paidInvoices.data || []).forEach((inv) => {

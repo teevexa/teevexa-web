@@ -81,7 +81,7 @@ const Auth = () => {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       <SEO title="Sign in" description="Sign in to your Teevexa client workspace." noindex />
-      {/* ── Left panel — branding ── */}
+      {/* ── Left panel: branding ── */}
       <div className="hidden lg:flex lg:w-[45%] xl:w-[42%] flex-col justify-between p-12 bg-gradient-to-br from-[hsl(222_47%_8%)] via-[hsl(215_50%_10%)] to-[hsl(186_60%_8%)] relative overflow-hidden">
         {/* Background glow orbs */}
         <div className="absolute top-1/4 right-0 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
@@ -128,7 +128,7 @@ const Auth = () => {
         </p>
       </div>
 
-      {/* ── Right panel — form ── */}
+      {/* ── Right panel: form ── */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-background min-h-screen lg:min-h-0">
         {/* Mobile logo */}
         <div className="lg:hidden mb-8 text-center">

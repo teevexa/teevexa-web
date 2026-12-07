@@ -142,7 +142,7 @@ const AdminRoleActivity = () => {
         </Select>
       </div>
 
-      {/* Table — rows are clickable to drill into that member's tasks */}
+      {/* Table: rows are clickable to drill into that member's tasks */}
       <Card className="bg-card border border-border shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (

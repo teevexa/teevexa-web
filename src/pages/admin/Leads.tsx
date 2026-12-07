@@ -202,7 +202,7 @@ const Leads = () => {
     setOnboarding(true);
 
     try {
-      // Resolve client user_id — use the stored user_id first (new leads),
+      // Resolve client user_id: use the stored user_id first (new leads),
       // fall back to email lookup for pre-migration leads
       // Leads from the account-less funnel have no user yet: invite them (or reuse their existing account).
       let clientUserId = lead.user_id ?? null;

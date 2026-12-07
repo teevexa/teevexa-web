@@ -97,7 +97,7 @@ const ProjectTimeline = () => {
         </Select>
       </div>
 
-      {/* Gantt bar — only when a specific project is selected and has dates */}
+      {/* Gantt bar: only when a specific project is selected and has dates */}
       {ganttProject?.start_date && ganttProject?.end_date && (() => {
         const start = new Date(ganttProject.start_date).getTime();
         const end = new Date(ganttProject.end_date).getTime();

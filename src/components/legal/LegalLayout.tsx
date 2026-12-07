@@ -61,7 +61,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
       <div className="border-b border-border/30 bg-gradient-to-b from-background via-background to-card/20 print:bg-white print:border-slate-200">
         <div className="container mx-auto py-12 print:py-6">
 
-          {/* Breadcrumb — hide in print (redundant in a saved PDF) */}
+          {/* Breadcrumb: hide in print (redundant in a saved PDF) */}
           <nav className="flex items-center gap-1.5 text-xs text-muted-foreground mb-6 flex-wrap print:hidden">
             <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight size={12} className="flex-shrink-0" />
@@ -82,7 +82,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
               </div>
             </div>
 
-            {/* Print button — visible on screen, hidden in the PDF output */}
+            {/* Print button: visible on screen, hidden in the PDF output */}
             <button
               onClick={() => window.print()}
               className="hidden sm:flex print:hidden items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors border border-border/50 hover:border-primary/40 rounded-lg px-3 py-2 bg-card/40"
@@ -99,11 +99,11 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
         {/*
           Default grid for screens. `print:block` collapses it to a single
           column so the PDF is full-width with no sidebar wasted space.
-          No `items-start` — default stretch lets sticky work on screen.
+          No `items-start`: default stretch lets sticky work on screen.
         */}
         <div className="lg:grid lg:grid-cols-[220px_1fr] xl:grid-cols-[240px_1fr] lg:gap-10 xl:gap-14 print:block">
 
-          {/* Sticky TOC sidebar — screen only, hidden in print via @media print aside rule */}
+          {/* Sticky TOC sidebar: screen only, hidden in print via @media print aside rule */}
           <aside className="hidden lg:block relative">
             <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-3 px-3">Contents</p>
@@ -135,7 +135,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
         </div>
       </div>
 
-      {/* Back to top — fixed, hidden by @media print .fixed rule */}
+      {/* Back to top: fixed, hidden by @media print .fixed rule */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={`fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 p-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:opacity-90 transition-all duration-300 ${

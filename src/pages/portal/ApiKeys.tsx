@@ -144,7 +144,7 @@ export default function ApiKeys() {
         </Button>
       </div>
 
-      {/* Newly created key — show once */}
+      {/* Newly created key: show once */}
       {createdKey && (
         <Card className="bg-card border border-border shadow-sm border-success/30 bg-success/5">
           <CardContent className="pt-5">

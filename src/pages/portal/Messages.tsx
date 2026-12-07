@@ -145,7 +145,7 @@ const Messages = () => {
             ))}
           </div>
 
-          {/* Chat panel — fills remaining height, input pinned to bottom */}
+          {/* Chat panel: fills remaining height, input pinned to bottom */}
           <Card className="bg-card border border-border shadow-sm flex flex-col flex-1 min-h-0">
             <div className="border-b border-border px-4 py-3 shrink-0">
               <p className="font-medium text-sm">{projects.find((p) => p.id === selectedProject)?.title || "Select a project"}</p>

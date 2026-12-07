@@ -8,7 +8,7 @@ const PlayIcon = () => (
 
 interface Props {
   href: string;
-  /** e.g. "Teevexa Trace" — used for the accessible label. */
+  /** e.g. "Teevexa Trace", used for the accessible label. */
   app: string;
   variant?: "default" | "outline";
   className?: string;
