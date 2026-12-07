@@ -286,30 +286,6 @@ export const PAGES: Record<string, PageMeta> = {
     changefreq: "monthly",
     priority: 0.5,
   },
-  "/products/teeconnect": {
-    title: "TeeConnect | Membership & Organisation Management",
-    description:
-      "TeeConnect helps associations, clubs and community organisations manage membership, dues and events. In development. Join the waitlist.",
-    crumb: "TeeConnect",
-    changefreq: "monthly",
-    priority: 0.5,
-  },
-  "/products/teeservice": {
-    title: "TeeService | Field Service Management",
-    description:
-      "TeeService gives field service businesses a shared record of jobs, technicians and customer history. In development. Join the waitlist.",
-    crumb: "TeeService",
-    changefreq: "monthly",
-    priority: 0.5,
-  },
-  "/products/teeschool": {
-    title: "TeeSchool | School Management Information System",
-    description:
-      "TeeSchool brings student records, attendance and fee tracking into one system for schools. In development. Join the waitlist.",
-    crumb: "TeeSchool",
-    changefreq: "monthly",
-    priority: 0.5,
-  },
   "/products/teefleet": {
     title: "TeeFleet | Fleet & Transport Management",
     description:

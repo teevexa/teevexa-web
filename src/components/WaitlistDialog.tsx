@@ -17,9 +17,6 @@ import { useToast } from "@/hooks/use-toast";
  */
 export const WAITLIST_PRODUCTS = {
   teeflow: { name: "TeeFlow", table: "teeflow_waitlist" },
-  teeconnect: { name: "TeeConnect", table: "teeconnect_waitlist" },
-  teeservice: { name: "TeeService", table: "teeservice_waitlist" },
-  teeschool: { name: "TeeSchool", table: "teeschool_waitlist" },
   teefleet: { name: "TeeFleet", table: "teefleet_waitlist" },
 } as const;
 

@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Users, ShoppingCart, Boxes, Wallet, Truck, Building2,
-  Calendar, HeartHandshake, Wrench, ClipboardList, GraduationCap, Bus,
+  ClipboardList, Bus,
 } from "lucide-react";
 
 export type ProductStatus = "live" | "in-development";
@@ -51,68 +51,6 @@ export const commercialProducts: CommercialProduct[] = [
     ],
     researchNote:
       "TeeFlow's direction is grounded in real Kenyan market research, not an assumption. We looked directly at Odoo, Vendly and several WhatsApp-first CRM tools already operating in this market before deciding what TeeFlow should and shouldn't try to be.",
-  },
-  {
-    slug: "teeconnect",
-    name: "TeeConnect",
-    category: "Membership and Organisation Management",
-    status: "in-development",
-    statusLabel: "In Development",
-    tagline: "Membership, dues and communication for organisations that run on people, not transactions.",
-    description:
-      "TeeConnect is an early-direction product for associations, clubs and community organisations that currently track membership status, dues and events across a mix of spreadsheets, group chats and paper registers.",
-    targetCustomer:
-      "Associations, clubs, religious organisations and alumni groups. The initial focus is still being validated, not yet finalised.",
-    problem:
-      "Knowing who's an active member, who's paid their dues, and reaching everyone about an event shouldn't depend on one volunteer's memory.",
-    modules: [
-      { icon: Users, name: "Membership records", desc: "Who belongs, since when, and in what status.", phase: "Foundational" },
-      { icon: Wallet, name: "Dues & contributions", desc: "Tracking payments and outstanding balances per member.", phase: "Foundational" },
-      { icon: Calendar, name: "Events", desc: "Organising and communicating about gatherings, meetings and activities.", phase: "Planned" },
-      { icon: HeartHandshake, name: "Communication", desc: "Reaching members as a group or individually, without a separate messaging tool.", phase: "Planned" },
-    ],
-  },
-  {
-    slug: "teeservice",
-    name: "TeeService",
-    category: "Field Service Management",
-    status: "in-development",
-    statusLabel: "In Development",
-    tagline: "A shared record of who's doing which job, for which customer, instead of phone-call dispatch.",
-    description:
-      "TeeService is an early-direction product for repair, maintenance and installation businesses that currently schedule jobs by phone call and keep no shared record of what a technician actually did on site.",
-    targetCustomer:
-      "Service businesses with field technicians: repair, maintenance and installation trades, typically a handful to a few dozen technicians.",
-    problem:
-      "No shared job history means no way to know if a technician showed up, what they found, or whether the customer paid, until something goes wrong.",
-    modules: [
-      { icon: ClipboardList, name: "Job scheduling & dispatch", desc: "Assigning and tracking jobs against technicians and customers.", phase: "Foundational" },
-      { icon: Wrench, name: "Work orders", desc: "What was done, what parts were used, and whether it's complete.", phase: "Foundational" },
-      { icon: Users, name: "Customer & service history", desc: "One timeline per customer, not a filing cabinet of paper job sheets.", phase: "Planned" },
-      { icon: Wallet, name: "Invoicing", desc: "Turning a completed job into an invoice without re-entering the details.", phase: "Planned" },
-    ],
-  },
-  {
-    slug: "teeschool",
-    name: "TeeSchool",
-    category: "School Management Information System",
-    status: "in-development",
-    statusLabel: "In Development",
-    tagline: "Student records, attendance and fees in one system built for how a school actually runs.",
-    description:
-      "TeeSchool is an early-direction product for primary and secondary schools currently managing student records, attendance and fee tracking on paper or across disconnected spreadsheets.",
-    targetCustomer:
-      "Primary and secondary schools, though the specific segment (school size, region, private vs. public) is still being validated.",
-    problem:
-      "Paper records make it hard to answer simple questions quickly: who's behind on fees, who's been absent repeatedly, what a student's record actually says.",
-    modules: [
-      { icon: GraduationCap, name: "Student records", desc: "Enrolment, class assignment and academic history in one place.", phase: "Foundational" },
-      { icon: ClipboardList, name: "Attendance", desc: "Daily attendance tracking without a paper register.", phase: "Foundational" },
-      { icon: Wallet, name: "Fee tracking", desc: "Who's paid, who hasn't, and what's outstanding.", phase: "Planned" },
-      { icon: HeartHandshake, name: "Parent communication", desc: "Reaching parents about attendance, fees or school updates.", phase: "Planned" },
-    ],
-    researchNote:
-      "This is one of the most competitively crowded categories in our own research: several established school-management tools already operate in this market. We won't build this without first identifying a specific, real reason a school would switch from what it already uses.",
   },
   {
     slug: "teefleet",

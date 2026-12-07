@@ -37,9 +37,6 @@ const OpenSource = lazy(() => import("@/pages/OpenSource"));
 const CyberGuardAI = lazy(() => import("@/pages/CyberGuardAI"));
 const IoTCustodian = lazy(() => import("@/pages/IoTCustodian"));
 const TeeFlow = lazy(() => import("@/pages/products/TeeFlow"));
-const TeeConnect = lazy(() => import("@/pages/products/TeeConnect"));
-const TeeService = lazy(() => import("@/pages/products/TeeService"));
-const TeeSchool = lazy(() => import("@/pages/products/TeeSchool"));
 const TeeFleet = lazy(() => import("@/pages/products/TeeFleet"));
 const Accessibility = lazy(() => import("@/pages/Accessibility"));
 const Products = lazy(() => import("@/pages/Products"));
@@ -138,9 +135,6 @@ const App = () => (
             <Route path="/cyberguard-ai" element={<CyberGuardAI />} />
             <Route path="/iot-custodian" element={<IoTCustodian />} />
             <Route path="/products/teeflow" element={<TeeFlow />} />
-            <Route path="/products/teeconnect" element={<TeeConnect />} />
-            <Route path="/products/teeservice" element={<TeeService />} />
-            <Route path="/products/teeschool" element={<TeeSchool />} />
             <Route path="/products/teefleet" element={<TeeFleet />} />
             <Route path="/accessibility" element={<Accessibility />} />
             <Route path="/products" element={<Products />} />
