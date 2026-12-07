@@ -10,6 +10,7 @@ import {
   ArrowRight, ChevronDown, CheckCircle2,
   QrCode,
   Code2, Workflow, Users, Sparkles,
+  MessageSquare, ShieldAlert, Radio, Truck,
 } from "lucide-react";
 
 const services = [
@@ -19,6 +20,17 @@ const services = [
   { icon: Globe,        title: "Web Development",       bullets: ["Custom CMS & portals", "API integrations", "SEO-first architecture"],                                               path: "/services/web-development" },
   { icon: Smartphone,   title: "Mobile Application Development", bullets: ["Cross-platform (iOS & Android)", "Offline-first capabilities", "Push notifications"],                       path: "/services/mobile-development" },
   { icon: Building2,    title: "Enterprise & Institutional Solutions", bullets: ["ERP & CRM platforms", "Institutional portals", "Real-time data pipelines"],                          path: "/services/enterprise-software" },
+];
+
+// The rest of the Teevexa lineup, beyond the Trace/Field pair above —
+// every product gets a name, a face and a link here, none of them left
+// as a vague "and more" footnote.
+const moreProducts = [
+  { icon: MessageSquare, name: "TeeDesk", path: "/teedesk", badge: "Open source", tint: "bg-success/15 text-success" },
+  { icon: ShieldAlert, name: "CyberGuard AI", path: "/cyberguard-ai", badge: "Open source", tint: "bg-success/15 text-success" },
+  { icon: Radio, name: "IoT Custodian", path: "/iot-custodian", badge: "Open source", tint: "bg-success/15 text-success" },
+  { icon: Workflow, name: "TeeFlow", path: "/products/teeflow", badge: "In development", tint: "bg-warning/15 text-warning" },
+  { icon: Truck, name: "TeeFleet", path: "/products/teefleet", badge: "In development", tint: "bg-warning/15 text-warning" },
 ];
 
 const whyUs = [
@@ -171,13 +183,28 @@ const Index = () => (
             <Button asChild className="mt-auto"><Link to="/teevexa-field">Explore Teevexa Field <ArrowRight className="ml-2" size={16} /></Link></Button>
           </div>
         </div>
-        <div className="mt-8 max-w-4xl mx-auto text-center">
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            Plus TeeDesk, CyberGuard AI and IoT Custodian (open source), and five new SaaS products
-            currently in development.
+        <div className="mt-12 max-w-3xl mx-auto text-center">
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+            And the rest of the lineup — open source, free to self-host, or still taking shape:
           </p>
-          <Link to="/products" className="inline-flex items-center text-sm font-semibold text-primary gap-1 mt-2 hover:gap-2 transition-all">
-            See all our products &amp; open-source work <ArrowRight size={14} />
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {moreProducts.map((p) => (
+              <Link
+                key={p.name}
+                to={p.path}
+                className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-card pl-2 pr-4 py-2 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200"
+              >
+                <span className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${p.tint}`}>
+                  <p.icon size={14} />
+                </span>
+                <span className="text-sm font-semibold">{p.name}</span>
+                <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground/70">{p.badge}</span>
+                <ArrowRight size={13} className="text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+              </Link>
+            ))}
+          </div>
+          <Link to="/products" className="inline-flex items-center text-sm font-semibold text-primary gap-1 mt-8 hover:gap-2 transition-all">
+            See full details on every product <ArrowRight size={14} />
           </Link>
         </div>
       </div>

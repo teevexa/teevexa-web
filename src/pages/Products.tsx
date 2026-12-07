@@ -131,18 +131,28 @@ const Products = () => (
       </div>
     </section>
 
-    {/* In development */}
+    {/* In development — deliberately narrow & centred, not stretched: a short,
+        hand-picked lineup reads as focused, not sparse. */}
     <section className="py-20">
       <div className="container mx-auto">
-        <h2 className="font-display font-bold text-2xl mb-2">In Development</h2>
-        <p className="text-muted-foreground text-sm mb-8">Our next generation of SaaS products, not yet available, but open to early interest.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-          {commercialProducts.map((p) => (
-            <Link key={p.slug} to={`/products/${p.slug}`} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-2 hover:border-primary/40 hover:shadow-md transition-all duration-300">
+        <div className="text-center mb-10">
+          <h2 className="font-display font-bold text-2xl mb-2">In Development</h2>
+          <p className="text-muted-foreground text-sm">Two products, built deliberately one at a time. Not yet available, but open to early interest.</p>
+        </div>
+        <div className="max-w-2xl mx-auto grid sm:grid-cols-2 gap-6">
+          {commercialProducts.map((p, i) => (
+            <Link
+              key={p.slug}
+              to={`/products/${p.slug}`}
+              className="group relative bg-card border border-border shadow-sm rounded-lg p-6 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <span className="absolute top-5 right-5 font-display text-4xl font-bold text-muted-foreground/10 group-hover:text-primary/10 transition-colors">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <Badge variant="outline" className="w-fit text-[10px]">{p.statusLabel}</Badge>
-              <h3 className="font-display font-bold">{p.name}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed flex-1">{p.tagline}</p>
-              <span className="inline-flex items-center text-xs font-semibold text-primary gap-1">Learn more <ArrowRight size={12} /></span>
+              <h3 className="font-display font-bold text-xl">{p.name}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.tagline}</p>
+              <span className="inline-flex items-center text-sm font-semibold text-primary gap-1 group-hover:gap-2 transition-all">Learn more <ArrowRight size={14} /></span>
             </Link>
           ))}
         </div>

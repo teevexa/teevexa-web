@@ -165,7 +165,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/products": {
     title: "Teevexa Products: Live, Open Source & In Development",
     description:
-      "Teevexa's own products: Trace and Field (live on Google Play), open-source TeeDesk, CyberGuard AI and IoT Custodian, plus five new SaaS products in development.",
+      "Teevexa's own products: Trace and Field (live on Google Play), open-source TeeDesk, CyberGuard AI and IoT Custodian, plus TeeFlow and TeeFleet in development.",
     crumb: "Products",
     changefreq: "weekly",
     priority: 0.8,
