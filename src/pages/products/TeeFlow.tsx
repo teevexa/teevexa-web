@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Boxes, Building2, CreditCard, FlaskConical, HelpCircle, ShoppingCart, Truck, Users, Wallet, Wrench,
+  ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, HelpCircle, ShoppingCart, Truck, Users, Wallet, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WaitlistDialog } from "@/components/WaitlistDialog";
@@ -25,9 +25,15 @@ const modules = [
   { icon: Wrench, name: "Field service", desc: "Job scheduling, technician dispatch and work-order completion for businesses that send people out to do the work, not just sell from a counter." },
 ];
 
+const pricingHighlights = [
+  "One branch, unlimited staff accounts",
+  "CRM, POS & Sales, Inventory and Finance included",
+  "M-Pesa and card payment collection, via your own Daraja or Pesapal credentials",
+  "No setup fee",
+];
+
 const openQuestions = [
   "What's the real competitive wedge beyond an integrated workflow: price, a specific underserved segment, or something else?",
-  "What should this actually cost a Kenyan SME, per month?",
   "Which early businesses are the best fit to pilot the credit-tracking workflow with first, and what would earn their trust with this kind of data?",
   "Which communication channels, if any, should the CRM module add next: WhatsApp, SMS, or is the current setup enough for now?",
 ];
@@ -101,6 +107,31 @@ const TeeFlow = () => {
               <div><h4 className="font-display font-semibold text-sm mb-1">{m.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p></div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="py-16">
+      <div className="container mx-auto">
+        <SectionHeading label="Pricing" title="One flat price to start" description="A single number for a single branch, not a maze of tiers. Multi-branch pricing is still being worked out." />
+        <div className="mt-10 max-w-md mx-auto bg-card border border-border shadow-sm rounded-lg p-8 text-center hover:border-primary/40 hover:shadow-md transition-all duration-300">
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Single branch</p>
+          <p className="font-display font-bold text-5xl mb-1">
+            KES 4,000<span className="text-lg font-medium text-muted-foreground">/month</span>
+          </p>
+          <p className="text-sm text-muted-foreground mb-6">For one wholesale or distribution business, one branch.</p>
+          <ul className="text-sm text-muted-foreground leading-relaxed text-left space-y-2 mb-8">
+            {pricingHighlights.map((h) => (
+              <li key={h} className="flex items-start gap-2">
+                <Check className="text-primary shrink-0 mt-0.5" size={16} />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+          <Button size="lg" className="w-full" onClick={() => setWaitlistOpen(true)}>Join the Waitlist</Button>
+          <p className="text-xs text-muted-foreground mt-4">
+            We're in pilot validation. This is the real starting price, not a placeholder.
+          </p>
         </div>
       </div>
     </section>
