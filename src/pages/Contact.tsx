@@ -91,7 +91,7 @@ const Contact = () => {
       </section>
 
       {/* ── Quick Actions ── */}
-      <section className="section-teal py-10">
+      <section className="section-teal py-16">
         <div className="container mx-auto">
           <div className="flex flex-col sm:flex-row sm:divide-x divide-border/50 rounded-lg border border-border/50 bg-background overflow-hidden">
             {[
@@ -117,7 +117,7 @@ const Contact = () => {
       </section>
 
       {/* ── Form + Info ── */}
-      <section id="contact-form" className="py-24">
+      <section id="contact-form" className="py-16">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-5 gap-12">
 
@@ -251,7 +251,7 @@ const Contact = () => {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="section-card py-24">
+      <section className="section-card py-16">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-5 gap-12 items-start">
 

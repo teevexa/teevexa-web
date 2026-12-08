@@ -41,10 +41,10 @@ const TeeDesk = () => (
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="What's inside" title="A full-stack AI support platform" description="Everything you need to run AI-first support on your own infrastructure." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((f) => (
             <div key={f.title} className="bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
               <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4"><f.icon className="text-primary" size={22} /></div>
@@ -56,7 +56,7 @@ const TeeDesk = () => (
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto text-center">
         <SectionHeading label="Contribute" title="Built in the open, join in" description="TeeDesk is a community project. Star the repo, pick up an issue, fix a bug or add a channel." />
         <ol className="mt-10 text-left space-y-3 max-w-xl mx-auto text-sm text-muted-foreground list-decimal pl-5">

@@ -90,7 +90,7 @@ const Index = () => (
     </section>
 
     {/* ── Services ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="What We Build"
@@ -132,7 +132,7 @@ const Index = () => (
     </section>
 
     {/* ── Our Products (flagship pair only; everything else lives on /products) ── */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="Our Products"
@@ -211,7 +211,7 @@ const Index = () => (
     </section>
 
     {/* ── Why Teevexa ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="Why Teevexa"
@@ -233,7 +233,7 @@ const Index = () => (
     </section>
 
     {/* ── Final CTA ── */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto text-center">
         <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Ready to Build?</span>
         <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">

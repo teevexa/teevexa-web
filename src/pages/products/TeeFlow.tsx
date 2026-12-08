@@ -55,10 +55,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="The problem" title="What TeeFlow is actually solving" description="Grounded in real Kenyan market research, not an assumption." />
-        <div className="mt-14 grid sm:grid-cols-3 gap-6">
+        <div className="mt-10 grid sm:grid-cols-3 gap-6">
           {challenges.map((c) => (
             <div key={c.title} className="bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
               <h3 className="font-display font-semibold mb-2">{c.title}</h3>
@@ -69,7 +69,7 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto grid lg:grid-cols-2 gap-10">
         <div className="bg-card border border-border rounded-lg p-8">
           <h2 className="font-display font-semibold text-lg mb-3">Who it's for</h2>
@@ -91,10 +91,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built and running in TeeFlow's pilot environment, not a roadmap item." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {modules.map((m) => (
             <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center"><m.icon className="text-primary" size={18} /></div>
@@ -105,7 +105,7 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <div className="bg-card border border-border rounded-lg p-8 md:p-10 max-w-3xl mx-auto flex items-start gap-5">
           <FlaskConical className="text-primary shrink-0 mt-1" size={28} />
@@ -126,10 +126,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="Still open" title="What we haven't decided yet" description="Building the platform answered the technical questions. These are the ones only real pilot usage can answer." />
-        <div className="mt-14 max-w-2xl mx-auto space-y-4">
+        <div className="mt-10 max-w-2xl mx-auto space-y-4">
           {openQuestions.map((q) => (
             <div key={q} className="flex items-start gap-3 bg-card border border-border rounded-lg p-5">
               <HelpCircle className="text-primary shrink-0 mt-0.5" size={18} />
@@ -140,7 +140,7 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto text-center">
         <SectionHeading label="Get involved" title="Want to help shape TeeFlow?" description="We're validating it with real businesses before a general launch. If this problem sounds familiar, we'd genuinely like to hear how you deal with it today." />
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

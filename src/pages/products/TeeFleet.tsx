@@ -48,10 +48,10 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="The problem" title="What TeeFleet is aiming to solve" description="A real, specific, regulated-adjacent operational pain point in Kenya's matatu/bus transport sector." />
-        <div className="mt-14 grid sm:grid-cols-3 gap-6">
+        <div className="mt-10 grid sm:grid-cols-3 gap-6">
           {challenges.map((c) => (
             <div key={c.title} className="bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
               <h3 className="font-display font-semibold mb-2">{c.title}</h3>
@@ -62,7 +62,7 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <div className="bg-card border border-border rounded-lg p-8 max-w-2xl mx-auto">
           <h2 className="font-display font-semibold text-lg mb-3">Who it's for</h2>
@@ -76,10 +76,10 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="Planned capability" title="How we're thinking about the modules" description="A single route and vehicle's fare-collection-and-settlement loop first, proven with one real operator, before broader fleet management." />
-        <div className="mt-14 grid sm:grid-cols-2 gap-6">
+        <div className="mt-10 grid sm:grid-cols-2 gap-6">
           {modules.map((m) => (
             <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><m.icon className="text-primary" size={18} /></div>
@@ -90,7 +90,7 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <div className="bg-card border-2 border-primary/30 rounded-lg p-8 md:p-10 max-w-3xl mx-auto flex items-start gap-5">
           <ScaleIcon className="text-primary shrink-0 mt-1" size={28} />
@@ -109,10 +109,10 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="Still open" title="What we haven't decided yet" description="We'd rather show you the real open questions than a polished story with the uncertainty hidden." />
-        <div className="mt-14 max-w-2xl mx-auto space-y-4">
+        <div className="mt-10 max-w-2xl mx-auto space-y-4">
           {[
             "What's the real regulatory path for fare-collection settlement at this scale in Kenya? Being resolved with legal counsel, not assumed.",
             "Is there an existing pilot SACCO or operator relationship, or does one need to be found before the MVP can be meaningfully validated?",
@@ -127,7 +127,7 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto text-center">
         <SectionHeading label="Get involved" title="Want to help shape TeeFleet?" description="If you operate a SACCO or a fleet and recognise this problem, we'd like to hear how fare collection and settlement actually work for you today." />
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

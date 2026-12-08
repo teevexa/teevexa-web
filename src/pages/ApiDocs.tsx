@@ -138,7 +138,7 @@ export default function ApiDocs() {
       <section className="py-16">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Authentication" title="API Key Setup" />
-          <div className="mt-6 space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <div className="mt-10 space-y-4 text-sm text-muted-foreground leading-relaxed">
             <p>
               API access is available on request while we launch: <a href="/contact" className="text-primary hover:underline">contact us</a> to enable it, then generate and manage keys from your{""}
               <a href="/client-portal/api-keys" className="text-primary hover:underline">client portal</a>.
@@ -155,7 +155,7 @@ export default function ApiDocs() {
       <section className="py-6 section-card">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Endpoint" title="GET /batch-verify" />
-          <div className="mt-6 space-y-2">
+          <div className="mt-10 space-y-2">
             <div className="flex items-center gap-3 bg-card border border-border shadow-sm rounded-lg px-4 py-3 border border-border">
               <Code size={14} className="text-primary shrink-0" />
               <span className="font-mono text-sm text-primary break-all">
@@ -209,7 +209,7 @@ export default function ApiDocs() {
       <section className="py-16">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Response" title="Response Fields" />
-          <div className="mt-6 bg-card border border-border shadow-sm rounded-lg border border-border overflow-x-auto">
+          <div className="mt-10 bg-card border border-border shadow-sm rounded-lg border border-border overflow-x-auto">
             <table className="w-full text-sm min-w-[480px]">
               <thead>
                 <tr className="border-b border-border/50 bg-white/4">
@@ -248,7 +248,7 @@ export default function ApiDocs() {
       <section className="py-16 section-card">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Errors" title="HTTP Status Codes" />
-          <div className="mt-6 space-y-2">
+          <div className="mt-10 space-y-2">
             {errorCodes.map((e) => (
               <div key={e.code} className="bg-card border border-border shadow-sm rounded-lg border border-border px-4 py-3 flex items-center gap-4">
                 <span className={`font-mono text-sm font-bold w-10 shrink-0 ${
@@ -264,7 +264,7 @@ export default function ApiDocs() {
       </section>
 
       {/* CTA */}
-      <section className="py-20">
+      <section className="py-16">
         <div className="container mx-auto text-center">
           <SectionHeading
             title="Ready to Integrate?"

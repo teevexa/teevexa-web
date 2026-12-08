@@ -84,7 +84,7 @@ const Careers = () => {
       </section>
 
       {/* ── Stats ── */}
-      <section className="section-teal py-14">
+      <section className="section-teal py-16">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-3xl mx-auto text-center">
             {[
@@ -103,7 +103,7 @@ const Careers = () => {
       </section>
 
       {/* ── Benefits ── */}
-      <section className="py-24">
+      <section className="py-16">
         <div className="container mx-auto">
           <SectionHeading
             label="Why Teevexa"
@@ -128,7 +128,7 @@ const Careers = () => {
       </section>
 
       {/* ── Our Values ── */}
-      <section className="section-card py-20">
+      <section className="section-card py-16">
         <div className="container mx-auto">
           <SectionHeading
             label="Culture"
@@ -154,7 +154,7 @@ const Careers = () => {
       </section>
 
       {/* ── Open Positions ── */}
-      <section id="positions" className="py-24">
+      <section id="positions" className="py-16">
         <div className="container mx-auto">
           <SectionHeading label="Open Positions" title="Current Openings" description="We hire for talent, potential, and cultural fit, not just credentials." />
 
@@ -244,7 +244,7 @@ const Careers = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-navy py-24">
+      <section className="section-navy py-16">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-display font-bold mb-4">
             Don't See a <span className="gradient-text">Perfect Fit?</span>

@@ -82,12 +82,12 @@ const About = () => (
     </section>
 
     {/* ── Our Story ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
           <div>
             <SectionHeading label="Our Story" title="Born from Two Worlds" align="left" />
-            <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
+            <div className="mt-10 space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 Most technology companies are built by people who love technology. Teevexa was built by someone who loves <span className="text-foreground font-medium">process integrity</span>: knowing what happened, when, and being able to prove it.
               </p>
@@ -148,10 +148,10 @@ const About = () => (
     </section>
 
     {/* ── Timeline ── */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading label="Journey" title="How We Got Here" description="A young company with a clear thesis, moving fast." />
-        <div className="mt-14 relative">
+        <div className="mt-10 relative">
           <div className="absolute left-5 top-2 bottom-2 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent hidden sm:block" />
           <div className="space-y-8">
             {timeline.map((item, i) => (
@@ -174,10 +174,10 @@ const About = () => (
     </section>
 
     {/* ── Values ── */}
-    <section className="section-teal py-24">
+    <section className="section-teal py-16">
       <div className="container mx-auto">
         <SectionHeading label="Core Values" title="What Drives Every Decision" description="These aren't aspirational statements. They're the criteria we use when we're unsure what to do." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 divide-y sm:divide-y-0 divide-border/60">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 divide-y sm:divide-y-0 divide-border/60">
           {values.map((v, i) => (
             <div key={v.title} className="pt-6 sm:pt-0 lg:border-l lg:border-border/60 lg:pl-6 first:lg:border-l-0 first:lg:pl-0">
               <div className="flex items-baseline gap-2 mb-3">
@@ -193,10 +193,10 @@ const About = () => (
     </section>
 
     {/* ── Founder ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="Leadership" title="Meet the Founder" />
-        <div className="mt-14 grid lg:grid-cols-[320px_1fr] gap-12 items-start">
+        <div className="mt-10 grid lg:grid-cols-[320px_1fr] gap-12 items-start">
 
           {/* Headshot */}
           <div className="flex flex-col items-center lg:items-start gap-5">
@@ -268,7 +268,7 @@ const About = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-24">
+    <section className="section-navy py-16">
       <div className="container mx-auto text-center">
         <h2 className="text-4xl font-display font-bold mb-4">
           Ready to Build <span className="gradient-text">With Us?</span>

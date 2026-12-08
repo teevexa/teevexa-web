@@ -55,10 +55,10 @@ const PrototypeToProduction = () => (
     </section>
 
     {/* The last 30% */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="The last 30%" title="What AI builders don't ship" description="Prototypes are great at the first 70%: screens and happy paths. The rest is what separates a demo from a business." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {gaps.map((g) => (
             <div key={g.title} className="bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/40 transition-all duration-300">
               <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4"><g.icon className="text-primary" size={22} /></div>
@@ -71,10 +71,10 @@ const PrototypeToProduction = () => (
     </section>
 
     {/* Package + pricing */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading label="The package" title={PROTOTYPE_PACKAGE.name} description="One clear scope, quoted to your prototype. Add only the integrations you need." />
-        <div className="mt-12 grid md:grid-cols-5 gap-6">
+        <div className="mt-10 grid md:grid-cols-5 gap-6">
           <div className="md:col-span-3 bg-card border border-border shadow-sm rounded-lg p-8">
             <h3 className="font-display font-semibold mb-4 flex items-center gap-2"><ShieldCheck className="text-primary" size={18} /> Included in the base price</h3>
             <ul className="space-y-2.5">
@@ -101,10 +101,10 @@ const PrototypeToProduction = () => (
     </section>
 
     {/* Process */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="How it works" title="From prototype to live in weeks" />
-        <div className="mt-12 space-y-5">
+        <div className="mt-10 space-y-5">
           {steps.map((s) => (
             <div key={s.step} className="flex gap-6 items-start bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/30 transition-colors">
               <span className="text-3xl font-display font-bold gradient-text shrink-0">{s.step}</span>
@@ -119,7 +119,7 @@ const PrototypeToProduction = () => (
     </section>
 
     {/* FAQ */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading label="FAQ" title="Questions we hear a lot" />
         <Accordion type="single" collapsible className="mt-10 bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
@@ -134,7 +134,7 @@ const PrototypeToProduction = () => (
     </section>
 
     {/* CTA */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto text-center">
         <BadgeCheck className="mx-auto text-primary mb-4" size={36} />
         <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Ready to make it <span className="gradient-text">real?</span></h2>

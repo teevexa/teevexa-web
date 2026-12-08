@@ -154,7 +154,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Offline-first emphasis ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="Built for Africa"
@@ -207,7 +207,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Features ── */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="Features"
@@ -229,7 +229,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Supply chain workflow ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="The Field Workflow"
@@ -265,7 +265,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Platform compatibility ── */}
-    <section className="section-card py-20">
+    <section className="section-card py-16">
       <div className="container mx-auto text-center">
         <SectionHeading
           label="Platforms"
@@ -291,7 +291,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── What's included with Trace ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="Free to use"
@@ -317,7 +317,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-24">
+    <section className="section-navy py-16">
       <div className="container mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
           Put Traceability in Every <span className="gradient-text">Field Agent's Pocket</span>

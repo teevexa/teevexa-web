@@ -161,7 +161,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* ── Problem / Gap / Approach ── */}
-      <section className="py-24">
+      <section className="py-16">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -181,10 +181,10 @@ const ServiceDetail = () => {
       </section>
 
       {/* ── Features ── */}
-      <section className="section-card py-24">
+      <section className="section-card py-16">
         <div className="container mx-auto">
           <SectionHeading label="What's Included" title="Everything You Need" description="A full-service offering, from architecture to launch and beyond." />
-          <div className="mt-14 grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-3xl mx-auto">
+          <div className="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-3xl mx-auto">
             {service.features.map((f) => (
               <div key={f} className="flex items-start gap-3 pb-5 border-b border-border/50">
                 <CheckCircle2 className="text-primary flex-shrink-0 mt-0.5" size={16} />
@@ -196,7 +196,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* ── Process ── */}
-      <section className="py-24">
+      <section className="py-16">
         <div className="container mx-auto">
           <SectionHeading
             label="How We Work"
@@ -220,7 +220,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-navy py-24">
+      <section className="section-navy py-16">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-display font-bold mb-4">
             Ready to Get <span className="gradient-text">Started?</span>

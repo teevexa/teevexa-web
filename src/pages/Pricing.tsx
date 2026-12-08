@@ -70,7 +70,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-20 section-card">
+      <section className="py-16 section-card">
         <div className="container mx-auto grid md:grid-cols-2 gap-6">
           <div className="bg-card border border-border shadow-sm rounded-lg border border-primary/40 p-8 shadow-lg shadow-primary/10 relative">
             <span className="absolute -top-3 left-6 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30">Available now</span>
@@ -115,7 +115,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-16">
         <div className="container mx-auto">
           <SectionHeading label="FAQ" title="Frequently Asked Questions" />
           <div className="mt-10 space-y-3">

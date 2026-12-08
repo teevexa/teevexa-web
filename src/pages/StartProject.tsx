@@ -270,7 +270,7 @@ const StartProject = () => {
         </div>
       </section>
 
-      <section className="py-12">
+      <section className="py-16">
         <div className="container mx-auto [&>*]:mx-auto [&>*]:max-w-3xl">
           {/* Progress */}
           <ol className="flex items-center justify-between mb-8" aria-label="Progress">

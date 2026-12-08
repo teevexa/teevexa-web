@@ -60,7 +60,7 @@ const Insights = () => {
       </section>
 
       {/* ── Content ── */}
-      <section className="py-24">
+      <section className="py-16">
         <div className="container mx-auto">
           {/* Tag filters */}
           {!loading && allTags.length > 1 && (
@@ -206,7 +206,7 @@ const Insights = () => {
       </section>
 
       {/* ── Newsletter CTA ── */}
-      <section className="section-teal py-24">
+      <section className="section-teal py-16">
         <div className="container mx-auto text-center">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Stay Sharp</span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">

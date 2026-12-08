@@ -174,7 +174,7 @@ const InsightDetail = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-teal py-20">
+      <section className="section-teal py-16">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-display font-bold mb-3">
             Ready to Put This Into <span className="gradient-text">Practice?</span>

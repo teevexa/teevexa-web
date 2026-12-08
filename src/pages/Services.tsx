@@ -112,10 +112,10 @@ const Services = () => (
     </section>
 
     {/* ── Services Grid ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="Services" title="How We Help You Win" description="Each service is delivered by specialists (not generalists) with deep experience in that domain." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-lg overflow-hidden border border-border/60">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-lg overflow-hidden border border-border/60">
           {services.map((s, i) => (
             <Link
               key={s.title}
@@ -146,10 +146,10 @@ const Services = () => (
     </section>
 
     {/* ── Process ── */}
-    <section className="section-card py-24">
+    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading label="How We Work" title="Our 7-Step Delivery Process" description="A structured, transparent process that eliminates surprises and maximises quality." />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {process.slice(0, 6).map((p) => (
             <div key={p.step} className="rounded-lg border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="flex items-center gap-3 mb-4">
@@ -178,7 +178,7 @@ const Services = () => (
     </section>
 
     {/* ── Industries We Serve ── */}
-    <section className="section-teal py-20">
+    <section className="section-teal py-16">
       <div className="container mx-auto">
         <SectionHeading
           label="Industries"
@@ -211,10 +211,10 @@ const Services = () => (
     </section>
 
     {/* ── Engagement Models ── */}
-    <section className="py-24">
+    <section className="py-16">
       <div className="container mx-auto">
         <SectionHeading label="Engagement" title="How We Can Work Together" description="Choose the engagement model that fits your stage and how you like to work." />
-        <div className="mt-14 grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div className="mt-10 grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {[
             {
               icon: Cpu,
@@ -257,7 +257,7 @@ const Services = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-24">
+    <section className="section-navy py-16">
       <div className="container mx-auto text-center">
         <h2 className="text-4xl font-display font-bold mb-4">
           Not Sure Where to <span className="gradient-text">Start?</span>
