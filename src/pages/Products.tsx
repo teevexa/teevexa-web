@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Github, MessageSquare, QrCode, Radio, ShieldAlert, Smartphone } from "lucide-react";
+import { ArrowRight, Github, MessageSquare, QrCode, Radio, ShieldAlert, ShoppingCart, Smartphone } from "lucide-react";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
 import { Badge } from "@/components/ui/badge";
@@ -7,19 +7,23 @@ import { Button } from "@/components/ui/button";
 import { CYBERGUARD_REPO, FIELD_PLAY_URL, IOT_CUSTODIAN_REPO, TEEDESK_REPO, TRACE_PLAY_URL } from "@/lib/links";
 import { commercialProducts } from "@/content/products";
 
+const TEEFLOW_WHATSAPP_LINK = `https://wa.me/254783797132?text=${encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.")}`;
+
 interface LiveProduct {
   icon: typeof QrCode;
   name: string;
+  badge: string;
   desc: string;
   tags: string[];
   page: string;
-  action: { label: string; href: string };
+  action?: { label: string; href: string };
 }
 
 const liveProducts: LiveProduct[] = [
   {
     icon: QrCode,
     name: "Teevexa Trace",
+    badge: "Live on Google Play",
     desc: "Supply chain traceability for producers, exporters and buyers: batch tracking, QR verification, certificates and compliance reports.",
     tags: ["Supply chain", "QR verification", "Blockchain anchoring"],
     page: "/teevexa-trace",
@@ -28,12 +32,24 @@ const liveProducts: LiveProduct[] = [
   {
     icon: Smartphone,
     name: "Teevexa Field",
+    badge: "Live on Google Play",
     desc: "The offline-first companion for field agents: log events, scan QR codes, and capture GPS and photo evidence with no internet connection.",
     tags: ["Offline-first", "GPS & photos", "Sync"],
     page: "/teevexa-field",
     action: { label: "Get it on Google Play", href: FIELD_PLAY_URL },
   },
+  {
+    icon: ShoppingCart,
+    name: "TeeFlow",
+    badge: "Live",
+    desc: "Customers, sales, stock and money: one connected system, not three disconnected tools, for retail, wholesale and distribution businesses.",
+    tags: ["CRM", "POS & Sales", "Inventory", "Finance"],
+    page: "/products/teeflow",
+    action: { label: "Chat on WhatsApp", href: TEEFLOW_WHATSAPP_LINK },
+  },
 ];
+
+const inDevelopmentProducts = commercialProducts.filter((p) => p.status === "in-development");
 
 const openSourceProducts: LiveProduct[] = [
   {
@@ -82,20 +98,22 @@ const Products = () => (
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Live Products</h2>
         <p className="text-muted-foreground text-sm mb-8">Real products, real users, available today.</p>
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {liveProducts.map((p) => (
             <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="flex items-start justify-between gap-3">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center"><p.icon className="text-primary" size={24} /></div>
-                <Badge variant="outline">Live on Google Play</Badge>
+                <Badge variant="outline">{p.badge}</Badge>
               </div>
               <h3 className="font-display font-bold text-xl">{p.name}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.desc}</p>
               <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{t}</span>)}</div>
               <div className="flex flex-wrap gap-3 pt-3 border-t border-border/30">
-                <Button size="sm" asChild>
-                  <a href={p.action.href} target="_blank" rel="noopener noreferrer">{p.action.label}</a>
-                </Button>
+                {p.action && (
+                  <Button size="sm" asChild>
+                    <a href={p.action.href} target="_blank" rel="noopener noreferrer">{p.action.label}</a>
+                  </Button>
+                )}
                 <Button size="sm" variant="outline" asChild><Link to={p.page}>Learn more<span className="sr-only"> about {p.name}</span> <ArrowRight className="ml-2" size={14} /></Link></Button>
               </div>
             </div>
@@ -137,10 +155,10 @@ const Products = () => (
       <div className="container mx-auto">
         <div className="text-center mb-10">
           <h2 className="font-display font-bold text-2xl mb-2">In Development</h2>
-          <p className="text-muted-foreground text-sm">Two products, built deliberately one at a time. Not yet available, but open to early interest.</p>
+          <p className="text-muted-foreground text-sm">Built deliberately, one at a time. Not yet available, but open to early interest.</p>
         </div>
-        <div className="max-w-2xl mx-auto grid sm:grid-cols-2 gap-6">
-          {commercialProducts.map((p, i) => (
+        <div className="max-w-sm mx-auto grid gap-6">
+          {inDevelopmentProducts.map((p, i) => (
             <Link
               key={p.slug}
               to={`/products/${p.slug}`}

@@ -165,7 +165,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/products": {
     title: "Teevexa Products: Live, Open Source & In Development",
     description:
-      "Teevexa's own products: Trace and Field (live on Google Play), open-source TeeDesk, CyberGuard AI and IoT Custodian, plus TeeFlow and TeeFleet in development.",
+      "Teevexa's own products: Trace, Field and TeeFlow (live), open-source TeeDesk, CyberGuard AI and IoT Custodian, plus TeeFleet in development.",
     crumb: "Products",
     changefreq: "weekly",
     priority: 0.8,
@@ -277,15 +277,16 @@ export const PAGES: Record<string, PageMeta> = {
     jsonLd: [openSourceLd("IoT Custodian", "Open-source device monitoring, anomaly detection and incident response.", "/iot-custodian", IOT_CUSTODIAN_REPO, "TypeScript", "https://opensource.org/license/mit/")],
   },
 
-  // ── Commercial products in development ──
   "/products/teeflow": {
     title: "TeeFlow | Integrated Business Management Platform",
     description:
-      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail and wholesale SMEs. In development. Join the waitlist.",
+      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail, wholesale and distribution SMEs. Live today, KES 4,000/month.",
     crumb: "TeeFlow",
     changefreq: "monthly",
     priority: 0.5,
   },
+
+  // ── Commercial products in development ──
   "/products/teefleet": {
     title: "TeeFleet | Fleet & Transport Management",
     description:

@@ -32,22 +32,22 @@ export const commercialProducts: CommercialProduct[] = [
     slug: "teeflow",
     name: "TeeFlow",
     category: "Integrated Business Management Platform",
-    status: "in-development",
-    statusLabel: "In Development",
+    status: "live",
+    statusLabel: "Live",
     tagline: "Customers, sales, stock and money: one connected system, not three disconnected tools.",
     description:
-      "TeeFlow is being built as a connected platform for businesses that currently stitch together a spreadsheet for customers, a standalone till for sales, and a separate (or no) system for stock: three sources of truth that routinely disagree with each other.",
+      "TeeFlow is a live, connected platform for businesses that used to stitch together a spreadsheet for customers, a standalone till for sales, and a separate (or no) system for stock: three sources of truth that routinely disagreed with each other.",
     targetCustomer:
       "Retail and wholesale SMEs, starting with businesses that sell repeatedly to known customers, often on credit terms, where tracking who owes what is a real, daily problem, not an edge case.",
     problem:
       "A sale recorded in one place, a customer relationship tracked in another, and stock counted by hand. Each gap is a place for money or inventory to quietly go missing.",
     modules: [
-      { icon: Users, name: "CRM", desc: "Contacts, leads, pipelines and follow-up reminders (the first module we're building, deliberately).", phase: "Foundational" },
+      { icon: Users, name: "CRM", desc: "Contacts, leads, pipelines and follow-up reminders.", phase: "Foundational" },
       { icon: ShoppingCart, name: "POS & Sales", desc: "Checkout, transactions and receipts, connected to the same customer and stock records.", phase: "Foundational" },
       { icon: Boxes, name: "Inventory", desc: "Stock levels and movements that update automatically when a sale happens, not a separate count to reconcile later.", phase: "Foundational" },
-      { icon: Wallet, name: "Finance", desc: "Income, expenses and payment reconciliation, including credit-sale balance tracking.", phase: "Planned" },
-      { icon: Truck, name: "Procurement", desc: "Suppliers and purchase orders, for when stock replenishment needs its own workflow.", phase: "Planned" },
-      { icon: Building2, name: "Multi-branch", desc: "Consolidated visibility across locations, once the single-branch experience is proven.", phase: "Planned" },
+      { icon: Wallet, name: "Finance", desc: "Income, expenses and payment reconciliation, including credit-sale balance tracking.", phase: "Foundational" },
+      { icon: Truck, name: "Procurement", desc: "Suppliers and purchase orders, for when stock replenishment needs its own workflow.", phase: "Foundational" },
+      { icon: Building2, name: "Multi-branch", desc: "Consolidated visibility across locations.", phase: "Planned" },
     ],
     researchNote:
       "TeeFlow's direction is grounded in real Kenyan market research, not an assumption. We looked directly at Odoo, Vendly and several WhatsApp-first CRM tools already operating in this market before deciding what TeeFlow should and shouldn't try to be.",
