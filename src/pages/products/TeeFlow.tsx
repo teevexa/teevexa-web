@@ -1,12 +1,14 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, HelpCircle, ShoppingCart, Truck, Users, Wallet, Wrench,
+  ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, HelpCircle, MessageCircle, Phone, ShoppingCart, Truck, Users, Wallet, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { WaitlistDialog } from "@/components/WaitlistDialog";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
+
+const WHATSAPP_MESSAGE = encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.");
+const WHATSAPP_LINK = `https://wa.me/254783797132?text=${WHATSAPP_MESSAGE}`;
+const CALL_LINK = "tel:+254783797132";
 
 const challenges = [
   { title: "Three systems that disagree", desc: "A spreadsheet for customers, a till for sales, a notebook (or nothing) for stock. Each gap is a place for money or inventory to quietly go missing." },
@@ -39,24 +41,30 @@ const openQuestions = [
 ];
 
 const TeeFlow = () => {
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
   return (
   <>
-    <WaitlistDialog product="teeflow" open={waitlistOpen} onOpenChange={setWaitlistOpen} />
     <SEO route="/products/teeflow" />
 
     <section className="relative min-h-[70vh] flex items-center justify-center gradient-hero overflow-hidden">
       <div className="container mx-auto text-center relative z-10 animate-fade-in py-24">
-        <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-primary">Pilot Validation · Integrated Business Management Platform</span>
+        <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-primary">Live · Integrated Business Management Platform</span>
         <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6"><span className="gradient-text">TeeFlow</span></h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
           Customers, sales, stock and money: one connected system, not three disconnected tools. TeeFlow is
-          built for businesses that sell repeatedly to known customers, often on credit terms, and are
-          currently stitching that together by hand.
+          built for retail, wholesale and distribution businesses that sell repeatedly to known customers,
+          often on credit terms, and are currently stitching that together by hand.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" className="px-8" onClick={() => setWaitlistOpen(true)}>Join the Waitlist</Button>
-          <Button size="lg" variant="outline" className="px-8" asChild><Link to="/book-consultation">Talk to Us About It</Link></Button>
+          <Button size="lg" className="px-8" asChild>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2" size={18} /> Chat on WhatsApp
+            </a>
+          </Button>
+          <Button size="lg" variant="outline" className="px-8" asChild>
+            <a href={CALL_LINK}>
+              <Phone className="mr-2" size={18} /> Call +254 783 797 132
+            </a>
+          </Button>
         </div>
       </div>
     </section>
@@ -90,8 +98,8 @@ const TeeFlow = () => {
           <h2 className="font-display font-semibold text-lg mb-3">What's actually built</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             The full connected platform below is built, tested and running: CRM through to Finance,
-            Procurement, Multi-branch, online payment collection and Field Service. We're now focused on
-            pilot feedback from real businesses, not on writing more of the product.
+            Procurement, Multi-branch, online payment collection and Field Service. TeeFlow is a live
+            product, in active use by real businesses today, not a prototype.
           </p>
         </div>
       </div>
@@ -99,7 +107,7 @@ const TeeFlow = () => {
 
     <section className="py-16">
       <div className="container mx-auto">
-        <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built and running in TeeFlow's pilot environment, not a roadmap item." />
+        <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built, tested and running in production, not a roadmap item." />
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {modules.map((m) => (
             <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md transition-all duration-300">
@@ -119,7 +127,7 @@ const TeeFlow = () => {
           <p className="font-display font-bold text-5xl mb-1">
             KES 4,000<span className="text-lg font-medium text-muted-foreground">/month</span>
           </p>
-          <p className="text-sm text-muted-foreground mb-6">For one wholesale or distribution business, one branch.</p>
+          <p className="text-sm text-muted-foreground mb-6">For one retail, wholesale or distribution business, one branch.</p>
           <ul className="text-sm text-muted-foreground leading-relaxed text-left space-y-2 mb-8">
             {pricingHighlights.map((h) => (
               <li key={h} className="flex items-start gap-2">
@@ -128,9 +136,13 @@ const TeeFlow = () => {
               </li>
             ))}
           </ul>
-          <Button size="lg" className="w-full" onClick={() => setWaitlistOpen(true)}>Join the Waitlist</Button>
+          <Button size="lg" className="w-full" asChild>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2" size={18} /> Chat on WhatsApp
+            </a>
+          </Button>
           <p className="text-xs text-muted-foreground mt-4">
-            We're in pilot validation. This is the real starting price, not a placeholder.
+            This is the real starting price, not a placeholder.
           </p>
         </div>
       </div>
@@ -149,8 +161,8 @@ const TeeFlow = () => {
               bundles CRM with ERP, real evidence this shape of product has local precedent), and WhatsApp-first
               CRM tools like HelloDuty and ChatDaddy, before deciding what TeeFlow should and shouldn't try to
               be. We ran a real discovery-interview programme targeting wholesale and distribution businesses
-              before committing engineering time, then built the full platform above. We're now validating it
-              with real pilot businesses before a general launch.
+              before committing engineering time, then built the full platform above. It's live today, and
+              our sales team is actively onboarding retail, wholesale and distribution businesses onto it.
             </p>
           </div>
         </div>
@@ -159,7 +171,7 @@ const TeeFlow = () => {
 
     <section className="py-16">
       <div className="container mx-auto">
-        <SectionHeading label="Still open" title="What we haven't decided yet" description="Building the platform answered the technical questions. These are the ones only real pilot usage can answer." />
+        <SectionHeading label="Still open" title="What we haven't decided yet" description="Building the platform answered the technical questions. These are the ones only time in the market can answer." />
         <div className="mt-10 max-w-2xl mx-auto space-y-4">
           {openQuestions.map((q) => (
             <div key={q} className="flex items-start gap-3 bg-card border border-border rounded-lg p-5">
@@ -173,9 +185,13 @@ const TeeFlow = () => {
 
     <section className="section-card py-16">
       <div className="container mx-auto text-center">
-        <SectionHeading label="Get involved" title="Want to help shape TeeFlow?" description="We're validating it with real businesses before a general launch. If this problem sounds familiar, we'd genuinely like to hear how you deal with it today." />
+        <SectionHeading label="Get started" title="Want to run your business on TeeFlow?" description="We're onboarding retail, wholesale and distribution businesses onto TeeFlow today. If this problem sounds familiar, let's talk about getting your business set up." />
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" onClick={() => setWaitlistOpen(true)}>Join the Waitlist <ArrowRight className="ml-2" size={16} /></Button>
+          <Button size="lg" asChild>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp <ArrowRight className="ml-2" size={16} />
+            </a>
+          </Button>
           <Button size="lg" variant="outline" asChild><Link to="/">Back to Teevexa</Link></Button>
         </div>
       </div>
