@@ -42,6 +42,11 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Teevexa Field", to: "/teevexa-field" },
       { label: "TeeFlow", to: "/products/teeflow" },
       { label: "TeeFleet", to: "/products/teefleet" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
       { label: "Verify a Batch", to: "/verify" },
       { label: "API Docs", to: "/api-docs" },
     ],
@@ -118,7 +123,7 @@ const Footer = () => (
           </div>
         </div>
 
-        <nav aria-label="Footer" className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+        <nav aria-label="Footer" className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-8">
           {columns.map((col) => (
             <div key={col.title}>
               <h3 className="font-display font-semibold text-foreground mb-4 text-sm uppercase tracking-wider">{col.title}</h3>
