@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CYBERGUARD_REPO, FIELD_PLAY_URL, IOT_CUSTODIAN_REPO, TEEDESK_REPO, TRACE_PLAY_URL } from "@/lib/links";
 import { commercialProducts } from "@/content/products";
 
-const TEEFLOW_WHATSAPP_LINK = `https://wa.me/254783797132?text=${encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.")}`;
+const TEEFLOW_SIGNUP_LINK = "https://teeflow.teevexa.com/signup";
 
 interface LiveProduct {
   icon: typeof QrCode;
@@ -16,7 +16,7 @@ interface LiveProduct {
   desc: string;
   tags: string[];
   page: string;
-  action?: { label: string; href: string };
+  action?: { label: string; href: string; external?: boolean };
 }
 
 const liveProducts: LiveProduct[] = [
@@ -45,7 +45,7 @@ const liveProducts: LiveProduct[] = [
     desc: "Customers, sales, stock and money: one connected system, not three disconnected tools, for retail, wholesale and distribution businesses.",
     tags: ["CRM", "POS & Sales", "Inventory", "Finance"],
     page: "/products/teeflow",
-    action: { label: "Chat on WhatsApp", href: TEEFLOW_WHATSAPP_LINK },
+    action: { label: "Start your free trial", href: TEEFLOW_SIGNUP_LINK, external: false },
   },
 ];
 
@@ -111,7 +111,11 @@ const Products = () => (
               <div className="flex flex-wrap gap-3 pt-3 border-t border-border/30">
                 {p.action && (
                   <Button size="sm" asChild>
-                    <a href={p.action.href} target="_blank" rel="noopener noreferrer">{p.action.label}</a>
+                    {p.action.external === false ? (
+                      <a href={p.action.href}>{p.action.label}</a>
+                    ) : (
+                      <a href={p.action.href} target="_blank" rel="noopener noreferrer">{p.action.label}</a>
+                    )}
                   </Button>
                 )}
                 <Button size="sm" variant="outline" asChild><Link to={p.page}>Learn more<span className="sr-only"> about {p.name}</span> <ArrowRight className="ml-2" size={14} /></Link></Button>

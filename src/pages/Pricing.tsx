@@ -7,6 +7,7 @@ import SectionHeading from "@/components/SectionHeading";
 import PlayStoreButton from "@/components/PlayStoreButton";
 import { FIELD_PLAY_URL, TRACE_PLAY_URL } from "@/lib/links";
 
+const TEEFLOW_SIGNUP_LINK = "https://teeflow.teevexa.com/signup";
 const TEEFLOW_WHATSAPP_LINK = `https://wa.me/254783797132?text=${encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.")}`;
 
 const teeflowIncludes = [
@@ -93,10 +94,13 @@ export default function Pricing() {
             </ul>
             <div className="flex flex-col gap-2">
               <Button asChild>
+                <a href={TEEFLOW_SIGNUP_LINK}>Start your free trial <ArrowRight className="ml-2" size={14} /></a>
+              </Button>
+              <Button variant="outline" asChild>
                 <a href={TEEFLOW_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2" size={14} /> Chat on WhatsApp</a>
               </Button>
-              <Button variant="outline" asChild><Link to="/products/teeflow">Learn more <ArrowRight size={14} className="ml-1.5" /></Link></Button>
             </div>
+            <Link to="/products/teeflow" className="mt-3 text-center text-xs text-muted-foreground hover:text-primary hover:underline">Learn more about TeeFlow</Link>
           </div>
           <div className="bg-card border border-border shadow-sm rounded-lg border border-primary/40 p-8 shadow-lg shadow-primary/10 relative">
             <span className="absolute -top-3 left-6 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30">Available now</span>
