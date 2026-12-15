@@ -152,7 +152,7 @@ const TeeFlow = () => {
 
     <section className="section-card py-10">
       <div className="container mx-auto">
-        <div className="bg-card border border-border rounded-lg p-8 md:p-10 max-w-3xl mx-auto flex items-start gap-5">
+        <div className="bg-card border border-border rounded-lg p-8 md:p-10 max-w-4xl mx-auto flex items-start gap-5">
           <FlaskConical className="text-primary shrink-0 mt-1" size={28} />
           <div>
             <h2 className="font-display font-bold text-xl mb-3">How we got here</h2>
@@ -176,7 +176,7 @@ const TeeFlow = () => {
     <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading label="FAQ" title="Questions we hear a lot" />
-        <Accordion type="single" collapsible className="mt-8 max-w-2xl mx-auto bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
+        <Accordion type="single" collapsible className="mt-8 max-w-4xl mx-auto bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`f-${i}`} className="border-0 px-6">
               <AccordionTrigger className="text-sm font-semibold text-left hover:no-underline hover:text-primary py-5 gap-4">{f.q}</AccordionTrigger>
