@@ -16,7 +16,7 @@ const SECTIONS = [
   { id: "your-rights", label: "10. Your Rights" },
   { id: "security", label: "11. Data Security" },
   { id: "children", label: "12. Children's Privacy" },
-  { id: "saas-products", label: "13. Our SaaS Products (e.g. TeeFlow)" },
+  { id: "saas-products", label: "13. Our Products" },
   { id: "changes", label: "14. Policy Changes" },
   { id: "contact", label: "15. Contact Us" },
 ];
@@ -66,6 +66,14 @@ const PrivacyPolicy = () => (
           <><Em>Usage Data:</Em> Pages visited, time spent on pages, click patterns, navigation paths, and referring URLs.</>,
           <><Em>Cookie Data:</Em> Information collected through cookies and similar tracking technologies (see Section 9 and our <span className="text-primary">Cookie Policy</span>).</>,
         ]} />
+      </LegalSubSection>
+      <LegalSubSection title="3.3 Product-Specific Data">
+        <p>
+          If you use one of our own branded products rather than engaging us for a consulting project, we collect
+          additional data specific to that product, such as location, photo and audio data (Teevexa Trace and
+          Teevexa Field) or your own customers' records (TeeFlow). Section 13 sets out exactly what each product
+          collects and why.
+        </p>
       </LegalSubSection>
     </LegalSection>
 
@@ -131,6 +139,8 @@ const PrivacyPolicy = () => (
         <><Em>Job applications:</Em> Up to 24 months after the conclusion of a recruitment process, unless you consent to longer retention for future opportunities.</>,
         <><Em>Marketing data:</Em> Until you withdraw consent or unsubscribe, after which we retain a suppression record to honor your preference.</>,
         <><Em>Website analytics data:</Em> Aggregated anonymized data may be retained indefinitely; individual session data is typically retained for up to 26 months.</>,
+        <><Em>Teevexa Trace and Teevexa Field data:</Em> see Section 13.1 and <span className="text-primary font-medium">teevexa.com/account/delete</span> for exactly what is deleted and what is retained when you delete your account.</>,
+        <><Em>TeeFlow and other subscription software data:</Em> see Section 13.5.</>,
       ]} />
       <p>When data is no longer required, we securely delete or anonymize it.</p>
     </LegalSection>
@@ -166,6 +176,9 @@ const PrivacyPolicy = () => (
         <><Em>Right of Non-Discrimination (CCPA):</Em> Exercise your privacy rights without receiving discriminatory treatment.</>,
       ]} />
       <p>
+        <Em>Blockchain exception:</Em> for Teevexa Trace and Teevexa Field, a cryptographic hash of certain events may already be recorded on the public Polygon blockchain. We can delete the underlying personal data from our own systems, but a hash already written to that public, append-only network cannot be removed. See Section 13.1 for detail.
+      </p>
+      <p>
         You also have the right to lodge a complaint with the relevant supervisory authority, including the <Em>Office of the Data Protection Commissioner (Kenya)</Em>, the <Em>Information Commissioner's Office (UK)</Em>, or the relevant EU supervisory authority.
       </p>
     </LegalSection>
@@ -195,21 +208,57 @@ const PrivacyPolicy = () => (
       </p>
     </LegalSection>
 
-    <LegalSection id="saas-products" number="13" title="Our SaaS Products (e.g. TeeFlow)">
+    <LegalSection id="saas-products" number="13" title="Our Products">
       <p>
         In addition to the consulting and project-based services described elsewhere in this policy, TEEVEXA
-        operates self-serve software-as-a-service products that a business can sign up for directly without a
-        project engagement, such as <Em>TeeFlow</Em> (a wholesale and distribution management platform). This
-        section explains how data is handled specifically for these products.
+        builds, publishes and operates its own branded products: <Em>Teevexa Trace</Em> and <Em>Teevexa Field</Em>
+        (free supply chain traceability apps), <Em>TeeFlow</Em> (a self-serve subscription business management
+        platform), open-source projects such as <Em>TeeDesk</Em>, <Em>CyberGuard AI</Em> and <Em>IoT Custodian</Em>,
+        and products still in development such as <Em>TeeFleet</Em>. This section explains how data is handled
+        specifically for each of these, since the data practices differ by product.
       </p>
-      <LegalSubSection title="13.1 Two Roles We Play">
+      <LegalSubSection title="13.1 Teevexa Trace & Teevexa Field">
+        <p>
+          Teevexa Trace and Teevexa Field are free mobile apps for Android and iOS. Field is used by field agents to
+          log supply chain events; Trace is used by producers, exporters and buyers to view and verify them. Using
+          either app, we collect:
+        </p>
+        <LegalList items={[
+          <><Em>Profile data:</Em> your name, company and phone number.</>,
+          <><Em>Location data:</Em> GPS coordinates tagged to each supply chain event you log (Teevexa Field) or shown on the live shipment map (Teevexa Trace).</>,
+          <><Em>Photos, and (Teevexa Field only) audio:</Em> images and voice notes you attach as evidence to a supply chain event.</>,
+          <><Em>Device and push-notification identifiers,</Em> so we can deliver notifications to your device.</>,
+          <><Em>Biometric authentication,</Em> where you enable Face ID or Touch ID as a sign-in shortcut: this is verified entirely on your device by its operating system. We never receive, see, or store your biometric data.</>,
+        ]} />
+        <p>
+          <Em>Blockchain anchoring:</Em> when enabled for an event, we compute a one-way cryptographic hash of that
+          event's data and record only that hash on the public Polygon blockchain, as a timestamp. The hash does not
+          contain, and cannot be reversed to reveal, your personal data. Because a public blockchain is append-only,
+          a hash that has already been anchored cannot be edited or deleted, including after you delete your
+          account (see the blockchain exception in Section 10).
+        </p>
+        <p>
+          <Em>Public verification:</Em> anyone can look up a batch's supply chain history at
+          <span className="text-primary font-medium"> teevexa.com/verify</span> without creating an account or
+          submitting any personal data. This feature only reads already-published event and certificate data.
+        </p>
+        <p>
+          <Em>Deleting your account:</Em> you can delete your account from within either app's Settings, or by
+          emailing us. We permanently delete your profile, credentials, push-notification records and uploaded
+          photos or audio. The supply chain events you logged are anonymized rather than deleted, so the integrity
+          of your organisation's batch history is preserved for its own clients, and any blockchain transaction
+          records remain on the public Polygon network as described above. Full detail:
+          <span className="text-primary font-medium"> teevexa.com/account/delete</span>.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="13.2 Two Roles We Play (TeeFlow and Future Subscription Software)">
         <LegalList items={[
           <><Em>As Data Controller:</Em> for the account information you give us to create and run your subscription - your name, email, phone number, business name, and billing details - we are the data controller, and the rest of this policy applies in full.</>,
           <><Em>As Data Processor:</Em> if you use the product to store information about your own customers (for example, a TeeFlow customer's name, phone number, email address, or purchase and payment history), you - not TEEVEXA - are the data controller of that information. We process it only on your instructions and as needed to operate the product for you, and we do not use it for our own marketing or analytics purposes.</>,
         ]} />
       </LegalSubSection>
-      <LegalSubSection title="13.2 Sub-Processors Used by Our SaaS Products">
-        <p>Depending on which features you enable, data passing through a SaaS product may also be processed by:</p>
+      <LegalSubSection title="13.3 Sub-Processors Used by Our Subscription Software">
+        <p>Depending on which features you enable, data passing through TeeFlow or future subscription software may also be processed by:</p>
         <LegalList items={[
           "Our database, application, and frontend hosting providers, who store and run the product on our behalf.",
           <><Em>Resend,</Em> for sending transactional emails such as receipts and invoices, where you have not connected your own email provider.</>,
@@ -222,20 +271,41 @@ const PrivacyPolicy = () => (
           that provider; we relay messages through it on your instructions but do not control that relationship.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="13.3 Your Responsibilities as a Controller">
+      <LegalSubSection title="13.4 Your Responsibilities as a Controller">
         <p>
-          If you are a data controller under this section, you are responsible for having a lawful basis to collect
+          If you are a data controller under Section 13.2, you are responsible for having a lawful basis to collect
           and store your own customers' data, for responding to their data protection requests, and for your own
           compliance with the Kenya Data Protection Act 2019 or any other law that applies to your business. We
           support you in meeting these obligations - for example, by letting you export or delete records - but we
           are not responsible for your underlying lawful basis for processing.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="13.4 Deleting Your Data">
+      <LegalSubSection title="13.5 Deleting Your TeeFlow Data">
         <p>
-          If you close or cancel a SaaS subscription, your account data and the data you stored about your own
-          customers is deleted or anonymized within <Em>30 days</Em>, except where we are required to retain
-          financial or billing records for longer under applicable tax law (see Section 8).
+          If you close or cancel a TeeFlow or other subscription-software account, your account data and the data
+          you stored about your own customers is deleted or anonymized within <Em>30 days</Em>, except where we are
+          required to retain financial or billing records for longer under applicable tax law (see Section 8).
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="13.6 Open-Source Software We Publish">
+        <p>
+          TeeDesk, CyberGuard AI and IoT Custodian are source code we publish on GitHub under an open-source
+          licence (MIT or Apache 2.0, as stated in each project's repository), for anyone to download and run on
+          infrastructure of their own choosing.
+        </p>
+        <p>
+          We do not operate a hosted version of this software for you and do not receive, store or process any data
+          from your own deployment of it. If you self-host one of these projects, you are the sole data controller
+          for any personal data it processes, and this Privacy Policy does not apply to that data; refer instead to
+          that project's own documentation and licence.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="13.7 Products in Development">
+        <p>
+          TeeFleet is a fleet and transport management product we are building but have not yet launched. If you
+          register interest or join a waitlist for it, we use your contact details only to notify you about its
+          availability, under the general terms of this policy. We will add product-specific detail to this policy,
+          as we did for TeeFlow, before TeeFleet begins processing any other personal data.
         </p>
       </LegalSubSection>
     </LegalSection>

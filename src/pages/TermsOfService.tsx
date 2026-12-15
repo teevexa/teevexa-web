@@ -20,7 +20,7 @@ const SECTIONS = [
   { id: "governing-law", label: "14. Governing Law & Disputes" },
   { id: "force-majeure", label: "15. Force Majeure" },
   { id: "general", label: "16. General Provisions" },
-  { id: "saas-products", label: "17. SaaS Subscription Products (e.g. TeeFlow)" },
+  { id: "saas-products", label: "17. Our Own Products" },
   { id: "contact", label: "18. Contact Information" },
 ];
 
@@ -62,6 +62,12 @@ const TermsOfService = () => (
       </p>
       <p>
         We reserve the right to modify, suspend, or discontinue any aspect of our Services at any time with reasonable notice. We will not be liable to you or any third party for any such modification, suspension, or discontinuation.
+      </p>
+      <p>
+        Separately from SOW-based consulting engagements, TEEVEXA also builds, publishes and operates its own
+        branded products: Teevexa Trace, Teevexa Field, TeeFlow, open-source projects such as TeeDesk, CyberGuard AI
+        and IoT Custodian, and products still in development such as TeeFleet. Section 17 sets out the specific
+        terms that apply to those products, instead of or in addition to the SOW-based terms elsewhere in these Terms.
       </p>
     </LegalSection>
 
@@ -272,21 +278,29 @@ const TermsOfService = () => (
       ]} />
     </LegalSection>
 
-    <LegalSection id="saas-products" number="17" title="SaaS Subscription Products (e.g. TeeFlow)">
+    <LegalSection id="saas-products" number="17" title="Our Own Products">
       <p>
         Sections 1-16 above are written primarily around our consulting engagements, each governed by an SOW. This
-        section applies instead, or in addition, when you sign up directly for one of our self-serve software
-        products - such as <Em>TeeFlow</Em> - without a Statement of Work.
+        section applies instead, or in addition, when you use one of our own branded products directly, without a
+        Statement of Work.
       </p>
-      <LegalSubSection title="17.1 Subscription & Billing">
+      <LegalSubSection title="17.1 Teevexa Trace & Teevexa Field">
         <LegalList items={[
-          "Fees for a SaaS product are the price shown on that product's pricing page at the time you subscribe, billed in advance on a recurring basis (e.g. monthly) until you cancel.",
+          "Teevexa Trace and Teevexa Field are free to download and use today. We may introduce a paid tier in future, with reasonable advance notice before any existing feature starts requiring payment.",
+          "Your use of either app is also subject to the Google Play Terms of Service and, where applicable, the Apple Media Services Terms and Conditions, in addition to these Terms.",
+          "Blockchain anchoring is a best-effort feature: it may be temporarily unavailable, delayed, or disabled without affecting your ability to use the rest of the app, and we do not guarantee any particular confirmation time on the Polygon network.",
+          "You can delete your account at any time from within the app's Settings or by emailing us; see teevexa.com/account/delete for exactly what is deleted and what is retained.",
+        ]} />
+      </LegalSubSection>
+      <LegalSubSection title="17.2 Subscription & Billing (TeeFlow and Future Subscription Software)">
+        <LegalList items={[
+          "Fees for a subscription product are the price shown on that product's pricing page at the time you subscribe, billed in advance on a recurring basis (e.g. monthly) until you cancel.",
           "Your subscription renews automatically each billing period using your chosen payment method unless you cancel before the renewal date.",
           "Fees already charged for a billing period are non-refundable, including if you cancel partway through that period; you may continue using the product until the end of the period you have paid for.",
           <>We may change subscription pricing with at least <Em>30 days'</Em> notice; continued use after a price change takes effect constitutes acceptance of the new price.</>,
         ]} />
       </LegalSubSection>
-      <LegalSubSection title="17.2 Your Data, Your Responsibility">
+      <LegalSubSection title="17.3 Your Data, Your Responsibility">
         <p>
           You remain the owner and data controller of your business data, and of your own customers' data, that you
           enter into the product. We process it on your behalf as described in our Privacy Policy, solely to provide
@@ -295,7 +309,7 @@ const TermsOfService = () => (
           eTIMS), and for your own business's compliance with any law that applies to it.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="17.3 Third-Party Integrations You Connect">
+      <LegalSubSection title="17.4 Third-Party Integrations You Connect">
         <p>
           Some features let you connect your own accounts with third-party providers - for example M-Pesa (via
           Safaricom's Daraja API), Pesapal, your own email or SMTP provider, or SMS/WhatsApp gateways. Those
@@ -303,18 +317,33 @@ const TermsOfService = () => (
           We are not liable for their availability, accuracy, or performance.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="17.4 Suspension for Non-Payment">
+      <LegalSubSection title="17.5 Suspension for Non-Payment">
         <p>
           If a subscription payment fails and remains unresolved for more than <Em>14 days</Em>, we may suspend your
           access to the product until payment is made, without this constituting termination of your account. Your
           data is retained during a suspension and is not deleted solely because of a missed payment.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="17.5 Cancellation & Data Export">
+      <LegalSubSection title="17.6 Cancellation & Data Export">
         <p>
           You may cancel your subscription at any time from within the product or by contacting us. You can export
-          your data before cancelling; once cancelled, your data is handled as described in Section 13.4 of our
+          your data before cancelling; once cancelled, your data is handled as described in Section 13.5 of our
           Privacy Policy.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="17.7 Open-Source Software We Publish">
+        <p>
+          TeeDesk, CyberGuard AI and IoT Custodian are published under their own open-source licence (see each
+          project's repository for the exact licence and its terms). We provide this software <Em>"AS IS"</Em> with
+          no warranty, support obligation, or service-level commitment beyond what that licence states. If you
+          deploy and operate it yourself, you are solely responsible for your own deployment, its compliance with
+          applicable law, and any data it processes.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="17.8 Products in Development">
+        <p>
+          TeeFleet is not yet available. Registering interest or joining a waitlist for it does not create a
+          subscription or any service obligation on our part; we will publish specific terms for it before launch.
         </p>
       </LegalSubSection>
     </LegalSection>
