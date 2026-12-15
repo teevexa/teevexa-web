@@ -281,7 +281,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/products/teeflow": {
     title: "TeeFlow | Integrated Business Management Platform",
     description:
-      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail, wholesale and distribution SMEs in Kenya. Live today, KES 4,000/month.",
+      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail, wholesale and distribution SMEs in Kenya. Free 7-day trial, then KES 4,000/month.",
     crumb: "TeeFlow",
     changefreq: "weekly",
     priority: 0.7,

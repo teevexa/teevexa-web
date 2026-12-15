@@ -11,6 +11,7 @@ import { teeflowFaqs as faqs } from "@/content/faqs";
 const WHATSAPP_MESSAGE = encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.");
 const WHATSAPP_LINK = `https://wa.me/254783797132?text=${WHATSAPP_MESSAGE}`;
 const CALL_LINK = "tel:+254783797132";
+const SIGNUP_LINK = "https://teeflow.teevexa.com/signup";
 
 const challenges = [
   { title: "Three systems that disagree", desc: "A spreadsheet for customers, a till for sales, a notebook (or nothing) for stock. Each gap is a place for money or inventory to quietly go missing." },
@@ -52,16 +53,17 @@ const TeeFlow = () => {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" className="px-8" asChild>
+            <a href={SIGNUP_LINK}>Start your free trial <ArrowRight className="ml-2" size={16} /></a>
+          </Button>
+          <Button size="lg" variant="outline" className="px-8" asChild>
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="mr-2" size={18} /> Chat on WhatsApp
             </a>
           </Button>
-          <Button size="lg" variant="outline" className="px-8" asChild>
-            <a href={CALL_LINK}>
-              <Phone className="mr-2" size={18} /> Call +254 783 797 132
-            </a>
-          </Button>
         </div>
+        <p className="mt-4 text-xs text-muted-foreground">
+          7 days free, then KES 4,000/month. Prefer to talk first? <a href={CALL_LINK} className="text-primary hover:underline">Call +254 783 797 132</a>.
+        </p>
       </div>
     </section>
 
@@ -134,12 +136,15 @@ const TeeFlow = () => {
             ))}
           </ul>
           <Button size="lg" className="w-full" asChild>
+            <a href={SIGNUP_LINK}>Start your free trial <ArrowRight className="ml-2" size={16} /></a>
+          </Button>
+          <Button size="lg" variant="outline" className="w-full mt-3" asChild>
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="mr-2" size={18} /> Chat on WhatsApp
             </a>
           </Button>
           <p className="text-xs text-muted-foreground mt-4">
-            This is the real starting price, not a placeholder.
+            7 days free. This is the real starting price after that, not a placeholder.
           </p>
         </div>
       </div>
@@ -187,12 +192,15 @@ const TeeFlow = () => {
         <SectionHeading label="Get started" title="Want to run your business on TeeFlow?" description="We're onboarding retail, wholesale and distribution businesses onto TeeFlow today. If this problem sounds familiar, let's talk about getting your business set up." />
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" asChild>
+            <a href={SIGNUP_LINK}>Start your free trial <ArrowRight className="ml-2" size={16} /></a>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-              Chat on WhatsApp <ArrowRight className="ml-2" size={16} />
+              <MessageCircle className="mr-2" size={18} /> Chat on WhatsApp
             </a>
           </Button>
-          <Button size="lg" variant="outline" asChild><Link to="/">Back to Teevexa</Link></Button>
         </div>
+        <Link to="/" className="mt-6 inline-block text-sm text-muted-foreground hover:text-primary hover:underline">Back to Teevexa</Link>
       </div>
     </section>
   </>
