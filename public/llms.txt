@@ -22,6 +22,10 @@ Teevexa Ltd is a Kenya-registered, AI-native product engineering company founded
 - [Public batch verification](https://www.teevexa.com/verify): Account-less lookup of a product's supply chain history by batch ID.
 - [Teevexa Trace API docs](https://www.teevexa.com/api-docs): REST API for programmatic batch verification.
 
+## SaaS products
+
+- [TeeFlow](https://www.teevexa.com/products/teeflow): Connected business management platform (CRM, POS & Sales, Inventory, Finance, Procurement, Multi-branch, M-Pesa/card payments, Field service) for retail, wholesale and distribution SMEs in Kenya. Live today, KES 4,000/month for one branch, no setup fee. Sign up at https://teeflow.teevexa.com/signup.
+
 ## Open source
 
 - [TeeDesk](https://www.teevexa.com/teedesk): Open-source AI customer support platform. Self-hosted, local LLMs via Ollama, no paid AI APIs. Source: https://github.com/teevexa/teedesk

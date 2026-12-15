@@ -119,6 +119,21 @@ export const androidAppLd = (name: string, description: string, path: string, pl
   publisher: { "@id": ORG_ID },
 });
 
+export const webAppLd = (p: {
+  name: string; description: string; path: string; appUrl: string; price: string; priceCurrency: string; featureList: string[];
+}): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: p.name,
+  description: p.description,
+  url: absoluteUrl(p.path),
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  featureList: p.featureList,
+  offers: { "@type": "Offer", price: p.price, priceCurrency: p.priceCurrency, url: p.appUrl },
+  publisher: { "@id": ORG_ID },
+});
+
 export const openSourceLd = (name: string, description: string, path: string, repo: string, programmingLanguage: string, license?: string): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",

@@ -3,8 +3,10 @@ import {
   ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, HelpCircle, MessageCircle, Phone, ShoppingCart, Truck, Users, Wallet, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
+import { teeflowFaqs as faqs } from "@/content/faqs";
 
 const WHATSAPP_MESSAGE = encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.");
 const WHATSAPP_LINK = `https://wa.me/254783797132?text=${WHATSAPP_MESSAGE}`;
@@ -184,6 +186,20 @@ const TeeFlow = () => {
     </section>
 
     <section className="section-card py-16">
+      <div className="container mx-auto">
+        <SectionHeading label="FAQ" title="Questions we hear a lot" />
+        <Accordion type="single" collapsible className="mt-10 max-w-2xl mx-auto bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
+          {faqs.map((f, i) => (
+            <AccordionItem key={f.q} value={`f-${i}`} className="border-0 px-6">
+              <AccordionTrigger className="text-sm font-semibold text-left hover:no-underline hover:text-primary py-5 gap-4">{f.q}</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-5">{f.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
+
+    <section className="py-16">
       <div className="container mx-auto text-center">
         <SectionHeading label="Get started" title="Want to run your business on TeeFlow?" description="We're onboarding retail, wholesale and distribution businesses onto TeeFlow today. If this problem sounds familiar, let's talk about getting your business set up." />
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

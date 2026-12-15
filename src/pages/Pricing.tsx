@@ -1,11 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Globe, HelpCircle, Shield, Zap } from "lucide-react";
+import { ArrowRight, Check, Globe, HelpCircle, MessageCircle, Shield, ShoppingCart, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
 import PlayStoreButton from "@/components/PlayStoreButton";
 import { FIELD_PLAY_URL, TRACE_PLAY_URL } from "@/lib/links";
+
+const TEEFLOW_WHATSAPP_LINK = `https://wa.me/254783797132?text=${encodeURIComponent("Hi, I'd like to learn more about TeeFlow for my business.")}`;
+
+const teeflowIncludes = [
+  "One branch, unlimited staff accounts",
+  "CRM, POS & Sales, Inventory and Finance included",
+  "M-Pesa and card payment collection, via your own Daraja or Pesapal credentials",
+  "No setup fee",
+];
 
 const freeIncludes = [
   "Teevexa Trace and Teevexa Field, both on Google Play",
@@ -57,10 +66,10 @@ export default function Pricing() {
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">Pricing</span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight">
-            Free while we <span className="gradient-text">launch</span>
+            Three products, <span className="gradient-text">three real prices</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Teevexa Trace and Teevexa Field cost nothing to use today. Download the apps and start tracing your supply chain.
+            TeeFlow runs on a flat monthly price. Teevexa Trace and Teevexa Field cost nothing to use today, while we launch.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
@@ -71,7 +80,24 @@ export default function Pricing() {
       </section>
 
       <section className="py-16 section-card">
-        <div className="container mx-auto grid md:grid-cols-2 gap-6">
+        <div className="container mx-auto grid md:grid-cols-3 gap-6">
+          <div className="bg-card border border-border shadow-sm rounded-lg p-8 flex flex-col">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4"><ShoppingCart className="text-primary" size={18} /></div>
+            <h2 className="font-display font-bold text-2xl">TeeFlow</h2>
+            <p className="font-display font-bold text-3xl mt-2 mb-1">KES 4,000<span className="text-sm font-medium text-muted-foreground">/month</span></p>
+            <p className="text-sm text-muted-foreground mb-6">For one retail, wholesale or distribution business, one branch.</p>
+            <ul className="space-y-3 mb-8 flex-1">
+              {teeflowIncludes.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm"><Check size={15} className="text-primary mt-0.5 shrink-0" />{f}</li>
+              ))}
+            </ul>
+            <div className="flex flex-col gap-2">
+              <Button asChild>
+                <a href={TEEFLOW_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2" size={14} /> Chat on WhatsApp</a>
+              </Button>
+              <Button variant="outline" asChild><Link to="/products/teeflow">Learn more <ArrowRight size={14} className="ml-1.5" /></Link></Button>
+            </div>
+          </div>
           <div className="bg-card border border-border shadow-sm rounded-lg border border-primary/40 p-8 shadow-lg shadow-primary/10 relative">
             <span className="absolute -top-3 left-6 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30">Available now</span>
             <h2 className="font-display font-bold text-2xl">Free during launch</h2>

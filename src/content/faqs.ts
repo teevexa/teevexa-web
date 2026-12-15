@@ -11,6 +11,16 @@ export const prototypeFaqs: Faq[] = [
   { q: "What if I need more than the sprint covers?", a: "Larger scopes (many custom features, native mobile apps or enterprise systems) are quoted as custom builds. We'll tell you in your quote which path fits." },
 ];
 
+export const teeflowFaqs: Faq[] = [
+  { q: "What is TeeFlow?", a: "TeeFlow is a connected business management platform for retail, wholesale and distribution businesses. It puts CRM, point-of-sale and sales, inventory, finance, procurement and field service on one shared set of records, instead of a spreadsheet, a till and a stock count that all disagree with each other." },
+  { q: "How much does TeeFlow cost?", a: "KES 4,000 per month for one branch, with unlimited staff accounts. That price includes CRM, POS & Sales, Inventory and Finance, and there's no setup fee. Multi-branch pricing is still being finalised, so get in touch if you run more than one location." },
+  { q: "Does TeeFlow support M-Pesa and card payments?", a: "Yes. TeeFlow collects M-Pesa payments via Safaricom's Daraja API and card or mobile money payments via Pesapal, using the business's own merchant credentials, not a shared or marked-up gateway." },
+  { q: "Is TeeFlow available outside Kenya?", a: "TeeFlow is built and priced for the Kenyan market today, with KES pricing and native M-Pesa support. If you're outside Kenya and interested, talk to us: we can tell you honestly whether it's a fit yet." },
+  { q: "Is there a contract or lock-in?", a: "No setup fee and no long lock-in contract. TeeFlow is billed monthly." },
+  { q: "How is TeeFlow different from Odoo or other business software?", a: "We looked directly at Odoo (whose M-Pesa POS support requires a paid third-party add-on, not a native feature), Vendly and WhatsApp-first CRM tools before building TeeFlow. The difference is a single connected platform with native Kenyan payment rails, built after real discovery interviews with wholesale and distribution businesses, not a generic template." },
+  { q: "How do I get started with TeeFlow?", a: "Chat with us on WhatsApp or call +254 783 797 132. Our sales team is actively onboarding retail, wholesale and distribution businesses today." },
+];
+
 export const contactFaqGroups: { group: string; items: Faq[] }[] = [
   {
     group: "Working with us",

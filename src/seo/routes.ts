@@ -2,10 +2,10 @@
 // Used by: the <SEO route="..."/> component, the sitemap generator and the build-time prerender.
 // Keep titles <= 60 characters and descriptions between 110 and 160 (enforced by src/test/seo.test.ts).
 
-import { prototypeFaqs, contactFaqGroups } from "../content/faqs";
+import { prototypeFaqs, contactFaqGroups, teeflowFaqs } from "../content/faqs";
 import {
   CYBERGUARD_REPO, FIELD_PLAY_URL, IOT_CUSTODIAN_REPO, TEEDESK_REPO, TRACE_PLAY_URL,
-  androidAppLd, faqLd, openSourceLd, serviceLd, webPageLd, type JsonLd,
+  androidAppLd, faqLd, openSourceLd, serviceLd, webAppLd, webPageLd, type JsonLd,
 } from "./site";
 
 export interface PageMeta {
@@ -20,6 +20,7 @@ export interface PageMeta {
 }
 
 const contactFaqs = contactFaqGroups.flatMap((g) => g.items);
+const TEEFLOW_APP_URL = "https://teeflow.teevexa.com/signup";
 
 export const PAGES: Record<string, PageMeta> = {
   "/": {
@@ -216,9 +217,9 @@ export const PAGES: Record<string, PageMeta> = {
     jsonLd: [androidAppLd("Teevexa Field", "Offline-first app for supply chain field agents.", "/teevexa-field", FIELD_PLAY_URL)],
   },
   "/pricing": {
-    title: "Teevexa Trace & Field Pricing | Free While We Launch",
+    title: "Teevexa Pricing: TeeFlow, Trace & Field",
     description:
-      "Teevexa Trace and Teevexa Field are free to use while we launch. Download on Google Play, or talk to us about API, white-label and enterprise needs.",
+      "TeeFlow (KES 4,000/month), Teevexa Trace and Teevexa Field (free while we launch) pricing, plus enterprise, API and white-label options.",
     crumb: "Pricing",
     changefreq: "monthly",
     priority: 0.6,
@@ -280,10 +281,22 @@ export const PAGES: Record<string, PageMeta> = {
   "/products/teeflow": {
     title: "TeeFlow | Integrated Business Management Platform",
     description:
-      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail, wholesale and distribution SMEs. Live today, KES 4,000/month.",
+      "TeeFlow connects CRM, sales, inventory and finance in one platform for retail, wholesale and distribution SMEs in Kenya. Live today, KES 4,000/month.",
     crumb: "TeeFlow",
-    changefreq: "monthly",
-    priority: 0.5,
+    changefreq: "weekly",
+    priority: 0.7,
+    jsonLd: [
+      webAppLd({
+        name: "TeeFlow",
+        description: "Connected CRM, point-of-sale and sales, inventory, finance, procurement and field service platform for retail, wholesale and distribution businesses in Kenya.",
+        path: "/products/teeflow",
+        appUrl: TEEFLOW_APP_URL,
+        price: "4000",
+        priceCurrency: "KES",
+        featureList: ["CRM", "POS & Sales", "Inventory", "Finance", "Procurement", "Multi-branch", "Online payments (M-Pesa & card)", "Field service"],
+      }),
+      faqLd(teeflowFaqs),
+    ],
   },
 
   // ── Commercial products in development ──
