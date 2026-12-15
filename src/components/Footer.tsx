@@ -43,7 +43,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "TeeFlow", to: "/products/teeflow" },
       { label: "TeeFleet", to: "/products/teefleet" },
       { label: "Verify a Batch", to: "/verify" },
-      { label: "Pricing", to: "/pricing" },
       { label: "API Docs", to: "/api-docs" },
     ],
   },

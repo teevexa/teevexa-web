@@ -3,7 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/teevexa-desk", "destination": "/teedesk", "permanent": true },
-    { "source": "/teevexa-base", "destination": "/", "permanent": true }
+    { "source": "/teevexa-base", "destination": "/", "permanent": true },
+    { "source": "/pricing", "destination": "/products", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }

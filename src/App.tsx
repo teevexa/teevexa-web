@@ -45,7 +45,6 @@ const TeevexaField = lazy(() => import("@/pages/TeevexaField"));
 const AccountDeletion = lazy(() => import("@/pages/AccountDeletion"));
 const TraceBatch = lazy(() => import("@/pages/TraceBatch"));
 const VerifyBatch = lazy(() => import("@/pages/VerifyBatch"));
-const Pricing = lazy(() => import("@/pages/Pricing"));
 const ApiDocs = lazy(() => import("@/pages/ApiDocs"));
 
 // Portal and admin are only needed after sign-in: load them on demand to keep the public bundle small.
@@ -143,7 +142,6 @@ const App = () => (
             <Route path="/teevexa-desk" element={<Navigate to="/teedesk" replace />} />
             <Route path="/teevexa-base" element={<Navigate to="/" replace />} />
             <Route path="/teevexa-field" element={<TeevexaField />} />
-            <Route path="/pricing" element={<Pricing />} />
             <Route path="/api-docs" element={<ApiDocs />} />
             <Route path="/start-project" element={<StartProject />} />
             <Route path="/book-consultation" element={<BookConsultation />} />

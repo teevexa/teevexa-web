@@ -216,14 +216,6 @@ export const PAGES: Record<string, PageMeta> = {
     priority: 0.7,
     jsonLd: [androidAppLd("Teevexa Field", "Offline-first app for supply chain field agents.", "/teevexa-field", FIELD_PLAY_URL)],
   },
-  "/pricing": {
-    title: "Teevexa Pricing: TeeFlow, Trace & Field",
-    description:
-      "TeeFlow (KES 4,000/month), Teevexa Trace and Teevexa Field (free while we launch) pricing, plus enterprise, API and white-label options.",
-    crumb: "Pricing",
-    changefreq: "monthly",
-    priority: 0.6,
-  },
   "/verify": {
     title: "Verify a Product Batch | Teevexa Trace",
     description:

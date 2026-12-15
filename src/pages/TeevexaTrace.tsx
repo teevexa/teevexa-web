@@ -27,6 +27,13 @@ const useCases = [
   { icon: Smartphone, title: "Consumer Trust", desc: "Let your customers scan and verify product authenticity." },
 ];
 
+const freeIncludes = [
+  "Batch tracking, QR verification pages and the real-time dashboard",
+  "Offline-first field logging with GPS and photo evidence, via Teevexa Field",
+  "Certificates and compliance reports",
+  "Public batch verification for your buyers",
+];
+
 
 const TeevexaTrace = () => {
   return (
@@ -235,19 +242,24 @@ const TeevexaTrace = () => {
 
       {/* Free while we launch */}
       <section className="py-10">
-        <div className="container mx-auto text-center">
+        <div className="container mx-auto">
           <SectionHeading
             label="Pricing"
             title="Free While We Launch"
-            description="Teevexa Trace and Teevexa Field are free to use today. Download them and start tracing: no credit card, no trial clock."
+            description="Teevexa Trace and Teevexa Field are free to use today, no credit card and no trial clock. We'll introduce paid plans once the products are established, with advance notice and no data loss for existing users."
           />
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
-            <Button variant="outline" size="lg" className="text-base px-8" asChild>
-              <Link to="/pricing">Pricing details <ArrowRight className="ml-2" size={18} /></Link>
-            </Button>
+          <div className="mt-8 max-w-2xl mx-auto grid sm:grid-cols-2 gap-3">
+            {freeIncludes.map((item) => (
+              <div key={item} className="flex items-start gap-3 bg-card border border-border shadow-sm rounded-lg p-4">
+                <CheckCheck size={15} className="text-primary mt-0.5 shrink-0" />
+                <span className="text-sm text-muted-foreground leading-relaxed">{item}</span>
+              </div>
+            ))}
           </div>
-          <p className="mt-5 text-xs text-muted-foreground">Need an API, white-label or on-premise setup? <Link to="/contact" className="text-primary hover:underline">Talk to us</Link>.</p>
+          <div className="mt-8 text-center">
+            <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
+            <p className="mt-5 text-xs text-muted-foreground">Need an API, white-label or on-premise setup? <Link to="/contact" className="text-primary hover:underline">Talk to us</Link>.</p>
+          </div>
         </div>
       </section>
 

@@ -313,6 +313,7 @@ const TeevexaField = () => (
             </div>
           ))}
         </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">Need an API, white-label or on-premise setup? <Link to="/contact" className="text-primary hover:underline">Talk to us</Link>.</p>
       </div>
     </section>
 

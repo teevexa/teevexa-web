@@ -270,12 +270,9 @@ export default function ApiDocs() {
             title="Ready to Integrate?"
             description="Contact our team to get an API key and discuss your integration."
           />
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-8 flex items-center justify-center">
             <Button size="lg" className="text-base px-8" asChild>
-              <a href="/pricing">Get API Access</a>
-            </Button>
-            <Button variant="outline" size="lg" className="text-base px-8" asChild>
-              <a href="/contact">Contact Enterprise Sales</a>
+              <a href="/contact">Get API Access</a>
             </Button>
           </div>
         </div>
