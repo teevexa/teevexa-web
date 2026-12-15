@@ -45,7 +45,7 @@ const TeevexaTrace = () => {
             <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Blockchain-powered traceability platform bringing transparency, trust, and compliance to supply chains across Africa and beyond.
             </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
               <Button variant="outline" size="lg" className="text-base px-8" asChild>
                 <a href="#features">Explore Features</a>
@@ -65,10 +65,10 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Problem Statement */}
-      <section className="section-teal py-16">
+      <section className="section-teal py-10">
         <div className="container mx-auto text-center">
           <SectionHeading label="The Problem" title="Supply Chains Lack Transparency" />
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
             {[
               { stat: "$467B", label: "in counterfeit goods traded globally each year", source: "OECD/EUIPO, 2021" },
               { stat: "~60%", label: "of consumers won't buy from a brand whose origin claims they don't trust", source: "Oritain, 2026" },
@@ -85,10 +85,10 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-16 section-card">
+      <section id="features" className="py-10 section-card">
         <div className="container mx-auto">
           <SectionHeading label="Features" title="Everything You Need for Full Traceability" description="Built for enterprises and smallholders alike." />
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f) => (
               <div key={f.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
                 <f.icon className="text-primary mb-4 group-hover:scale-110 transition-transform" size={32} />
@@ -101,10 +101,10 @@ const TeevexaTrace = () => {
       </section>
 
       {/* How It Works */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto">
           <SectionHeading label="How It Works" title="Simple. Powerful. Transparent." />
-          <div className="mt-10 space-y-8">
+          <div className="mt-8 space-y-8">
             {[
               { step: "01", title: "Register Your Products", desc: "Onboard your supply chain data: farms, facilities, processes, and certifications." },
               { step: "02", title: "Track Every Step", desc: "Each handoff, transformation, and movement is recorded on the blockchain." },
@@ -124,10 +124,10 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Use Cases */}
-      <section className="py-16 section-card">
+      <section className="py-10 section-card">
         <div className="container mx-auto">
           <SectionHeading label="Use Cases" title="Built for Multiple Industries" />
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {useCases.map((u) => (
               <div key={u.title} className="bg-card border border-border shadow-sm rounded-lg p-6 text-center group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
                 <u.icon className="mx-auto text-primary mb-3 group-hover:scale-110 transition-transform" size={32} />
@@ -140,10 +140,10 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Tech Stack */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto text-center">
           <SectionHeading label="Technology" title="Enterprise-Grade Infrastructure" />
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { icon: Shield, label: "Blockchain" },
               { icon: Zap, label: "IoT Sensors" },
@@ -160,14 +160,14 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Why Blockchain */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto">
           <SectionHeading
             label="The Technology"
             title="Why Blockchain?"
             description="Not every problem needs a blockchain, but supply chain trust is exactly the problem it was built to solve."
           />
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
             {[
               { icon: Database, title: "Immutable Ledger", desc: "Once a record is written, it cannot be altered or deleted, by anyone, including us. Every handoff, test result, and certification is permanent." },
               { icon: Workflow, title: "Decentralised Verification", desc: "No single party controls the truth. Farmers, exporters, regulators, and consumers all read from the same tamper-proof source." },
@@ -184,14 +184,14 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Competitive Differentiation */}
-      <section className="py-16 section-card">
+      <section className="py-10 section-card">
         <div className="container mx-auto">
           <SectionHeading
             label="Why Teevexa Trace"
             title="Built for Africa, Ready for the World"
             description="Most traceability platforms are designed for Western markets and bolt on Africa as an afterthought. We started in Africa."
           />
-          <div className="mt-12 overflow-auto">
+          <div className="mt-8 overflow-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
@@ -234,7 +234,7 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Free while we launch */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto text-center">
           <SectionHeading
             label="Pricing"
@@ -252,7 +252,7 @@ const TeevexaTrace = () => {
       </section>
 
       {/* Developer & Verify tools */}
-      <section className="section-card py-16">
+      <section className="section-card py-10">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-card border border-border shadow-sm rounded-lg p-7 hover:border-primary/40 transition-colors">
@@ -284,7 +284,7 @@ const TeevexaTrace = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-navy py-16">
+      <section className="section-navy py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-display font-bold">
             Start Tracing <span className="gradient-text">Today</span>

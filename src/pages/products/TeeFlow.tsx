@@ -67,10 +67,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading label="The problem" title="What TeeFlow is actually solving" description="Grounded in real Kenyan market research, not an assumption." />
-        <div className="mt-10 grid sm:grid-cols-3 gap-6">
+        <div className="mt-8 grid sm:grid-cols-3 gap-6">
           {challenges.map((c) => (
             <div key={c.title} className="bg-card border border-border shadow-sm rounded-lg p-6 hover:border-primary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
               <h3 className="font-display font-semibold mb-2">{c.title}</h3>
@@ -81,7 +81,7 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto grid lg:grid-cols-2 gap-10">
         <div className="bg-card border border-border rounded-lg p-8">
           <h2 className="font-display font-semibold text-lg mb-3">Who it's for</h2>
@@ -104,10 +104,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built, tested and running in production, not a roadmap item." />
-        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {modules.map((m) => (
             <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center"><m.icon className="text-primary" size={18} /></div>
@@ -118,10 +118,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading label="Pricing" title="One flat price to start" description="A single number for a single branch, not a maze of tiers. Multi-branch pricing is still being worked out." />
-        <div className="mt-10 max-w-md mx-auto bg-card border border-border shadow-sm rounded-lg p-8 text-center hover:border-primary/40 hover:shadow-md transition-all duration-300">
+        <div className="mt-8 max-w-md mx-auto bg-card border border-border shadow-sm rounded-lg p-8 text-center hover:border-primary/40 hover:shadow-md transition-all duration-300">
           <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Single branch</p>
           <p className="font-display font-bold text-5xl mb-1">
             KES 4,000<span className="text-lg font-medium text-muted-foreground">/month</span>
@@ -150,7 +150,7 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto">
         <div className="bg-card border border-border rounded-lg p-8 md:p-10 max-w-3xl mx-auto flex items-start gap-5">
           <FlaskConical className="text-primary shrink-0 mt-1" size={28} />
@@ -173,10 +173,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading label="FAQ" title="Questions we hear a lot" />
-        <Accordion type="single" collapsible className="mt-10 max-w-2xl mx-auto bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
+        <Accordion type="single" collapsible className="mt-8 max-w-2xl mx-auto bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`f-${i}`} className="border-0 px-6">
               <AccordionTrigger className="text-sm font-semibold text-left hover:no-underline hover:text-primary py-5 gap-4">{f.q}</AccordionTrigger>
@@ -187,10 +187,10 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto text-center">
         <SectionHeading label="Get started" title="Want to run your business on TeeFlow?" description="We're onboarding retail, wholesale and distribution businesses onto TeeFlow today. If this problem sounds familiar, let's talk about getting your business set up." />
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" asChild>
             <a href={SIGNUP_LINK}>Start your free trial <ArrowRight className="ml-2" size={16} /></a>
           </Button>

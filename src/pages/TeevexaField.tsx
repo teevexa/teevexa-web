@@ -130,7 +130,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Ecosystem callout ── */}
-    <section className="section-teal py-16">
+    <section className="section-teal py-10">
       <div className="container mx-auto">
         <div className="bg-card border border-border shadow-sm rounded-lg p-8 md:p-10">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
@@ -154,14 +154,14 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Offline-first emphasis ── */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Built for Africa"
           title="Works Everywhere. Even Where There's No Signal."
           description="Most supply chain apps assume reliable internet. African supply chains don't have that luxury."
         />
-        <div className="mt-12 grid md:grid-cols-2 gap-6">
+        <div className="mt-8 grid md:grid-cols-2 gap-6">
           <div className="bg-card border border-border shadow-sm rounded-lg p-8 border-2 border-destructive/20 hover:border-destructive/40 transition-all">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-lg bg-destructive/10 flex items-center justify-center">
@@ -207,14 +207,14 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Features ── */}
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Features"
           title="Everything a Field Agent Needs"
           description="Scan, log, generate, and verify, all in one app, all without needing to be online."
         />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {features.map((f) => (
             <div key={f.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
@@ -229,14 +229,14 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Supply chain workflow ── */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="The Field Workflow"
           title="Every Actor. Every Handoff. Recorded."
           description="Teevexa Field gives every player in your supply chain a structured way to record their step, and prove they did it."
         />
-        <div className="mt-12 relative">
+        <div className="mt-8 relative">
           <div className="absolute left-6 top-8 bottom-8 w-px bg-border/60 hidden md:block" />
           <div className="space-y-5">
             {workflow.map((step, i) => (
@@ -265,14 +265,14 @@ const TeevexaField = () => (
     </section>
 
     {/* ── Platform compatibility ── */}
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto text-center">
         <SectionHeading
           label="Platforms"
           title="Built for Android, iOS to follow"
           description="Available now on Google Play. An iOS version is planned."
         />
-        <div className="mt-10 grid sm:grid-cols-3 gap-5">
+        <div className="mt-8 grid sm:grid-cols-3 gap-5">
           {[
             { icon: Smartphone, title: "iOS", desc: "Planned. Get in touch if you need iPhone support for your field team." },
             { icon: Smartphone, title: "Android", desc: "Available now on Google Play." },
@@ -291,14 +291,14 @@ const TeevexaField = () => (
     </section>
 
     {/* ── What's included with Trace ── */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Free to use"
           title="Free for Your Whole Field Team"
           description="Teevexa Field and Teevexa Trace are free while we launch, so your entire field team can get started today."
         />
-        <div className="mt-10 grid sm:grid-cols-2 gap-4">
+        <div className="mt-8 grid sm:grid-cols-2 gap-4">
           {[
             "Add your field agents at no cost during launch",
             "Real-time sync between Field app and Trace dashboard",
@@ -317,7 +317,7 @@ const TeevexaField = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-16">
+    <section className="section-navy py-10">
       <div className="container mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
           Put Traceability in Every <span className="gradient-text">Field Agent's Pocket</span>

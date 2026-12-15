@@ -135,7 +135,7 @@ const SupportTickets = () => {
         <PortalError onRetry={refetch} />
       ) : tickets.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <LifeBuoy className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No support tickets yet</p>
             <p className="text-sm text-muted-foreground mb-4">Open a ticket and our team will respond within 24 hours.</p>

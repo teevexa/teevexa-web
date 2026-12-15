@@ -179,7 +179,7 @@ const AdminProposals = () => {
         <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : proposals.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">No proposals yet</p>
             <p className="text-sm text-muted-foreground">Create your first proposal to send to a client.</p>

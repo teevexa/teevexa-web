@@ -94,7 +94,7 @@ const Products = () => (
     </section>
 
     {/* Live products */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Live Products</h2>
         <p className="text-muted-foreground text-sm mb-8">Real products, real users, available today.</p>
@@ -123,7 +123,7 @@ const Products = () => (
     </section>
 
     {/* Open source */}
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Open Source</h2>
         <p className="text-muted-foreground text-sm mb-8">Free to use, self-host and contribute to. Technology should move everyone forward.</p>
@@ -151,7 +151,7 @@ const Products = () => (
 
     {/* In development: deliberately narrow and centred, not stretched. A short,
         hand-picked lineup reads as focused, not sparse. */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <div className="text-center mb-10">
           <h2 className="font-display font-bold text-2xl mb-2">In Development</h2>
@@ -177,7 +177,7 @@ const Products = () => (
       </div>
     </section>
 
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto text-center">
         <h2 className="font-display font-bold text-2xl mb-2">Want something like this built for you?</h2>
         <p className="text-muted-foreground text-sm mb-6">Tell us about your project and get a tailored quote by email within 24 hours.</p>

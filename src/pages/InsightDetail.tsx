@@ -150,7 +150,7 @@ const InsightDetail = () => {
       )}
 
       {/* ── Article body ── */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto [&>*]:max-w-3xl [&>*]:mx-auto">
           <div
             className="prose prose-slate dark:prose-invert max-w-none leading-relaxed text-[15px] prose-a:text-primary"
@@ -158,7 +158,7 @@ const InsightDetail = () => {
           />
 
           {/* Tags + navigation */}
-          <div className="mt-14 pt-8 border-t border-border">
+          <div className="mt-8 pt-8 border-t border-border">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex flex-wrap gap-1.5">
                 {(post.tags || []).map((t) => (
@@ -174,7 +174,7 @@ const InsightDetail = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-teal py-16">
+      <section className="section-teal py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-display font-bold mb-3">
             Ready to Put This Into <span className="gradient-text">Practice?</span>

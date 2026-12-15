@@ -84,7 +84,7 @@ const Careers = () => {
       </section>
 
       {/* ── Stats ── */}
-      <section className="section-teal py-16">
+      <section className="section-teal py-10">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-3xl mx-auto text-center">
             {[
@@ -103,14 +103,14 @@ const Careers = () => {
       </section>
 
       {/* ── Benefits ── */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto">
           <SectionHeading
             label="Why Teevexa"
             title="A Place Where You'll Thrive"
             description="We invest in our people the same way we invest in our products: with intention and craft."
           />
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((b) => (
               <div
                 key={b.title}
@@ -128,14 +128,14 @@ const Careers = () => {
       </section>
 
       {/* ── Our Values ── */}
-      <section className="section-card py-16">
+      <section className="section-card py-10">
         <div className="container mx-auto">
           <SectionHeading
             label="Culture"
             title="We're Diverse by Design"
             description="50%+ of our team are women. Multiple nationalities and backgrounds in every room. We build inclusive tech by being inclusive ourselves."
           />
-          <div className="mt-12 grid sm:grid-cols-3 gap-6 text-center">
+          <div className="mt-8 grid sm:grid-cols-3 gap-6 text-center">
             {[
               { icon: Users,  title: "Collaborative",  desc: "Cross-functional teams where every voice counts." },
               { icon: Zap,    title: "Ambitious",       desc: "We tackle problems that most companies avoid." },
@@ -154,7 +154,7 @@ const Careers = () => {
       </section>
 
       {/* ── Open Positions ── */}
-      <section id="positions" className="py-16">
+      <section id="positions" className="py-10">
         <div className="container mx-auto">
           <SectionHeading label="Open Positions" title="Current Openings" description="We hire for talent, potential, and cultural fit, not just credentials." />
 
@@ -244,7 +244,7 @@ const Careers = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-navy py-16">
+      <section className="section-navy py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-display font-bold mb-4">
             Don't See a <span className="gradient-text">Perfect Fit?</span>

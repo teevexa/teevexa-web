@@ -95,7 +95,7 @@ const AdminContacts = () => {
         </div>
       ) : filtered.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">
               {search ? "No results found" : "No contact submissions yet"}

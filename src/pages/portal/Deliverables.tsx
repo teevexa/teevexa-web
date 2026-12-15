@@ -115,7 +115,7 @@ const Deliverables = () => {
         <PortalError onRetry={refetch} />
       ) : deliverables.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <FileText className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No deliverables yet</p>
             <p className="text-sm text-muted-foreground">When our team submits work for your review, it will appear here.</p>

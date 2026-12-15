@@ -27,7 +27,7 @@ export default function AccountDeletion() {
       <SEO route="/account/delete" />
 
       <div className="min-h-screen bg-background">
-        <div className="max-w-2xl mx-auto px-6 py-16 sm:py-24">
+        <div className="max-w-2xl mx-auto px-6 py-10 sm:py-24">
 
           {/* Header */}
           <div className="mb-10">

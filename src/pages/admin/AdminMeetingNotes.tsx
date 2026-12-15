@@ -145,7 +145,7 @@ const AdminMeetingNotes = () => {
         <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-14 rounded-lg bg-muted animate-pulse" />)}</div>
       ) : notes.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <Inbox className="mx-auto text-muted-foreground mb-4 opacity-40" size={48} />
             <p className="font-display font-semibold mb-1">No meeting notes yet</p>
             <p className="text-sm text-muted-foreground">Add notes after each client call so they appear in the client portal.</p>

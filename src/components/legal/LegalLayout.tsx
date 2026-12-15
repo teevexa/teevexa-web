@@ -95,7 +95,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
       </div>
 
       {/* ── Body: TOC sidebar + content ── */}
-      <div className="container mx-auto mt-10 print:mt-6">
+      <div className="container mx-auto mt-8 print:mt-6">
         {/*
           Default grid for screens. `print:block` collapses it to a single
           column so the PDF is full-width with no sidebar wasted space.

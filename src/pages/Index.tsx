@@ -62,7 +62,7 @@ const Index = () => (
           We design, develop and deliver custom software, AI solutions and automation systems that help businesses, organisations and government institutions work smarter, operate efficiently and deliver more.
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" className="text-base font-semibold h-14 px-10 rounded-lg" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
@@ -71,7 +71,7 @@ const Index = () => (
           </Button>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-primary" /> No account needed</span>
           <span className="w-px h-3 bg-border hidden sm:block" />
           <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-primary" /> Quote within 24 hours</span>
@@ -90,14 +90,14 @@ const Index = () => (
     </section>
 
     {/* ── Services ── */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="What We Build"
           title="End-to-End Digital Solutions"
           description="From product conception to global deployment - we engineer technology that solves real business problems."
         />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-lg overflow-hidden border border-border/60">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-lg overflow-hidden border border-border/60">
           {services.map((s, i) => (
             <Link
               key={s.title}
@@ -123,7 +123,7 @@ const Index = () => (
             </Link>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-8 text-center">
           <Button variant="outline" className="font-semibold border-2 border-border/60 hover:border-primary/60 hover:bg-primary/5 px-8 h-11" asChild>
             <Link to="/services">View All Services <ArrowRight className="ml-2" size={16} /></Link>
           </Button>
@@ -132,14 +132,14 @@ const Index = () => (
     </section>
 
     {/* ── Our Products (flagship pair only; everything else lives on /products) ── */}
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Our Products"
           title="We build our own products too"
           description="Teevexa Trace (the dashboard) and Teevexa Field (its mobile companion for field agents) work together as one traceability system. Beyond client work, these are real products we design, ship and run ourselves."
         />
-        <div className="mt-14 max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
+        <div className="mt-8 max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
           <div className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-5">
             <img
               src={traceSignup}
@@ -183,7 +183,7 @@ const Index = () => (
             <Button asChild className="mt-auto"><Link to="/teevexa-field">Explore Teevexa Field <ArrowRight className="ml-2" size={16} /></Link></Button>
           </div>
         </div>
-        <div className="mt-12 max-w-3xl mx-auto text-center">
+        <div className="mt-8 max-w-3xl mx-auto text-center">
           <p className="text-sm text-muted-foreground leading-relaxed mb-6">
             And the rest of the lineup: open source, free to self-host, or still taking shape.
           </p>
@@ -211,14 +211,14 @@ const Index = () => (
     </section>
 
     {/* ── Why Teevexa ── */}
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Why Teevexa"
           title="Built Different, Built to Last"
           description="We don't copy-paste template solutions. We engineer from first principles for real infrastructure constraints - whether your users are in Nairobi, Toronto, or Amsterdam."
         />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {whyUs.map((w) => (
             <div key={w.title} className="rounded-lg border border-border p-6 group hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
@@ -233,7 +233,7 @@ const Index = () => (
     </section>
 
     {/* ── Final CTA ── */}
-    <section className="section-card py-16">
+    <section className="section-card py-10">
       <div className="container mx-auto text-center">
         <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Ready to Build?</span>
         <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">

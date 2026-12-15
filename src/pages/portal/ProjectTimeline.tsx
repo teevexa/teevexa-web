@@ -135,7 +135,7 @@ const ProjectTimeline = () => {
         <PortalError onRetry={refetch} />
       ) : filtered.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <CalendarDays className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No timeline items yet</p>
             <p className="text-sm text-muted-foreground">Milestones and tasks with due dates will appear here.</p>

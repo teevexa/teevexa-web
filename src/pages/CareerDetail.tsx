@@ -192,7 +192,7 @@ const CareerDetail = () => {
       </section>
 
       {/* ── Why Teevexa bar ── */}
-      <section className="section-teal py-16">
+      <section className="section-teal py-10">
         <div className="container mx-auto">
           <div className="grid sm:grid-cols-3 gap-4">
             {[
@@ -215,7 +215,7 @@ const CareerDetail = () => {
       </section>
 
       {/* ── Main content + Application ── */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-[1fr_420px] gap-12">
 

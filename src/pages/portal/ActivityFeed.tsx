@@ -133,7 +133,7 @@ const ActivityFeed = () => {
         <PortalError onRetry={refetch} />
       ) : filtered.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <Activity className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No activity yet</p>
             <p className="text-sm text-muted-foreground">Project updates, messages, and file uploads will appear here.</p>

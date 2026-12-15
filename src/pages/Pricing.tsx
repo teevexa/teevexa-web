@@ -79,7 +79,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-16 section-card">
+      <section className="py-10 section-card">
         <div className="container mx-auto grid md:grid-cols-3 gap-6">
           <div className="bg-card border border-border shadow-sm rounded-lg p-8 flex flex-col">
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4"><ShoppingCart className="text-primary" size={18} /></div>
@@ -123,7 +123,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-16 section-teal">
+      <section className="py-10 section-teal">
         <div className="container mx-auto">
           <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
@@ -141,10 +141,10 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto">
           <SectionHeading label="FAQ" title="Frequently Asked Questions" />
-          <div className="mt-10 space-y-3">
+          <div className="mt-8 space-y-3">
             {faqs.map((faq, i) => (
               <div key={faq.q} className="bg-card border border-border shadow-sm rounded-lg border border-border overflow-hidden">
                 <button

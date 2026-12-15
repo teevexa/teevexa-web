@@ -249,7 +249,7 @@ const BookConsultation = () => {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto">
           <div className="bg-card border border-border shadow-sm rounded-lg p-4 mb-6 flex items-start gap-3 border-primary/20 max-w-3xl mx-auto">
             <Sparkles size={18} className="text-primary mt-0.5 shrink-0" />

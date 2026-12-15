@@ -86,7 +86,7 @@ const Invoices = () => {
         <PortalError onRetry={refetch} />
       ) : invoices.length === 0 ? (
         <Card className="bg-card border border-border shadow-sm">
-          <CardContent className="py-16 text-center">
+          <CardContent className="py-10 text-center">
             <Receipt className="mx-auto text-muted-foreground mb-4" size={48} />
             <p className="font-medium mb-1">No invoices yet</p>
             <p className="text-sm text-muted-foreground">Your billing details will appear here once invoices are issued.</p>

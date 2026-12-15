@@ -89,7 +89,7 @@ const Footer = () => (
       </div>
 
       {/* Main */}
-      <div className="mt-14 grid gap-12 lg:grid-cols-12">
+      <div className="mt-8 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4 space-y-5">
           <Link to="/" className="inline-flex items-center gap-2.5">
             <img src={logo} alt="Teevexa" className="h-10 w-10 rounded-md object-cover" />
@@ -140,7 +140,7 @@ const Footer = () => (
       </div>
 
       {/* Bottom bar */}
-      <div className="mt-14 pt-6 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+      <div className="mt-8 pt-6 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} TEEVEXA LTD. All rights reserved.</p>
         <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <li><Link to="/legal/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>

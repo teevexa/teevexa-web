@@ -44,7 +44,7 @@ const OpenSource = () => (
       </div>
     </section>
 
-    <section className="py-16">
+    <section className="py-10">
       <div className="container mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p) => (
           <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-8 flex flex-col gap-5 hover:border-primary/40 hover:shadow-md transition-all duration-300">
@@ -62,7 +62,7 @@ const OpenSource = () => (
           </div>
         ))}
       </div>
-      <p className="text-center text-sm text-muted-foreground mt-12">
+      <p className="text-center text-sm text-muted-foreground mt-8">
         Need help deploying or customising one of these for your business? <Link to="/contact" className="text-primary hover:underline">Talk to the Teevexa team</Link>.
       </p>
     </section>
