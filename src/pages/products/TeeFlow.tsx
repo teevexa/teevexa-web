@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, HelpCircle, MessageCircle, Phone, ShoppingCart, Truck, Users, Wallet, Wrench,
+  ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, MessageCircle, Phone, ShoppingCart, Truck, Users, Wallet, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -34,12 +34,6 @@ const pricingHighlights = [
   "CRM, POS & Sales, Inventory and Finance included",
   "M-Pesa and card payment collection, via your own Daraja or Pesapal credentials",
   "No setup fee",
-];
-
-const openQuestions = [
-  "What's the real competitive wedge beyond an integrated workflow: price, a specific underserved segment, or something else?",
-  "Which early businesses are the best fit to pilot the credit-tracking workflow with first, and what would earn their trust with this kind of data?",
-  "Which communication channels, if any, should the CRM module add next: WhatsApp, SMS, or is the current setup enough for now?",
 ];
 
 const TeeFlow = () => {
@@ -90,10 +84,11 @@ const TeeFlow = () => {
         <div className="bg-card border border-border rounded-lg p-8">
           <h2 className="font-display font-semibold text-lg mb-3">Who it's for</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Retail and wholesale SMEs, starting with businesses that sell repeatedly to known customers,
-            often on credit, where tracking who owes what is a real, daily problem, not an edge case.
-            This specific profile is deliberate: it's the segment where TeeFlow's core idea (one connected
-            system) actually matters most, not just any small business.
+            Retail and wholesale SMEs that sell repeatedly to known customers, often on credit, where tracking
+            who owes what is a real, daily problem, not an edge case. That's TeeFlow's real edge: not price
+            alone, and not breadth for its own sake, but a connected system built specifically around
+            credit-tracking and native Kenyan payment collection, built into the core rather than bolted on
+            through a paid add-on.
           </p>
         </div>
         <div className="bg-card border border-border rounded-lg p-8">
@@ -164,7 +159,9 @@ const TeeFlow = () => {
               CRM tools like HelloDuty and ChatDaddy, before deciding what TeeFlow should and shouldn't try to
               be. We ran a real discovery-interview programme targeting wholesale and distribution businesses
               before committing engineering time, then built the full platform above. It's live today, and
-              our sales team is actively onboarding retail, wholesale and distribution businesses onto it.
+              our sales team is actively onboarding retail, wholesale and distribution businesses onto it,
+              not running a limited pilot. WhatsApp-based follow-ups inside CRM are next on our roadmap,
+              extending that same connected-record approach to the channel these businesses already run on.
             </p>
           </div>
         </div>
@@ -172,20 +169,6 @@ const TeeFlow = () => {
     </section>
 
     <section className="py-16">
-      <div className="container mx-auto">
-        <SectionHeading label="Still open" title="What we haven't decided yet" description="Building the platform answered the technical questions. These are the ones only time in the market can answer." />
-        <div className="mt-10 max-w-2xl mx-auto space-y-4">
-          {openQuestions.map((q) => (
-            <div key={q} className="flex items-start gap-3 bg-card border border-border rounded-lg p-5">
-              <HelpCircle className="text-primary shrink-0 mt-0.5" size={18} />
-              <p className="text-sm text-muted-foreground leading-relaxed">{q}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section className="section-card py-16">
       <div className="container mx-auto">
         <SectionHeading label="FAQ" title="Questions we hear a lot" />
         <Accordion type="single" collapsible className="mt-10 max-w-2xl mx-auto bg-card border border-border shadow-sm rounded-lg overflow-hidden divide-y divide-border">
