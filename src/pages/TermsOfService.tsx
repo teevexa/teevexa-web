@@ -1,7 +1,7 @@
 import { LegalLayout, LegalSection, LegalSubSection, LegalList, LegalContactBox, Em } from "@/components/legal/LegalLayout";
 import SEO from "@/components/SEO";
 
-const LAST_UPDATED = "February 26, 2026";
+const LAST_UPDATED = "December 15, 2026";
 
 const SECTIONS = [
   { id: "agreement", label: "1. Agreement to Terms" },
@@ -20,7 +20,8 @@ const SECTIONS = [
   { id: "governing-law", label: "14. Governing Law & Disputes" },
   { id: "force-majeure", label: "15. Force Majeure" },
   { id: "general", label: "16. General Provisions" },
-  { id: "contact", label: "17. Contact Information" },
+  { id: "saas-products", label: "17. SaaS Subscription Products (e.g. TeeFlow)" },
+  { id: "contact", label: "18. Contact Information" },
 ];
 
 const TermsOfService = () => (
@@ -271,7 +272,54 @@ const TermsOfService = () => (
       ]} />
     </LegalSection>
 
-    <LegalSection id="contact" number="17" title="Contact Information">
+    <LegalSection id="saas-products" number="17" title="SaaS Subscription Products (e.g. TeeFlow)">
+      <p>
+        Sections 1-16 above are written primarily around our consulting engagements, each governed by an SOW. This
+        section applies instead, or in addition, when you sign up directly for one of our self-serve software
+        products - such as <Em>TeeFlow</Em> - without a Statement of Work.
+      </p>
+      <LegalSubSection title="17.1 Subscription & Billing">
+        <LegalList items={[
+          "Fees for a SaaS product are the price shown on that product's pricing page at the time you subscribe, billed in advance on a recurring basis (e.g. monthly) until you cancel.",
+          "Your subscription renews automatically each billing period using your chosen payment method unless you cancel before the renewal date.",
+          "Fees already charged for a billing period are non-refundable, including if you cancel partway through that period; you may continue using the product until the end of the period you have paid for.",
+          <>We may change subscription pricing with at least <Em>30 days'</Em> notice; continued use after a price change takes effect constitutes acceptance of the new price.</>,
+        ]} />
+      </LegalSubSection>
+      <LegalSubSection title="17.2 Your Data, Your Responsibility">
+        <p>
+          You remain the owner and data controller of your business data, and of your own customers' data, that you
+          enter into the product. We process it on your behalf as described in our Privacy Policy, solely to provide
+          the service to you. You are responsible for the accuracy of information you enter, including anything you
+          choose to submit to a third party through the product (such as electronic tax invoices submitted to KRA's
+          eTIMS), and for your own business's compliance with any law that applies to it.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="17.3 Third-Party Integrations You Connect">
+        <p>
+          Some features let you connect your own accounts with third-party providers - for example M-Pesa (via
+          Safaricom's Daraja API), Pesapal, your own email or SMTP provider, or SMS/WhatsApp gateways. Those
+          providers' own terms and fees apply to that usage, and TEEVEXA is not a party to your agreement with them.
+          We are not liable for their availability, accuracy, or performance.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="17.4 Suspension for Non-Payment">
+        <p>
+          If a subscription payment fails and remains unresolved for more than <Em>14 days</Em>, we may suspend your
+          access to the product until payment is made, without this constituting termination of your account. Your
+          data is retained during a suspension and is not deleted solely because of a missed payment.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="17.5 Cancellation & Data Export">
+        <p>
+          You may cancel your subscription at any time from within the product or by contacting us. You can export
+          your data before cancelling; once cancelled, your data is handled as described in Section 13.4 of our
+          Privacy Policy.
+        </p>
+      </LegalSubSection>
+    </LegalSection>
+
+    <LegalSection id="contact" number="18" title="Contact Information">
       <p>For legal inquiries, notices, or questions about these Terms, please contact us at:</p>
       <LegalContactBox>
         <p className="font-semibold text-foreground">TEEVEXA: Legal Department</p>

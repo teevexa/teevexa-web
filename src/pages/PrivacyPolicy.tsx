@@ -1,7 +1,7 @@
 import { LegalLayout, LegalSection, LegalSubSection, LegalList, LegalContactBox, Em } from "@/components/legal/LegalLayout";
 import SEO from "@/components/SEO";
 
-const LAST_UPDATED = "February 26, 2026";
+const LAST_UPDATED = "December 15, 2026";
 
 const SECTIONS = [
   { id: "introduction", label: "1. Introduction" },
@@ -16,8 +16,9 @@ const SECTIONS = [
   { id: "your-rights", label: "10. Your Rights" },
   { id: "security", label: "11. Data Security" },
   { id: "children", label: "12. Children's Privacy" },
-  { id: "changes", label: "13. Policy Changes" },
-  { id: "contact", label: "14. Contact Us" },
+  { id: "saas-products", label: "13. Our SaaS Products (e.g. TeeFlow)" },
+  { id: "changes", label: "14. Policy Changes" },
+  { id: "contact", label: "15. Contact Us" },
 ];
 
 const PrivacyPolicy = () => (
@@ -194,7 +195,52 @@ const PrivacyPolicy = () => (
       </p>
     </LegalSection>
 
-    <LegalSection id="changes" number="13" title="Changes to This Policy">
+    <LegalSection id="saas-products" number="13" title="Our SaaS Products (e.g. TeeFlow)">
+      <p>
+        In addition to the consulting and project-based services described elsewhere in this policy, TEEVEXA
+        operates self-serve software-as-a-service products that a business can sign up for directly without a
+        project engagement, such as <Em>TeeFlow</Em> (a wholesale and distribution management platform). This
+        section explains how data is handled specifically for these products.
+      </p>
+      <LegalSubSection title="13.1 Two Roles We Play">
+        <LegalList items={[
+          <><Em>As Data Controller:</Em> for the account information you give us to create and run your subscription - your name, email, phone number, business name, and billing details - we are the data controller, and the rest of this policy applies in full.</>,
+          <><Em>As Data Processor:</Em> if you use the product to store information about your own customers (for example, a TeeFlow customer's name, phone number, email address, or purchase and payment history), you - not TEEVEXA - are the data controller of that information. We process it only on your instructions and as needed to operate the product for you, and we do not use it for our own marketing or analytics purposes.</>,
+        ]} />
+      </LegalSubSection>
+      <LegalSubSection title="13.2 Sub-Processors Used by Our SaaS Products">
+        <p>Depending on which features you enable, data passing through a SaaS product may also be processed by:</p>
+        <LegalList items={[
+          "Our database, application, and frontend hosting providers, who store and run the product on our behalf.",
+          <><Em>Resend,</Em> for sending transactional emails such as receipts and invoices, where you have not connected your own email provider.</>,
+          <><Em>Safaricom's Daraja API and Pesapal,</Em> only if you choose to enable online M-Pesa, card, or bank payments through the product.</>,
+          <><Em>Kenya Revenue Authority's eTIMS system,</Em> only if you choose to enable electronic tax invoice submission.</>,
+        ]} />
+        <p>
+          If you connect your own third-party account to send SMS, WhatsApp, or email (for example your own Africa's
+          Talking, Twilio, or SMTP account), that account and its data remain governed by your own agreement with
+          that provider; we relay messages through it on your instructions but do not control that relationship.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="13.3 Your Responsibilities as a Controller">
+        <p>
+          If you are a data controller under this section, you are responsible for having a lawful basis to collect
+          and store your own customers' data, for responding to their data protection requests, and for your own
+          compliance with the Kenya Data Protection Act 2019 or any other law that applies to your business. We
+          support you in meeting these obligations - for example, by letting you export or delete records - but we
+          are not responsible for your underlying lawful basis for processing.
+        </p>
+      </LegalSubSection>
+      <LegalSubSection title="13.4 Deleting Your Data">
+        <p>
+          If you close or cancel a SaaS subscription, your account data and the data you stored about your own
+          customers is deleted or anonymized within <Em>30 days</Em>, except where we are required to retain
+          financial or billing records for longer under applicable tax law (see Section 8).
+        </p>
+      </LegalSubSection>
+    </LegalSection>
+
+    <LegalSection id="changes" number="14" title="Changes to This Policy">
       <p>
         We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or business operations. When we make material changes, we will:
       </p>
@@ -208,7 +254,7 @@ const PrivacyPolicy = () => (
       </p>
     </LegalSection>
 
-    <LegalSection id="contact" number="14" title="Contact Us">
+    <LegalSection id="contact" number="15" title="Contact Us">
       <p>For questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact our Data Protection Officer:</p>
       <LegalContactBox>
         <p className="font-semibold text-foreground">TEEVEXA, Data Protection Officer</p>
