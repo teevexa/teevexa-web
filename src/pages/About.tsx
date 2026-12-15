@@ -152,7 +152,7 @@ const About = () => (
       <div className="container mx-auto">
         <SectionHeading label="Journey" title="How We Got Here" description="A young company with a clear thesis, moving fast." />
         <div className="mt-8 relative">
-          <div className="absolute left-5 top-2 bottom-2 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent hidden sm:block" />
+          <div className="absolute left-5 top-2 bottom-2 w-px bg-primary/40 hidden sm:block" />
           <div className="space-y-8">
             {timeline.map((item, i) => (
               <div key={item.title} className="sm:pl-16 relative animate-slide-up" style={{ animationDelay: `${i * 0.1}s` }}>
@@ -201,7 +201,7 @@ const About = () => (
           {/* Headshot */}
           <div className="flex flex-col items-center lg:items-start gap-5">
             <div className="relative">
-              <div className="absolute -inset-1.5 rounded-lg bg-gradient-to-br from-primary/30 to-accent/20 blur-sm" />
+              <div className="absolute -inset-1.5 rounded-lg bg-primary/25 blur-sm" />
               <img
                 src={benjaminHeadshot}
                 alt="Benjamin Baya, Founder & Lead Software Engineer of Teevexa Ltd"

@@ -58,7 +58,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
     <div className="min-h-screen pt-20 pb-24 print:pt-8 print:pb-8 print:min-h-0">
 
       {/* ── Document header ── */}
-      <div className="border-b border-border/30 bg-gradient-to-b from-background via-background to-card/20 print:bg-white print:border-slate-200">
+      <div className="border-b border-border/30 bg-background print:bg-white print:border-slate-200">
         <div className="container mx-auto py-12 print:py-6">
 
           {/* Breadcrumb: hide in print (redundant in a saved PDF) */}

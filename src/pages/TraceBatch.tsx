@@ -183,7 +183,7 @@ function JourneyStop({
       </div>
       {!isLast && (
         <div className="flex items-center mt-7 mx-2 flex-shrink-0">
-          <div className="w-8 h-px bg-gradient-to-r from-primary/50 to-primary/10" />
+          <div className="w-8 h-px bg-primary/30" />
           <ChevronRight size={12} className="text-primary/40 -ml-1" />
         </div>
       )}

@@ -106,7 +106,7 @@ const Insights = () => {
                   className="group block bg-card border border-border shadow-sm rounded-lg overflow-hidden hover:border-primary/50 hover:shadow-xl transition-all duration-300 mb-12"
                 >
                   <div className="grid lg:grid-cols-2 min-h-[340px]">
-                    <div className="relative bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center min-h-[200px]">
+                    <div className="relative bg-primary/10 flex items-center justify-center min-h-[200px]">
                       {featured.cover_image_url ? (
                         <img
                           src={featured.cover_image_url}
@@ -171,7 +171,7 @@ const Insights = () => {
                           />
                         </div>
                       ) : (
-                        <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/5 flex items-center justify-center">
+                        <div className="aspect-video bg-primary/10 flex items-center justify-center">
                           <FileText className="text-primary/30" size={40} />
                         </div>
                       )}

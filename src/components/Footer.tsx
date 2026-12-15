@@ -77,7 +77,7 @@ const Footer = () => (
   <footer className="nav-dark-surface border-t">
     <div className="container mx-auto pt-16 pb-8">
       {/* Call to action */}
-      <div className="rounded-lg p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-primary/30 bg-gradient-to-br from-primary/25 via-primary/10 to-transparent">
+      <div className="rounded-lg p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-primary/30 bg-primary/10">
         <div>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-white">Have a project in mind?</h2>
           <p className="text-white/70 mt-1.5">Tell us about it and get a tailored quote by email within 24 hours.</p>

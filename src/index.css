@@ -177,37 +177,23 @@
 /* ── Utility classes ─────────────────────────────────────────────────────── */
 @layer utilities {
 
-  /* ── Gradient text: teal → amber ─── */
+  /* ── Brand text accent: solid teal ─── */
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(186 90% 34%) 0%, hsl(38 92% 44%) 100%);
+    color: hsl(186 90% 34%);
   }
   .dark .gradient-text {
-    background-image: linear-gradient(135deg, hsl(186 100% 44%) 0%, hsl(38 92% 52%) 100%);
+    color: hsl(186 100% 44%);
   }
 
-  /* ── Hero gradient ───
-   * Light: sweeping teal-tinted canvas, distinct from page background,
-   *        creates visual depth without being dark.
-   * Dark:  deep navy with subtle blue midpoint.
+  /* ── Hero background ───
+   * Light: solid teal-tinted canvas, distinct from page background.
+   * Dark:  solid deep navy.
    */
   .gradient-hero {
-    background:
-      linear-gradient(
-        155deg,
-        hsl(186 55% 93%) 0%,
-        hsl(213 30% 97%) 45%,
-        hsl(38  45% 96%) 100%
-      );
+    background-color: hsl(186 45% 95%);
   }
   .dark .gradient-hero {
-    background:
-      linear-gradient(
-        155deg,
-        hsl(222 47% 6%)  0%,
-        hsl(222 55% 8%)  50%,
-        hsl(222 47% 6%)  100%
-      );
+    background-color: hsl(222 47% 6%);
   }
 
   /* ── Section background variants ───
@@ -225,33 +211,17 @@
   }
 
   .section-teal {
-    background: linear-gradient(
-      135deg,
-      hsl(186 65% 88%) 0%,
-      hsl(213 45% 91%) 100%
-    );
+    background-color: hsl(186 55% 90%);
   }
   .dark .section-teal {
-    background: linear-gradient(
-      135deg,
-      hsl(186 40% 14%) 0%,
-      hsl(222 44% 12%) 100%
-    );
+    background-color: hsl(186 40% 13%);
   }
 
   .section-amber {
-    background: linear-gradient(
-      135deg,
-      hsl(38 75% 90%) 0%,
-      hsl(213 40% 92%) 100%
-    );
+    background-color: hsl(38 70% 91%);
   }
   .dark .section-amber {
-    background: linear-gradient(
-      135deg,
-      hsl(38 40% 13%) 0%,
-      hsl(222 44% 11%) 100%
-    );
+    background-color: hsl(38 40% 12%);
   }
 
   /*
@@ -280,12 +250,12 @@
     --primary:           186 90% 34%;
     --primary-foreground: 0 0% 100%;
   }
-  /* gradient-text inside section-navy always uses the vibrant teal→amber variant */
+  /* gradient-text inside section-navy always uses the vibrant solid teal variant */
   .section-navy .gradient-text {
-    background-image: linear-gradient(135deg, hsl(186 100% 44%) 0%, hsl(38 92% 52%) 100%);
+    color: hsl(186 100% 44%);
   }
   .dark .section-navy .gradient-text {
-    background-image: linear-gradient(135deg, hsl(186 90% 34%) 0%, hsl(38 92% 44%) 100%);
+    color: hsl(186 90% 34%);
   }
 
   /* Generic alternate: one step from page background */
@@ -296,20 +266,12 @@
     background-color: hsl(222 35% 11%);
   }
 
-  /* Gradient used behind feature-card rows */
+  /* Solid wash used behind feature-card rows */
   .gradient-primary {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--background)) 0%,
-      hsl(186 60% 93% / 0.6) 100%
-    );
+    background-color: hsl(186 50% 95%);
   }
   .dark .gradient-primary {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--background)) 0%,
-      hsl(186 100% 44% / 0.09) 100%
-    );
+    background-color: hsl(186 60% 9%);
   }
 
   /* ── Animations ─── */
@@ -340,9 +302,9 @@
   .dark .nav-dark-surface {
     background-color: hsl(222 47% 8%);
   }
-  /* Gradient text should always use the bright/vibrant variant inside the dark surface */
+  /* Brand text should always use the bright/vibrant solid teal inside the dark surface */
   .nav-dark-surface .gradient-text {
-    background-image: linear-gradient(135deg, hsl(186 100% 44%) 0%, hsl(38 92% 52%) 100%);
+    color: hsl(186 100% 44%);
   }
 }
 

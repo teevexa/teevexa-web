@@ -111,7 +111,7 @@ const ProjectTimeline = () => {
                 <span>{new Date(ganttProject.end_date).toLocaleDateString()}</span>
               </div>
               <div className="relative h-8 bg-muted rounded-full overflow-hidden">
-                <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary/60 rounded-full transition-all" style={{ width: `${elapsed}%` }} />
+                <div className="absolute inset-y-0 left-0 bg-primary rounded-full transition-all" style={{ width: `${elapsed}%` }} />
                 {filtered.filter((i) => i.type === "milestone" && i.due_date).map((m) => {
                   const pos = Math.min(100, Math.max(0, ((new Date(m.due_date!).getTime() - start) / (end - start)) * 100));
                   return <div key={m.id} className="absolute top-0 bottom-0 w-1 bg-warning opacity-80" style={{ left: `${pos}%` }} title={m.title} />;
