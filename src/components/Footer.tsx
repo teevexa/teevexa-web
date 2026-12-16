@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/teevexa-logo.jpeg";
+import LogoIcon from "@/components/LogoIcon";
 
 const TikTokIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -96,7 +96,7 @@ const Footer = () => (
       <div className="mt-8 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4 space-y-5">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <img src={logo} alt="Teevexa" className="h-10 w-10 rounded-md object-cover" />
+            <LogoIcon className="h-10 w-10" />
             <span className="text-xl font-display font-bold gradient-text tracking-tight">TEEVEXA</span>
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">

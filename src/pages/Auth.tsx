@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Eye, EyeOff, FolderKanban, MessageSquare, FileCheck, Receipt, ArrowLeft } from "lucide-react";
-import logo from "@/assets/teevexa-logo.jpeg";
+import LogoIcon from "@/components/LogoIcon";
 import SEO from "@/components/SEO";
 
 const loginSchema = z.object({
@@ -90,7 +90,7 @@ const Auth = () => {
         {/* Logo */}
         <div className="relative z-10">
           <Link to="/" className="inline-flex items-center gap-3 group">
-            <img src={logo} alt="Teevexa" className="h-10 w-10 rounded-lg object-cover" />
+            <LogoIcon className="h-10 w-10" />
             <span className="text-xl font-display font-bold text-white tracking-tight">TEEVEXA</span>
           </Link>
         </div>
@@ -133,7 +133,7 @@ const Auth = () => {
         {/* Mobile logo */}
         <div className="lg:hidden mb-8 text-center">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <img src={logo} alt="Teevexa" className="h-9 w-9 rounded-md object-cover" />
+            <LogoIcon className="h-9 w-9" />
             <span className="text-xl font-display font-bold gradient-text">TEEVEXA</span>
           </Link>
         </div>

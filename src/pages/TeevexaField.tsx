@@ -142,7 +142,7 @@ const TeevexaField = () => (
                 Teevexa Field is the field arm of Teevexa Trace
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Teevexa Trace is the platform: the dashboard, the blockchain anchoring, the certificates, the APIs. Teevexa Field is what your supply chain workers carry in their pocket. Together they close the loop: events recorded in the field appear on the Trace dashboard in real time (or when connectivity returns). Every Teevexa Trace plan includes the Field app for all your team members.
+                Teevexa Trace and Teevexa Field are both mobile apps, live on Google Play. Trace is where you monitor and manage: real-time verification, blockchain anchoring, certificates and the API. Field is what your supply chain workers carry in their pocket to log events on the ground. Together they close the loop: events recorded in the field appear in Trace in real time (or when connectivity returns). Every Teevexa Trace plan includes the Field app for all your team members.
               </p>
             </div>
             <Button variant="outline" size="sm" asChild className="shrink-0">

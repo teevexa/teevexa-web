@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import NotificationCenter from "@/components/NotificationCenter";
 import PlayStoreButton from "@/components/PlayStoreButton";
 import { FIELD_PLAY_URL } from "@/lib/links";
-import logo from "@/assets/teevexa-logo.jpeg";
+import LogoIcon from "@/components/LogoIcon";
 
 const navItems = [
   { path: "/client-portal", label: "Dashboard", icon: LayoutDashboard },
@@ -79,7 +79,7 @@ const PortalLayout = () => {
           {/* Workspace identity */}
           <div className="mb-8 mt-2">
             <div className="flex items-center gap-2.5 mb-2">
-              <img src={logo} alt="Teevexa" className="h-8 w-8 rounded-md object-cover shrink-0" />
+              <LogoIcon className="h-8 w-8" />
               <span className="font-display font-bold text-lg gradient-text tracking-tight">TEEVEXA</span>
             </div>
             <div className="ml-0.5 flex items-center gap-1.5">

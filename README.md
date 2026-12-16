@@ -31,7 +31,7 @@ The codebase is a single React single-page application with three gated surfaces
 - **Client Portal** (`client`, `trace_client` roles): a client's own projects, proposals, deliverables, invoices, files, messages and Teevexa Trace API keys.
 - **Admin Panel** (`admin`, `super_admin`, `project_manager`, `developer` roles): the internal CRM and project-management system the Teevexa team uses to run the business, plus a lightweight CMS for the blog, portfolio and job listings.
 
-The same Supabase project also backs the Teevexa Trace and Teevexa Field mobile apps ([teevexa-trace-dashboard](https://github.com/teevexa/teevexa-trace-dashboard) and [teevexa-trace-field](https://github.com/teevexa/teevexa-trace-field)), so a batch logged in the field app can be verified on this site the same day.
+The same Supabase project also backs the Teevexa Trace and Teevexa Field mobile apps ([teevexa-trace](https://github.com/teevexa/teevexa-trace) and [teevexa-field](https://github.com/teevexa/teevexa-field)), so a batch logged in the field app can be verified on this site the same day.
 
 ## Key features
 

@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, LayoutDashboard, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
-import logo from "@/assets/teevexa-logo.jpeg";
+import LogoIcon from "@/components/LogoIcon";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -49,7 +49,7 @@ const Navbar = () => {
       <div className="container mx-auto flex items-center justify-between h-16">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <img src={logo} alt="Teevexa" className="h-9 w-9 rounded-md object-cover" />
+          <LogoIcon className="h-9 w-9" />
           <span className="text-xl font-display font-bold gradient-text tracking-tight">TEEVEXA</span>
         </Link>
 

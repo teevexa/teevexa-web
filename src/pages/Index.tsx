@@ -4,6 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import SEO from "@/components/SEO";
 import traceSignup from "@/assets/screenshots/trace-signup.jpg";
 import fieldSignin from "@/assets/screenshots/field-signin.jpg";
+import { commercialProducts } from "@/content/products";
 import {
   Globe, Smartphone, Building2, BrainCircuit,
   Shield, Layers,
@@ -25,12 +26,17 @@ const services = [
 // The rest of the Teevexa lineup, beyond the Trace/Field pair above.
 // Every product gets a name, a face and a link here, none of them left
 // as a vague "and more" footnote.
+const teeFlow = commercialProducts.find((p) => p.slug === "teeflow")!;
+const teeFleet = commercialProducts.find((p) => p.slug === "teefleet")!;
+const statusTint = (status: typeof teeFlow.status) =>
+  status === "live" ? "bg-success/15 text-success" : "bg-warning/15 text-warning";
+
 const moreProducts = [
   { icon: MessageSquare, name: "TeeDesk", path: "/teedesk", badge: "Open source", tint: "bg-success/15 text-success" },
   { icon: ShieldAlert, name: "CyberGuard AI", path: "/cyberguard-ai", badge: "Open source", tint: "bg-success/15 text-success" },
   { icon: Radio, name: "IoT Custodian", path: "/iot-custodian", badge: "Open source", tint: "bg-success/15 text-success" },
-  { icon: Workflow, name: "TeeFlow", path: "/products/teeflow", badge: "In development", tint: "bg-warning/15 text-warning" },
-  { icon: Truck, name: "TeeFleet", path: "/products/teefleet", badge: "In development", tint: "bg-warning/15 text-warning" },
+  { icon: Workflow, name: "TeeFlow", path: "/products/teeflow", badge: teeFlow.statusLabel, tint: statusTint(teeFlow.status) },
+  { icon: Truck, name: "TeeFleet", path: "/products/teefleet", badge: teeFleet.statusLabel, tint: statusTint(teeFleet.status) },
 ];
 
 const whyUs = [
@@ -137,7 +143,7 @@ const Index = () => (
         <SectionHeading
           label="Our Products"
           title="We build our own products too"
-          description="Teevexa Trace (the dashboard) and Teevexa Field (its mobile companion for field agents) work together as one traceability system. Beyond client work, these are real products we design, ship and run ourselves."
+          description="Teevexa Trace and Teevexa Field are both mobile apps, live on Google Play, that work together as one traceability system: Trace for real-time monitoring and verification, Field for agents capturing events on the ground. Beyond client work, these are real products we design, ship and run ourselves."
         />
         <div className="mt-8 max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
           <div className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-5">
@@ -155,7 +161,7 @@ const Index = () => (
               </div>
               <h3 className="font-display font-bold text-xl mb-1.5">Teevexa Trace</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                The dashboard: QR verification, a tamper-evident audit trail with blockchain anchoring,
+                The monitoring app: QR verification, a tamper-evident audit trail with blockchain anchoring,
                 and EUDR &amp; export compliance reports.
               </p>
             </div>
