@@ -98,7 +98,7 @@ const TeeCapture = () => (
     <SEO route="/teecapture" />
 
     {/* ── Hero ── */}
-    <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
+    <section className="relative py-20 gradient-hero overflow-hidden">
       <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 animate-fade-in">
         <div className="text-center lg:text-left">
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6">

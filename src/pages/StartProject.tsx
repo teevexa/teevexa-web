@@ -258,7 +258,7 @@ const StartProject = () => {
     <>
       <SEO route="/start-project" />
 
-      <section className="relative py-24 gradient-hero overflow-hidden">
+      <section className="relative py-20 gradient-hero overflow-hidden">
         <div className="container mx-auto text-center relative z-10 animate-fade-in">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Get a quote</span>
           <h1 className="text-4xl md:text-5xl font-display font-bold leading-tight mb-4">

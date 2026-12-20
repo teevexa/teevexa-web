@@ -40,7 +40,7 @@ const TeeProof = () => {
     <>
       <SEO route="/teeproof" />
       {/* Hero */}
-      <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
+      <section className="relative py-20 gradient-hero overflow-hidden">
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 animate-fade-in">
           <div className="text-center lg:text-left">
             <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">

@@ -152,7 +152,7 @@ export default function ApiDocs() {
       </section>
 
       {/* Endpoint */}
-      <section className="py-6 section-card">
+      <section className="py-10 section-card">
         <div className="container mx-auto">
           <SectionHeading align="left" label="Endpoint" title="GET /batch-verify" />
           <div className="mt-8 space-y-2">

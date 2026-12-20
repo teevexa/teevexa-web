@@ -44,8 +44,8 @@ const About = () => (
   <>
     <SEO route="/about" />
     {/* ── Hero ── */}
-    <section className="relative min-h-[70vh] flex items-center gradient-hero overflow-hidden">
-      <div className="container mx-auto py-24 relative z-10 animate-fade-in">
+    <section className="relative py-20 gradient-hero overflow-hidden">
+      <div className="container mx-auto relative z-10 animate-fade-in">
         <div className="max-w-3xl">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">About Teevexa Ltd</span>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">

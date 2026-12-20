@@ -20,7 +20,7 @@ const projects = [
 const OpenSource = () => (
   <>
     <SEO route="/open-source" />
-    <section className="py-28 gradient-hero">
+    <section className="py-20 gradient-hero">
       <div className="container mx-auto text-center animate-fade-in">
         <SectionHeading as="h1" label="Open source" title="Built in the open" description="We build in public and give back. Use these projects, learn from them, and help make them better." />
       </div>

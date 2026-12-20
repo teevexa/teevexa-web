@@ -134,7 +134,7 @@ const ServiceDetail = () => {
     <>
       <SEO route={`/services/${slug}`} />
       {/* ── Hero ── */}
-      <section className="relative py-32 gradient-hero overflow-hidden">
+      <section className="relative py-20 gradient-hero overflow-hidden">
         <div className="container mx-auto relative z-10 animate-fade-in">
           <Link
             to="/services"

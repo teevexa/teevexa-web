@@ -31,7 +31,7 @@ const PrototypeToProduction = () => (
     <SEO route="/prototype-to-production" />
 
     {/* Hero */}
-    <section className="relative py-28 gradient-hero overflow-hidden">
+    <section className="relative py-20 gradient-hero overflow-hidden">
       <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-semibold uppercase tracking-widest text-primary">
           <Rocket size={13} /> Tailored quote within 24 hours

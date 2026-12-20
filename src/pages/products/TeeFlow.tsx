@@ -42,8 +42,8 @@ const TeeFlow = () => {
   <>
     <SEO route="/products/teeflow" />
 
-    <section className="relative min-h-[70vh] flex items-center justify-center gradient-hero overflow-hidden">
-      <div className="container mx-auto text-center relative z-10 animate-fade-in py-24">
+    <section className="relative py-20 gradient-hero overflow-hidden">
+      <div className="container mx-auto text-center relative z-10 animate-fade-in">
         <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-primary">Live · Integrated Business Management Platform</span>
         <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6"><span className="gradient-text">TeeFlow</span></h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
