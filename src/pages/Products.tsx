@@ -115,7 +115,7 @@ const Products = () => (
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Open Source</h2>
         <p className="text-muted-foreground text-sm mb-8">Free to use, self-host and contribute to. Technology should move everyone forward.</p>
-        <div className="grid gap-6 max-w-md mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {openSourceProducts.map((p) => (
             <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="flex items-start justify-between gap-3">
