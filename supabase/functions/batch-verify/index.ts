@@ -1,6 +1,6 @@
 // GET /functions/v1/batch-verify?batchId=TEEVEXA-XYZ
 //
-// Public verification API for Teevexa Trace.
+// Public verification API for TeeProof.
 // Used by retailers, auditors, and enterprise integrations.
 //
 // Auth:

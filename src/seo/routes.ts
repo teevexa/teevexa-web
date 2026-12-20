@@ -26,7 +26,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/": {
     title: "Teevexa | Custom Software, AI Solutions & Automation",
     description:
-      "Teevexa builds its own products, including Teevexa Trace and Field, plus custom software, AI solutions and automation for organisations worldwide.",
+      "Teevexa builds its own products, including TeeProof and TeeCapture, plus custom software, AI solutions and automation for organisations worldwide.",
     crumb: "Home",
     changefreq: "weekly",
     priority: 1.0,
@@ -198,26 +198,26 @@ export const PAGES: Record<string, PageMeta> = {
   },
 
   // ── Products ──
-  "/teevexa-trace": {
-    title: "Teevexa Trace | Supply Chain Traceability App",
+  "/teeproof": {
+    title: "TeeProof | Supply Chain Traceability App",
     description:
       "Track, verify and certify products from source to shelf. QR verification, blockchain anchoring, certificates and compliance reports. Free on Google Play.",
-    crumb: "Teevexa Trace",
+    crumb: "TeeProof",
     changefreq: "monthly",
     priority: 0.8,
-    jsonLd: [androidAppLd("Teevexa Trace", "Supply chain traceability and verification for producers, exporters and buyers.", "/teevexa-trace", TRACE_PLAY_URL)],
+    jsonLd: [androidAppLd("TeeProof", "Supply chain traceability and verification for producers, exporters and buyers.", "/teeproof", TRACE_PLAY_URL)],
   },
-  "/teevexa-field": {
-    title: "Teevexa Field | Offline Field Data Collection App",
+  "/teecapture": {
+    title: "TeeCapture | Offline Field Data Collection App",
     description:
       "Offline-first app for supply chain field agents: log events, scan QR codes and capture GPS and photo evidence with no internet. Free on Google Play.",
-    crumb: "Teevexa Field",
+    crumb: "TeeCapture",
     changefreq: "monthly",
     priority: 0.7,
-    jsonLd: [androidAppLd("Teevexa Field", "Offline-first app for supply chain field agents.", "/teevexa-field", FIELD_PLAY_URL)],
+    jsonLd: [androidAppLd("TeeCapture", "Offline-first app for supply chain field agents.", "/teecapture", FIELD_PLAY_URL)],
   },
   "/verify": {
-    title: "Verify a Product Batch | Teevexa Trace",
+    title: "Verify a Product Batch | TeeProof",
     description:
       "Enter a batch ID to view a product's supply chain journey, GPS-tracked events and blockchain-anchored provenance records. No account required.",
     crumb: "Verify a Batch",
@@ -225,7 +225,7 @@ export const PAGES: Record<string, PageMeta> = {
     priority: 0.5,
   },
   "/api-docs": {
-    title: "Teevexa Trace API Docs | Batch Verification API",
+    title: "TeeProof API Docs | Batch Verification API",
     description:
       "REST API for batch provenance verification: trust scores, events and blockchain anchors. Integrate supply chain transparency into retail and compliance flows.",
     crumb: "API Docs",
@@ -321,8 +321,8 @@ export const PAGES: Record<string, PageMeta> = {
     noindex: true,
   },
   "/account/delete": {
-    title: "Delete Your Account | Teevexa Trace",
-    description: "Instructions for deleting your Teevexa Trace or Teevexa Field account and associated data.",
+    title: "Delete Your Account | TeeProof",
+    description: "Instructions for deleting your TeeProof or TeeCapture account and associated data.",
     crumb: "Delete Account",
     noindex: true,
   },

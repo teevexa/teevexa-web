@@ -96,7 +96,7 @@ export default function ApiDocs() {
             Developer API
           </span>
           <h1 className="text-4xl sm:text-5xl font-display font-bold leading-tight">
-            Teevexa Trace <span className="gradient-text">REST API</span>
+            TeeProof <span className="gradient-text">REST API</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto">
             Verify batch provenance, trust scores, and blockchain anchors programmatically. Integrate supply chain transparency into any workflow.

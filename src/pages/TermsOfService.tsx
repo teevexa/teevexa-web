@@ -65,7 +65,7 @@ const TermsOfService = () => (
       </p>
       <p>
         Separately from SOW-based consulting engagements, TEEVEXA also builds, publishes and operates its own
-        branded products: Teevexa Trace, Teevexa Field, TeeFlow, open-source projects such as TeeDesk, CyberGuard AI
+        branded products: TeeProof, TeeCapture, TeeFlow, open-source projects such as TeeDesk, CyberGuard AI
         and IoT Custodian, and products still in development such as TeeFleet. Section 17 sets out the specific
         terms that apply to those products, instead of or in addition to the SOW-based terms elsewhere in these Terms.
       </p>
@@ -284,9 +284,9 @@ const TermsOfService = () => (
         section applies instead, or in addition, when you use one of our own branded products directly, without a
         Statement of Work.
       </p>
-      <LegalSubSection title="17.1 Teevexa Trace & Teevexa Field">
+      <LegalSubSection title="17.1 TeeProof & TeeCapture">
         <LegalList items={[
-          "Teevexa Trace and Teevexa Field are free to download and use today. We may introduce a paid tier in future, with reasonable advance notice before any existing feature starts requiring payment.",
+          "TeeProof and TeeCapture are free to download and use today. We may introduce a paid tier in future, with reasonable advance notice before any existing feature starts requiring payment.",
           "Your use of either app is also subject to the Google Play Terms of Service and, where applicable, the Apple Media Services Terms and Conditions, in addition to these Terms.",
           "Blockchain anchoring is a best-effort feature: it may be temporarily unavailable, delayed, or disabled without affecting your ability to use the rest of the app, and we do not guarantee any particular confirmation time on the Polygon network.",
           "You can delete your account at any time from within the app's Settings or by emailing us; see teevexa.com/account/delete for exactly what is deleted and what is retained.",

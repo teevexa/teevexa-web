@@ -77,8 +77,8 @@ export default function VerifyBatch() {
           <p className="text-xs text-muted-foreground">
             <Shield size={10} className="inline mr-1 mb-0.5" />
             All verification data is publicly accessible. No account required.{" "}
-            <Link to="/teevexa-trace" className="text-primary hover:underline">
-              Learn about Teevexa Trace →
+            <Link to="/teeproof" className="text-primary hover:underline">
+              Learn about TeeProof →
             </Link>
           </p>
 

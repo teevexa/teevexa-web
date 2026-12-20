@@ -70,8 +70,8 @@ const PrivacyPolicy = () => (
       <LegalSubSection title="3.3 Product-Specific Data">
         <p>
           If you use one of our own branded products rather than engaging us for a consulting project, we collect
-          additional data specific to that product, such as location, photo and audio data (Teevexa Trace and
-          Teevexa Field) or your own customers' records (TeeFlow). Section 13 sets out exactly what each product
+          additional data specific to that product, such as location, photo and audio data (TeeProof and
+          TeeCapture) or your own customers' records (TeeFlow). Section 13 sets out exactly what each product
           collects and why.
         </p>
       </LegalSubSection>
@@ -139,7 +139,7 @@ const PrivacyPolicy = () => (
         <><Em>Job applications:</Em> Up to 24 months after the conclusion of a recruitment process, unless you consent to longer retention for future opportunities.</>,
         <><Em>Marketing data:</Em> Until you withdraw consent or unsubscribe, after which we retain a suppression record to honor your preference.</>,
         <><Em>Website analytics data:</Em> Aggregated anonymized data may be retained indefinitely; individual session data is typically retained for up to 26 months.</>,
-        <><Em>Teevexa Trace and Teevexa Field data:</Em> see Section 13.1 and <span className="text-primary font-medium">teevexa.com/account/delete</span> for exactly what is deleted and what is retained when you delete your account.</>,
+        <><Em>TeeProof and TeeCapture data:</Em> see Section 13.1 and <span className="text-primary font-medium">teevexa.com/account/delete</span> for exactly what is deleted and what is retained when you delete your account.</>,
         <><Em>TeeFlow and other subscription software data:</Em> see Section 13.5.</>,
       ]} />
       <p>When data is no longer required, we securely delete or anonymize it.</p>
@@ -176,7 +176,7 @@ const PrivacyPolicy = () => (
         <><Em>Right of Non-Discrimination (CCPA):</Em> Exercise your privacy rights without receiving discriminatory treatment.</>,
       ]} />
       <p>
-        <Em>Blockchain exception:</Em> for Teevexa Trace and Teevexa Field, a cryptographic hash of certain events may already be recorded on the public Polygon blockchain. We can delete the underlying personal data from our own systems, but a hash already written to that public, append-only network cannot be removed. See Section 13.1 for detail.
+        <Em>Blockchain exception:</Em> for TeeProof and TeeCapture, a cryptographic hash of certain events may already be recorded on the public Polygon blockchain. We can delete the underlying personal data from our own systems, but a hash already written to that public, append-only network cannot be removed. See Section 13.1 for detail.
       </p>
       <p>
         You also have the right to lodge a complaint with the relevant supervisory authority, including the <Em>Office of the Data Protection Commissioner (Kenya)</Em>, the <Em>Information Commissioner's Office (UK)</Em>, or the relevant EU supervisory authority.
@@ -211,22 +211,22 @@ const PrivacyPolicy = () => (
     <LegalSection id="saas-products" number="13" title="Our Products">
       <p>
         In addition to the consulting and project-based services described elsewhere in this policy, TEEVEXA
-        builds, publishes and operates its own branded products: <Em>Teevexa Trace</Em> and <Em>Teevexa Field</Em>
+        builds, publishes and operates its own branded products: <Em>TeeProof</Em> and <Em>TeeCapture</Em>
         (free supply chain traceability apps), <Em>TeeFlow</Em> (a self-serve subscription business management
         platform), open-source projects such as <Em>TeeDesk</Em>, <Em>CyberGuard AI</Em> and <Em>IoT Custodian</Em>,
         and products still in development such as <Em>TeeFleet</Em>. This section explains how data is handled
         specifically for each of these, since the data practices differ by product.
       </p>
-      <LegalSubSection title="13.1 Teevexa Trace & Teevexa Field">
+      <LegalSubSection title="13.1 TeeProof & TeeCapture">
         <p>
-          Teevexa Trace and Teevexa Field are free mobile apps for Android and iOS. Field is used by field agents to
-          log supply chain events; Trace is used by producers, exporters and buyers to view and verify them. Using
+          TeeProof and TeeCapture are free mobile apps for Android (iOS is planned). TeeCapture is used by field agents to
+          log supply chain events; TeeProof is used by producers, exporters and buyers to view and verify them. Using
           either app, we collect:
         </p>
         <LegalList items={[
           <><Em>Profile data:</Em> your name, company and phone number.</>,
-          <><Em>Location data:</Em> GPS coordinates tagged to each supply chain event you log (Teevexa Field) or shown on the live shipment map (Teevexa Trace).</>,
-          <><Em>Photos, and (Teevexa Field only) audio:</Em> images and voice notes you attach as evidence to a supply chain event.</>,
+          <><Em>Location data:</Em> GPS coordinates tagged to each supply chain event you log (TeeCapture) or shown on the live shipment map (TeeProof).</>,
+          <><Em>Photos, and (TeeCapture only) audio:</Em> images and voice notes you attach as evidence to a supply chain event.</>,
           <><Em>Device and push-notification identifiers,</Em> so we can deliver notifications to your device.</>,
           <><Em>Biometric authentication,</Em> where you enable Face ID or Touch ID as a sign-in shortcut: this is verified entirely on your device by its operating system. We never receive, see, or store your biometric data.</>,
         ]} />

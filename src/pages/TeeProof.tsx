@@ -6,17 +6,17 @@ import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
 import traceLiveTracking from "@/assets/screenshots/trace-live-tracking.jpg";
 import {
-  QrCode, MapPin, BarChart3, Shield, Leaf, Eye, Lock,
-  ArrowRight, CheckCircle2, Layers, Globe, Smartphone, Zap,
+  QrCode, MapPin, Clock, Shield, Leaf, Eye, Lock,
+  ArrowRight, CheckCircle2, Layers, Globe, Smartphone, Zap, Bell,
   CheckCheck, X, Bitcoin, Database, Workflow, TrendingUp
 } from "lucide-react";
 
 const features = [
   { icon: QrCode, title: "QR Verification", desc: "Scan any product to verify its origin, journey, and authenticity in seconds." },
   { icon: MapPin, title: "Farm-to-Export Tracking", desc: "Full supply chain visibility from farm gate to international markets." },
-  { icon: BarChart3, title: "Sustainability Scoring", desc: "Automated ESG metrics and carbon footprint tracking for every product." },
+  { icon: Clock, title: "Freshness Tracking", desc: "Set a shelf-life timer per batch and see live fresh, approaching-expiry or expired status based on the last recorded event." },
   { icon: Shield, title: "Tamper-Proof Records", desc: "Blockchain-backed immutable audit trail no one can alter." },
-  { icon: Eye, title: "Real-Time Monitoring", desc: "Live dashboards for temperature, humidity, and location tracking." },
+  { icon: Eye, title: "Real-Time Monitoring", desc: "A live GPS map of every tracked batch, with blockchain verification status at a glance." },
   { icon: Lock, title: "Compliance Ready", desc: "Built-in support for EU Deforestation Regulation, EUDR, and ISO standards." },
 ];
 
@@ -29,16 +29,16 @@ const useCases = [
 
 const freeIncludes = [
   "Batch tracking, QR verification pages and the real-time dashboard",
-  "Offline-first field logging with GPS and photo evidence, via Teevexa Field",
+  "Offline-first field logging with GPS and photo evidence, via TeeCapture",
   "Certificates and compliance reports",
   "Public batch verification for your buyers",
 ];
 
 
-const TeevexaTrace = () => {
+const TeeProof = () => {
   return (
     <>
-      <SEO route="/teevexa-trace" />
+      <SEO route="/teeproof" />
       {/* Hero */}
       <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 animate-fade-in">
@@ -47,13 +47,13 @@ const TeevexaTrace = () => {
               Now live on Google Play
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight">
-              Teevexa <span className="gradient-text">Trace</span>
+              Tee<span className="gradient-text">Proof</span>
             </h1>
             <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Blockchain-powered traceability platform bringing transparency, trust, and compliance to supply chains across Africa and beyond.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
+              <PlayStoreButton href={TRACE_PLAY_URL} app="TeeProof" />
               <Button variant="outline" size="lg" className="text-base px-8" asChild>
                 <a href="#features">Explore Features</a>
               </Button>
@@ -62,7 +62,7 @@ const TeevexaTrace = () => {
           <div className="flex justify-center lg:justify-end">
             <img
               src={traceLiveTracking}
-              alt="Teevexa Trace app showing a live GPS tracking map for a verified shipment"
+              alt="TeeProof app showing a live GPS tracking map for a verified shipment"
               className="w-full max-w-[280px] rounded-lg border border-border shadow-sm"
               width={777}
               height={1600}
@@ -153,7 +153,7 @@ const TeevexaTrace = () => {
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { icon: Shield, label: "Blockchain" },
-              { icon: Zap, label: "IoT Sensors" },
+              { icon: Bell, label: "Push Notifications" },
               { icon: Globe, label: "Cloud-Native" },
               { icon: Smartphone, label: "Mobile-First" },
             ].map((t) => (
@@ -194,7 +194,7 @@ const TeevexaTrace = () => {
       <section className="py-10 section-card">
         <div className="container mx-auto">
           <SectionHeading
-            label="Why Teevexa Trace"
+            label="Why TeeProof"
             title="Built for Africa, Ready for the World"
             description="Most traceability platforms are designed for Western markets and bolt on Africa as an afterthought. We started in Africa."
           />
@@ -203,21 +203,19 @@ const TeevexaTrace = () => {
               <thead>
                 <tr className="border-b border-border">
                   <th className="text-left py-3 pr-6 font-semibold text-foreground">Feature</th>
-                  <th className="py-3 px-4 text-center font-semibold text-primary">Teevexa Trace</th>
+                  <th className="py-3 px-4 text-center font-semibold text-primary">TeeProof</th>
                   <th className="py-3 px-4 text-center text-muted-foreground font-medium">Generic Platforms</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/50">
                 {[
                   ["Offline-first mobile for field agents", true, false],
-                  ["African payment & compliance integration", true, false],
                   ["EUDR & African export certification support", true, "partial"],
-                  ["Multi-language UI (Swahili, French, Arabic, English)", true, false],
                   ["QR scan with no app required (web-based)", true, "partial"],
-                  ["Farmer-level onboarding with feature phones", true, false],
+                  ["Live GPS route tracking for transport legs", true, false],
+                  ["Per-batch freshness / shelf-life tracking", true, false],
+                  ["Push alerts when a watched batch gets a new event", true, false],
                   ["Blockchain-backed immutable audit trail", true, true],
-                  ["Real-time IoT sensor integration", true, true],
-                  ["White-label enterprise deployment", true, true],
                 ].map(([feature, us, them]) => (
                   <tr key={String(feature)} className="hover:bg-muted/30 transition-colors">
                     <td className="py-3 pr-6 text-muted-foreground">{feature}</td>
@@ -246,7 +244,7 @@ const TeevexaTrace = () => {
           <SectionHeading
             label="Pricing"
             title="Free While We Launch"
-            description="Teevexa Trace and Teevexa Field are free to use today, no credit card and no trial clock. We'll introduce paid plans once the products are established, with advance notice and no data loss for existing users."
+            description="TeeProof and TeeCapture are free to use today, no credit card and no trial clock. We'll introduce paid plans once the products are established, with advance notice and no data loss for existing users."
           />
           <div className="mt-8 max-w-2xl mx-auto grid sm:grid-cols-2 gap-3">
             {freeIncludes.map((item) => (
@@ -257,7 +255,7 @@ const TeevexaTrace = () => {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" />
+            <PlayStoreButton href={TRACE_PLAY_URL} app="TeeProof" />
             <p className="mt-5 text-xs text-muted-foreground">Need an API, white-label or on-premise setup? <Link to="/contact" className="text-primary hover:underline">Talk to us</Link>.</p>
           </div>
         </div>
@@ -285,7 +283,7 @@ const TeevexaTrace = () => {
               </div>
               <h3 className="font-display font-bold text-lg mb-2">Developer API</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                Integrate Teevexa Trace into your existing systems. REST API with endpoints for batch creation, event logging, and provenance queries.
+                Integrate TeeProof into your existing systems. REST API for provenance verification and batch lookups, so your own systems can check a batch's status without opening the app.
               </p>
               <Button variant="outline" size="sm" asChild>
                 <Link to="/api-docs">View API Docs <ArrowRight className="ml-2" size={14} /></Link>
@@ -302,9 +300,9 @@ const TeevexaTrace = () => {
             Start Tracing <span className="gradient-text">Today</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Download Teevexa Trace, and pair it with Teevexa Field for your field agents.
+            Download TeeProof, and pair it with TeeCapture for your field agents.
           </p>
-          <div className="mt-8 flex justify-center"><PlayStoreButton href={TRACE_PLAY_URL} app="Teevexa Trace" /></div>
+          <div className="mt-8 flex justify-center"><PlayStoreButton href={TRACE_PLAY_URL} app="TeeProof" /></div>
         </div>
       </section>
 
@@ -312,4 +310,4 @@ const TeevexaTrace = () => {
   );
 };
 
-export default TeevexaTrace;
+export default TeeProof;

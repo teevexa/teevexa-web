@@ -2,7 +2,7 @@
 
 # Teevexa Web
 
-Marketing site, project-quote funnel, client portal and admin system for Teevexa Ltd, plus the public verification surface for the Teevexa Trace supply-chain product.
+Marketing site, project-quote funnel, client portal and admin system for Teevexa Ltd, plus the public verification surface for the TeeProof supply-chain product.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -17,21 +17,21 @@ Marketing site, project-quote funnel, client portal and admin system for Teevexa
 
 - Live site: [www.teevexa.com](https://www.teevexa.com)
 - Public batch verification: [www.teevexa.com/verify](https://www.teevexa.com/verify)
-- Teevexa Trace API docs: [www.teevexa.com/api-docs](https://www.teevexa.com/api-docs)
+- TeeProof API docs: [www.teevexa.com/api-docs](https://www.teevexa.com/api-docs)
 
 The client portal (`/client-portal`) and admin panel (`/admin`) are role-gated and not publicly browsable.
 
 ## Overview
 
-Teevexa Ltd is a Nairobi-based software studio. This repository is the company's main web platform: it is how prospective clients describe a project and get a quote, how the team runs client work (proposals, milestones, invoices, deliverables, support), and how buyers of Teevexa Trace verify the supply chain of a physical product by batch ID.
+Teevexa Ltd is a Nairobi-based software studio. This repository is the company's main web platform: it is how prospective clients describe a project and get a quote, how the team runs client work (proposals, milestones, invoices, deliverables, support), and how buyers of TeeProof verify the supply chain of a physical product by batch ID.
 
 The codebase is a single React single-page application with three gated surfaces sharing one Supabase backend:
 
 - **Public site**: company marketing pages, services, an account-less project quote funnel, consultation booking, the Trace product pages and the public batch-verification pages.
-- **Client Portal** (`client`, `trace_client` roles): a client's own projects, proposals, deliverables, invoices, files, messages and Teevexa Trace API keys.
+- **Client Portal** (`client`, `trace_client` roles): a client's own projects, proposals, deliverables, invoices, files, messages and TeeProof API keys.
 - **Admin Panel** (`admin`, `super_admin`, `project_manager`, `developer` roles): the internal CRM and project-management system the Teevexa team uses to run the business, plus a lightweight CMS for the blog, portfolio and job listings.
 
-The same Supabase project also backs the Teevexa Trace and Teevexa Field mobile apps ([teevexa-trace](https://github.com/teevexa/teevexa-trace) and [teevexa-field](https://github.com/teevexa/teevexa-field)), so a batch logged in the field app can be verified on this site the same day.
+The same Supabase project also backs the TeeProof and TeeCapture mobile apps ([teeproof](https://github.com/teevexa/teeproof) and [teecapture](https://github.com/teevexa/teecapture)), so a batch logged in the field app can be verified on this site the same day.
 
 ## Key features
 
@@ -43,7 +43,7 @@ The same Supabase project also backs the Teevexa Trace and Teevexa Field mobile 
 | Client portal | Projects, milestones and timeline, proposals the client can accept or reject, deliverables with review status, invoices, file sharing, direct messaging with the team, meeting notes and self-service API key management for the Trace API. |
 | Admin / internal CRM | Lead pipeline with an AI-drafted first-reply the team reviews and sends, consultation management, a kanban/task/milestone project tracker, time tracking, invoicing, role and team-activity management, and an audit log of sensitive actions. |
 | Content CMS | Admin-managed blog posts, portfolio case studies and job postings, each with its own public page and, at build time, its own prerendered HTML and sitemap entry. |
-| Teevexa Trace verification | Public, account-less batch lookup by ID (`/verify`, `/trace/:batchId`), a rate-limited REST API for third parties (`batch-verify`), generated PDF certificates and EUDR-style compliance reports, and optional blockchain anchoring of trace events to Polygon. |
+| TeeProof verification | Public, account-less batch lookup by ID (`/verify`, `/trace/:batchId`), a rate-limited REST API for third parties (`batch-verify`), generated PDF certificates and EUDR-style compliance reports, and optional blockchain anchoring of trace events to Polygon. |
 | Security model | Postgres row-level security on every table, a seven-role access model, a database trigger that stops anyone but a super admin from granting admin rights, rate-limited public edge functions, scoped storage policies and an audit log. |
 | SEO and accessibility | Every public route has a single source of truth for its title, description and structured data, which is rendered to real static HTML at build time (so crawlers and link previews do not depend on JavaScript), plus an auto-generated sitemap, skip links, reduced-motion support and keyboard-accessible components throughout. |
 
@@ -55,8 +55,8 @@ flowchart TB
         Public["Public site (marketing, quote funnel, batch verification)"]
         Portal["Client Portal (client, trace_client)"]
         Admin["Admin Panel (admin, super_admin, project_manager, developer)"]
-        Trace["Teevexa Trace app"]
-        Field["Teevexa Field app"]
+        Trace["TeeProof app"]
+        Field["TeeCapture app"]
     end
 
     SPA["React SPA on Vercel, prerendered HTML per route"]
@@ -224,7 +224,7 @@ To deploy a change that touches the database or edge functions:
 | --- | --- |
 | Public site, quote funnel, booking | Live |
 | Client portal, admin panel | Live |
-| Teevexa Trace verification pages and API | Live |
+| TeeProof verification pages and API | Live |
 | AI-assisted quote parsing | Implemented, off by default (requires `ANTHROPIC_API_KEY`) |
 | Zoom meeting creation on booking | Implemented, requires Zoom credentials to be configured |
 | Blockchain anchoring of trace events | Implemented, off by default (requires Polygon RPC and wallet credentials) |

@@ -1,4 +1,4 @@
-// Blockchain anchoring for Teevexa Trace supply chain events.
+// Blockchain anchoring for TeeProof supply chain events.
 //
 // Behaviour:
 //   - If POLYGON_RPC_URL or POLYGON_PRIVATE_KEY are absent, returns immediately

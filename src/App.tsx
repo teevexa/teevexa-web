@@ -31,7 +31,7 @@ const InsightDetail = lazy(() => import("@/pages/InsightDetail"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
 const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
-const TeevexaTrace = lazy(() => import("@/pages/TeevexaTrace"));
+const TeeProof = lazy(() => import("@/pages/TeeProof"));
 const TeeDesk = lazy(() => import("@/pages/TeeDesk"));
 const OpenSource = lazy(() => import("@/pages/OpenSource"));
 const CyberGuardAI = lazy(() => import("@/pages/CyberGuardAI"));
@@ -41,7 +41,7 @@ const TeeFleet = lazy(() => import("@/pages/products/TeeFleet"));
 const Accessibility = lazy(() => import("@/pages/Accessibility"));
 const Products = lazy(() => import("@/pages/Products"));
 const PrototypeToProduction = lazy(() => import("@/pages/PrototypeToProduction"));
-const TeevexaField = lazy(() => import("@/pages/TeevexaField"));
+const TeeCapture = lazy(() => import("@/pages/TeeCapture"));
 const AccountDeletion = lazy(() => import("@/pages/AccountDeletion"));
 const TraceBatch = lazy(() => import("@/pages/TraceBatch"));
 const VerifyBatch = lazy(() => import("@/pages/VerifyBatch"));
@@ -128,7 +128,7 @@ const App = () => (
 
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<InsightDetail />} />
-            <Route path="/teevexa-trace" element={<TeevexaTrace />} />
+            <Route path="/teeproof" element={<TeeProof />} />
             <Route path="/teedesk" element={<TeeDesk />} />
             <Route path="/open-source" element={<OpenSource />} />
             <Route path="/cyberguard-ai" element={<CyberGuardAI />} />
@@ -141,7 +141,7 @@ const App = () => (
             {/* Retired product URLs: keep old inbound links working */}
             <Route path="/teevexa-desk" element={<Navigate to="/teedesk" replace />} />
             <Route path="/teevexa-base" element={<Navigate to="/" replace />} />
-            <Route path="/teevexa-field" element={<TeevexaField />} />
+            <Route path="/teecapture" element={<TeeCapture />} />
             <Route path="/api-docs" element={<ApiDocs />} />
             <Route path="/start-project" element={<StartProject />} />
             <Route path="/book-consultation" element={<BookConsultation />} />

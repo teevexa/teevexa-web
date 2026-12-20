@@ -7,16 +7,16 @@ import { FIELD_PLAY_URL } from "@/lib/links";
 import fieldScanQr from "@/assets/screenshots/field-scan-qr.jpg";
 import {
   QrCode, MapPin, Camera, Wifi, WifiOff, Smartphone,
-  ClipboardList, History, GitCommitHorizontal, ArrowRight,
+  ClipboardList, History, Route, ArrowRight,
   CheckCircle2, Layers, Leaf, Factory, Truck, Package,
-  Users, ScanLine, ShieldCheck, RefreshCw, CheckCheck,
+  Users, ScanLine, ShieldCheck, RefreshCw, CheckCheck, Mic,
 } from "lucide-react";
 
 const features = [
   {
     icon: ScanLine,
     title: "QR & Barcode Scanning",
-    desc: "Scan any product, batch, or location code in under a second. Supports QR, Code128, EAN, and all common barcode formats.",
+    desc: "Scan any product, batch, or location code in under a second. Supports QR, Code 128, and EAN barcode formats.",
   },
   {
     icon: ClipboardList,
@@ -29,9 +29,9 @@ const features = [
     desc: "Generate and print QR codes for new products or batches directly from the app. Assign codes in the field without going back to the office.",
   },
   {
-    icon: GitCommitHorizontal,
-    title: "Journey Viewer",
-    desc: "See the complete traceability trail of any product by scanning it. Every step, every custodian, every timestamp: on one screen.",
+    icon: Route,
+    title: "Route Tracker",
+    desc: "Start a GPS breadcrumb trail for a transport leg. Distance, elapsed time and waypoints keep recording even if the screen locks or the app is backgrounded.",
   },
   {
     icon: MapPin,
@@ -44,6 +44,11 @@ const features = [
     desc: "Attach photos directly to events as proof. Damaged goods, quality inspections, packaging conditions, documented with a tap.",
   },
   {
+    icon: Mic,
+    title: "Voice Notes",
+    desc: "Record a short voice note on any event log, for context that's faster to say than to type.",
+  },
+  {
     icon: History,
     title: "Event History",
     desc: "Access your team's full event history. Filter by date, location, or event type. Everything your field team recorded is searchable.",
@@ -51,7 +56,7 @@ const features = [
   {
     icon: WifiOff,
     title: "Offline-First",
-    desc: "Works completely without internet. Events are stored locally and sync to Teevexa Trace automatically when connectivity is restored.",
+    desc: "Works completely without internet. Events are stored locally and sync to TeeProof automatically when connectivity is restored.",
   },
 ];
 
@@ -60,7 +65,7 @@ const workflow = [
     icon: Leaf,
     actor: "Farmer / Harvester",
     event: "Harvest",
-    desc: "Opens the app in the field, logs the harvest event (crop type, quantity, GPS location, photo) with or without internet.",
+    desc: "Opens the app in the field, logs the harvest event with location, notes, a photo and an optional voice note, with or without internet.",
   },
   {
     icon: Factory,
@@ -72,13 +77,13 @@ const workflow = [
     icon: ShieldCheck,
     actor: "Quality Inspector",
     event: "Inspection",
-    desc: "Scans the product, attaches inspection photos, signs off digitally. Fail events trigger alerts on the Teevexa Trace dashboard.",
+    desc: "Scans the product, attaches inspection photos and notes. Anyone watching this batch on the TeeProof dashboard is notified the moment it's logged.",
   },
   {
     icon: Truck,
     actor: "Logistics / Driver",
     event: "Shipment",
-    desc: "Logs departure, GPS location, temperature reading. Logs arrival at destination. Every handoff is recorded.",
+    desc: "Logs departure and starts a live Route Tracker session for the leg: GPS breadcrumb trail, distance and elapsed time, recorded even if the phone is locked.",
   },
   {
     icon: Package,
@@ -88,9 +93,9 @@ const workflow = [
   },
 ];
 
-const TeevexaField = () => (
+const TeeCapture = () => (
   <>
-    <SEO route="/teevexa-field" />
+    <SEO route="/teecapture" />
 
     {/* ── Hero ── */}
     <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
@@ -101,26 +106,26 @@ const TeevexaField = () => (
             <span className="text-xs font-bold uppercase tracking-widest text-primary">Teevexa Product</span>
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight mb-6">
-            Teevexa <span className="gradient-text">Field</span>
+            Tee<span className="gradient-text">Capture</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed mb-4">
             The offline-first mobile app that puts supply chain traceability in the hands of every field agent, whether they have internet or not.
           </p>
           <p className="text-sm text-muted-foreground mb-10">
-            Part of the <Link to="/teevexa-trace" className="text-primary hover:underline font-medium">Teevexa Trace</Link> ecosystem ·
+            Part of the <Link to="/teeproof" className="text-primary hover:underline font-medium">TeeProof</Link> ecosystem ·
             Now on Google Play · Works in remote areas with zero connectivity
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <PlayStoreButton href={FIELD_PLAY_URL} app="Teevexa Field" />
+            <PlayStoreButton href={FIELD_PLAY_URL} app="TeeCapture" />
             <Button variant="outline" size="lg" className="text-base px-8" asChild>
-              <Link to="/teevexa-trace">Explore Teevexa Trace <ArrowRight className="ml-2" size={18} /></Link>
+              <Link to="/teeproof">Explore TeeProof <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
           </div>
         </div>
         <div className="flex justify-center lg:justify-end">
           <img
             src={fieldScanQr}
-            alt="Teevexa Field app showing the QR code scanner used to identify a product batch"
+            alt="TeeCapture app showing the QR code scanner used to identify a product batch"
             className="w-full max-w-[280px] rounded-lg border border-border shadow-sm"
             width={768}
             height={1600}
@@ -139,14 +144,14 @@ const TeevexaField = () => (
             </div>
             <div className="flex-1">
               <h2 className="font-display font-bold text-xl mb-2">
-                Teevexa Field is the field arm of Teevexa Trace
+                TeeCapture is the field arm of TeeProof
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Teevexa Trace and Teevexa Field are both mobile apps, live on Google Play. Trace is where you monitor and manage: real-time verification, blockchain anchoring, certificates and the API. Field is what your supply chain workers carry in their pocket to log events on the ground. Together they close the loop: events recorded in the field appear in Trace in real time (or when connectivity returns). Every Teevexa Trace plan includes the Field app for all your team members.
+                TeeProof and TeeCapture are both mobile apps, live on Google Play. TeeProof is where you monitor and manage: real-time verification, blockchain anchoring, certificates and the API. TeeCapture is what your supply chain workers carry in their pocket to log events on the ground. Together they close the loop: events recorded in the field appear in TeeProof in real time (or when connectivity returns). Every TeeProof plan includes TeeCapture for all your team members.
               </p>
             </div>
             <Button variant="outline" size="sm" asChild className="shrink-0">
-              <Link to="/teevexa-trace">View Teevexa Trace <ArrowRight className="ml-1.5" size={14} /></Link>
+              <Link to="/teeproof">View TeeProof <ArrowRight className="ml-1.5" size={14} /></Link>
             </Button>
           </div>
         </div>
@@ -187,7 +192,7 @@ const TeevexaField = () => (
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Wifi className="text-primary" size={20} />
               </div>
-              <h3 className="font-display font-semibold">How Teevexa Field Works</h3>
+              <h3 className="font-display font-semibold">How TeeCapture Works</h3>
             </div>
             <ul className="space-y-3">
               {[
@@ -234,7 +239,7 @@ const TeevexaField = () => (
         <SectionHeading
           label="The Field Workflow"
           title="Every Actor. Every Handoff. Recorded."
-          description="Teevexa Field gives every player in your supply chain a structured way to record their step, and prove they did it."
+          description="TeeCapture gives every player in your supply chain a structured way to record their step, and prove they did it."
         />
         <div className="mt-8 relative">
           <div className="absolute left-6 top-8 bottom-8 w-px bg-border/60 hidden md:block" />
@@ -259,7 +264,7 @@ const TeevexaField = () => (
           </div>
         </div>
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          The complete journey is anchored to the blockchain and surfaced on the Teevexa Trace dashboard, ready for audit, certification, or consumer QR verification.
+          The complete journey is anchored to the blockchain and surfaced on the TeeProof dashboard, ready for audit, certification, or consumer QR verification.
         </p>
       </div>
     </section>
@@ -276,7 +281,7 @@ const TeevexaField = () => (
           {[
             { icon: Smartphone, title: "iOS", desc: "Planned. Get in touch if you need iPhone support for your field team." },
             { icon: Smartphone, title: "Android", desc: "Available now on Google Play." },
-            { icon: Users, title: "Team Management", desc: "Manage field agent accounts and permissions from the Teevexa Trace dashboard." },
+            { icon: Users, title: "Team Management", desc: "Manage field agent accounts and permissions from the TeeProof dashboard." },
           ].map((item) => (
             <div key={item.title} className="bg-card border border-border shadow-sm rounded-lg p-6 group hover:border-primary/40 transition-all hover:-translate-y-1">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
@@ -290,22 +295,23 @@ const TeevexaField = () => (
       </div>
     </section>
 
-    {/* ── What's included with Trace ── */}
+    {/* ── What's included with TeeProof ── */}
     <section className="py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Free to use"
           title="Free for Your Whole Field Team"
-          description="Teevexa Field and Teevexa Trace are free while we launch, so your entire field team can get started today."
+          description="TeeCapture and TeeProof are free while we launch, so your entire field team can get started today."
         />
         <div className="mt-8 grid sm:grid-cols-2 gap-4">
           {[
             "Add your field agents at no cost during launch",
-            "Real-time sync between Field app and Trace dashboard",
-            "All events logged in Field appear instantly in your audit trail",
-            "Field-generated QR codes integrate with Trace verification flow",
+            "Real-time sync between TeeCapture and the TeeProof dashboard",
+            "All events logged in TeeCapture appear instantly in your audit trail",
+            "Field-generated QR codes integrate with TeeProof's verification flow",
             "Admin controls: activate, deactivate, or reassign field agents from the dashboard",
             "Audit log of every event by every agent, timestamped and GPS-tagged",
+            "Save recurring events as templates and log them again in one tap",
           ].map((item) => (
             <div key={item} className="flex items-start gap-3 bg-card border border-border shadow-sm rounded-lg p-4 hover:border-primary/30 transition-colors">
               <CheckCheck size={15} className="text-primary mt-0.5 shrink-0" />
@@ -324,10 +330,10 @@ const TeevexaField = () => (
           Put Traceability in Every <span className="gradient-text">Field Agent's Pocket</span>
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-10">
-          Teevexa Field is live on Google Play. Download it, or book a demo to see the full Teevexa ecosystem in action.
+          TeeCapture is live on Google Play. Download it, or book a demo to see the full Teevexa product lineup in action.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <PlayStoreButton href={FIELD_PLAY_URL} app="Teevexa Field" className="px-10" />
+          <PlayStoreButton href={FIELD_PLAY_URL} app="TeeCapture" className="px-10" />
           <Button variant="outline" size="lg" className="px-10 text-base bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10" asChild>
             <Link to="/book-consultation">Book a Demo</Link>
           </Button>
@@ -337,4 +343,4 @@ const TeevexaField = () => (
   </>
 );
 
-export default TeevexaField;
+export default TeeCapture;

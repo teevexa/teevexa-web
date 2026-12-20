@@ -45,7 +45,7 @@ export const globalJsonLd = (): JsonLd[] => [
     logo: `${SITE_URL}/icon-512.png`,
     image: DEFAULT_OG_IMAGE,
     description:
-      "Teevexa is a technology company that builds its own software products, including Teevexa Trace and Teevexa Field for supply chain traceability, alongside custom software, AI solutions and automation systems for businesses, organisations and government institutions worldwide.",
+      "Teevexa is a technology company that builds its own software products, including TeeProof and TeeCapture for supply chain traceability, alongside custom software, AI solutions and automation systems for businesses, organisations and government institutions worldwide.",
     email: "hello@teevexa.com",
     telephone: "+254783797132",
     foundingDate: "2026-03-03",

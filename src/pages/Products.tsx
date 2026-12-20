@@ -22,20 +22,20 @@ interface LiveProduct {
 const liveProducts: LiveProduct[] = [
   {
     icon: QrCode,
-    name: "Teevexa Trace",
+    name: "TeeProof",
     badge: "Live on Google Play",
     desc: "Supply chain traceability for producers, exporters and buyers: batch tracking, QR verification, certificates and compliance reports.",
     tags: ["Supply chain", "QR verification", "Blockchain anchoring"],
-    page: "/teevexa-trace",
+    page: "/teeproof",
     action: { label: "Get it on Google Play", href: TRACE_PLAY_URL },
   },
   {
     icon: Smartphone,
-    name: "Teevexa Field",
+    name: "TeeCapture",
     badge: "Live on Google Play",
     desc: "The offline-first companion for field agents: log events, scan QR codes, and capture GPS and photo evidence with no internet connection.",
     tags: ["Offline-first", "GPS & photos", "Sync"],
-    page: "/teevexa-field",
+    page: "/teecapture",
     action: { label: "Get it on Google Play", href: FIELD_PLAY_URL },
   },
   {

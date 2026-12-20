@@ -23,13 +23,13 @@ const timeline = [
   },
   {
     year: "2026",
-    title: "Building Teevexa Trace",
-    desc: "The supply chain traceability problem becomes a product. Work begins on Teevexa Trace and its offline-first companion, Teevexa Field, so producers can prove provenance to global buyers.",
+    title: "Building TeeProof",
+    desc: "The supply chain traceability problem becomes a product. Work begins on TeeProof and its offline-first companion, TeeCapture, so producers can prove provenance to global buyers.",
   },
   {
     year: "2026",
-    title: "Trace and Field go live",
-    desc: "Teevexa Trace and Teevexa Field launch on Google Play. Alongside our own products, we build custom software, AI agents and production-ready apps for clients worldwide.",
+    title: "TeeProof and TeeCapture go live",
+    desc: "TeeProof and TeeCapture launch on Google Play. Alongside our own products, we build custom software, AI agents and production-ready apps for clients worldwide.",
   },
 ];
 
@@ -53,7 +53,7 @@ const About = () => (
             <span className="gradient-text">a Mark</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
-            A Nairobi-born, Kenya-registered technology company. We design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions, as well as our own supply chain products, live on Google Play.
+            A Nairobi-born, Kenya-registered technology company. We design, develop and deliver custom software, AI solutions and automation systems for businesses, organisations and government institutions, as well as our own supply chain products, TeeProof and TeeCapture, live on Google Play.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button size="lg" className=""asChild>
@@ -92,7 +92,7 @@ const About = () => (
                 Most technology companies are built by people who love technology. Teevexa was built by someone who loves <span className="text-foreground font-medium">process integrity</span>: knowing what happened, when, and being able to prove it.
               </p>
               <p>
-                That instinct led us to supply chains. Producers make excellent products but often can't prove where they came from, and lose premium markets because of it. So we built <span className="text-primary font-semibold">Teevexa Trace</span> and <span className="text-primary font-semibold">Teevexa Field</span>, now live on Google Play.
+                That instinct led us to supply chains. Producers make excellent products but often can't prove where they came from, and lose premium markets because of it. So we built <span className="text-primary font-semibold">TeeProof</span> and <span className="text-primary font-semibold">TeeCapture</span>, now live on Google Play.
               </p>
               <p>
                 Building those products made us a strong engineering team, and we apply the same standards to client work: custom software, AI solutions, automation systems and modernising existing applications so they are ready for real users. Teevexa Ltd was incorporated in Kenya on <span className="text-foreground font-semibold">3rd March 2026</span>.
@@ -274,14 +274,14 @@ const About = () => (
           Ready to Build <span className="gradient-text">With Us?</span>
         </h2>
         <p className="text-muted-foreground mb-10 leading-relaxed">
-          Whether you want to start a project, explore Teevexa Trace, or join our growing team, we'd love to hear from you.
+          Whether you want to start a project, explore TeeProof, or join our growing team, we'd love to hear from you.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" className="px-8" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
           <Button variant="outline" size="lg" className="px-8 bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10 hover:border-foreground/50" asChild>
-            <Link to="/teevexa-trace">Explore Teevexa Trace</Link>
+            <Link to="/teeproof">Explore TeeProof</Link>
           </Button>
         </div>
       </div>

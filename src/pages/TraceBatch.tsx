@@ -270,7 +270,7 @@ export default function TraceBatch() {
     if (navigator.share && product) {
       try {
         await navigator.share({
-          title: `${product.product_name} | Teevexa Trace`,
+          title: `${product.product_name} | TeeProof`,
           text: `Verify the supply chain of ${product.product_name} (Batch: ${batchId})`,
           url: window.location.href,
         });
@@ -289,7 +289,7 @@ export default function TraceBatch() {
       if (!token) {
         toast({
           title: "Sign in to download the certificate",
-          description: "Certificates are issued to Teevexa Trace account holders.",
+          description: "Certificates are issued to TeeProof account holders.",
           action: (
             <ToastAction altText="Sign in" onClick={() => navigate(`/auth?redirect=${encodeURIComponent(`/trace/${batchId}`)}`)}>
               Sign in
@@ -306,7 +306,7 @@ export default function TraceBatch() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Teevexa-Certificate-${batchId}.pdf`;
+      a.download = `TeeProof-Certificate-${batchId}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
     } catch {
@@ -334,7 +334,7 @@ export default function TraceBatch() {
   if (notFound) {
     return (
       <>
-        <SEO title="Batch Not Found | Teevexa Trace" description="This product batch could not be found." noindex />
+        <SEO title="Batch Not Found | TeeProof" description="This product batch could not be found." noindex />
         <div className="min-h-screen gradient-hero flex items-center justify-center pt-16 pb-16 px-4">
           <div className="text-center max-w-md">
             <div className="w-20 h-20 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center mx-auto mb-6">
@@ -351,7 +351,7 @@ export default function TraceBatch() {
                 <Link to="/verify">Try Another Batch</Link>
               </Button>
               <Button asChild className="">
-                <Link to="/teevexa-trace">About Teevexa Trace</Link>
+                <Link to="/teeproof">About TeeProof</Link>
               </Button>
             </div>
           </div>
@@ -365,7 +365,7 @@ export default function TraceBatch() {
   return (
     <>
       <SEO
-        title={`${product.product_name} | Verified | Teevexa Trace`}
+        title={`${product.product_name} | Verified | TeeProof`}
         description={`Verify the complete supply chain of ${product.product_name} (Batch: ${product.batch_id}) from ${product.origin ?? "origin"} to destination. ${events.length} events recorded, ${onChainEvents.length} anchored on Polygon blockchain.`}
         canonical={`/trace/${product.batch_id}`}
         noindex
@@ -643,8 +643,8 @@ export default function TraceBatch() {
           <div className="text-center pt-4 pb-2">
             <p className="text-xs text-muted-foreground mb-4">
               Powered by{" "}
-              <Link to="/teevexa-trace" className="text-primary hover:underline font-medium">
-                Teevexa Trace
+              <Link to="/teeproof" className="text-primary hover:underline font-medium">
+                TeeProof
               </Link>
               : Blockchain-secured supply chain provenance
             </p>
@@ -653,7 +653,7 @@ export default function TraceBatch() {
                 <Link to="/verify">Verify Another Batch</Link>
               </Button>
               <Button asChild size="sm" className="">
-                <Link to="/teevexa-trace">Get Teevexa Trace for Your Business</Link>
+                <Link to="/teeproof">Get TeeProof for Your Business</Link>
               </Button>
             </div>
           </div>

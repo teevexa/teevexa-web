@@ -38,8 +38,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Products",
     links: [
-      { label: "Teevexa Trace", to: "/teevexa-trace" },
-      { label: "Teevexa Field", to: "/teevexa-field" },
+      { label: "TeeProof", to: "/teeproof" },
+      { label: "TeeCapture", to: "/teecapture" },
       { label: "TeeFlow", to: "/products/teeflow" },
       { label: "TeeFleet", to: "/products/teefleet" },
     ],

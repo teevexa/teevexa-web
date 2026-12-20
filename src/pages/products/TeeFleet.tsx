@@ -18,7 +18,7 @@ const modules = [
   { icon: Bus, name: "Fleet operations", desc: "Vehicle, driver and trip records in one place." },
   { icon: Wallet, name: "Digital fare collection", desc: "Recording fares against a trip and a vehicle, built on licensed payment rails (M-Pesa, Airtel Money)." },
   { icon: Truck, name: "Settlement & reconciliation", desc: "Splitting collected revenue accurately between driver, owner and SACCO, the product's real domain complexity." },
-  { icon: MapPin, name: "Fleet monitoring", desc: "Likely GPS-based vehicle tracking, in the spirit of (but separate from) Teevexa Trace Field's location tooling." },
+  { icon: MapPin, name: "Fleet monitoring", desc: "Likely GPS-based vehicle tracking, in the spirit of (but separate from) TeeCapture's location tooling." },
 ];
 
 const TeeFleet = () => {

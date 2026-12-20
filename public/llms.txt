@@ -17,10 +17,10 @@ Teevexa Ltd is a Kenya-registered, AI-native product engineering company founded
 
 ## Products
 
-- [Teevexa Trace](https://www.teevexa.com/teevexa-trace): Supply chain traceability app with QR verification and blockchain-anchored audit trails. Live on Google Play.
-- [Teevexa Field](https://www.teevexa.com/teevexa-field): Offline-first companion app for supply chain field agents. Live on Google Play.
+- [TeeProof](https://www.teevexa.com/teeproof): Supply chain traceability app with QR verification and blockchain-anchored audit trails. Live on Google Play.
+- [TeeCapture](https://www.teevexa.com/teecapture): Offline-first companion app for supply chain field agents. Live on Google Play.
 - [Public batch verification](https://www.teevexa.com/verify): Account-less lookup of a product's supply chain history by batch ID.
-- [Teevexa Trace API docs](https://www.teevexa.com/api-docs): REST API for programmatic batch verification.
+- [TeeProof API docs](https://www.teevexa.com/api-docs): REST API for programmatic batch verification.
 
 ## SaaS products
 

@@ -1,7 +1,7 @@
 import SEO from "@/components/SEO";
 
 const STEPS = [
-  { n: "1", text: "Open the Teevexa Trace or Teevexa Trace Field app on your device." },
+  { n: "1", text: "Open the TeeProof or TeeCapture app on your device." },
   { n: "2", text: "Sign in to your account." },
   { n: "3", text: 'Navigate to the Settings tab (⚙️) at the bottom of the screen.' },
   { n: "4", text: 'Scroll to the "Danger Zone" section at the bottom of the page.' },
@@ -38,7 +38,7 @@ export default function AccountDeletion() {
               Delete Your Account
             </h1>
             <p className="text-muted-foreground text-base leading-relaxed">
-              You can permanently delete your Teevexa Trace or Teevexa Trace Field account
+              You can permanently delete your TeeProof or TeeCapture account
               directly from within the app. This page explains what happens when you do.
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function AccountDeletion() {
               manual deletion request by emailing us. We will process your request within 30 days.
             </p>
             <a
-              href="mailto:support@teevexa.com?subject=Account%20Deletion%20Request&body=Please%20delete%20my%20Teevexa%20Trace%20account.%0A%0AEmail%20address%20associated%20with%20the%20account%3A%20"
+              href="mailto:support@teevexa.com?subject=Account%20Deletion%20Request&body=Please%20delete%20my%20TeeProof%20or%20TeeCapture%20account.%0A%0AEmail%20address%20associated%20with%20the%20account%3A%20"
               className="inline-flex items-center gap-2 bg-primary text-white text-sm font-semibold px-5 py-3 rounded-lg hover:opacity-90 transition-opacity"
             >
               Email support@teevexa.com →
@@ -112,9 +112,9 @@ export default function AccountDeletion() {
           {/* Footer note */}
           <p className="text-xs text-muted-foreground/60 leading-relaxed">
             This page applies to the{" "}
-            <strong className="text-muted-foreground">Teevexa Trace</strong> and{" "}
-            <strong className="text-muted-foreground">Teevexa Trace Field</strong> mobile
-            applications published on Google Play and the Apple App Store by Teevexa.
+            <strong className="text-muted-foreground">TeeProof</strong> and{" "}
+            <strong className="text-muted-foreground">TeeCapture</strong> mobile
+            applications published on Google Play by Teevexa.
             For general privacy questions, see our{" "}
             <a href="/legal/privacy-policy" className="text-primary hover:underline">Privacy Policy</a>.
           </p>

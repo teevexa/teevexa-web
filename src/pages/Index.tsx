@@ -143,13 +143,13 @@ const Index = () => (
         <SectionHeading
           label="Our Products"
           title="We build our own products too"
-          description="Teevexa Trace and Teevexa Field are both mobile apps, live on Google Play, that work together as one traceability system: Trace for real-time monitoring and verification, Field for agents capturing events on the ground. Beyond client work, these are real products we design, ship and run ourselves."
+          description="TeeProof and TeeCapture are both mobile apps, live on Google Play, that work together as one traceability system: TeeProof for real-time monitoring and verification, TeeCapture for agents capturing events on the ground. Beyond client work, these are real products we design, ship and run ourselves."
         />
         <div className="mt-8 max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
           <div className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-5">
             <img
               src={traceSignup}
-              alt="Teevexa Trace app sign-up screen, showing blockchain-verified supply chain branding"
+              alt="TeeProof app sign-up screen, showing blockchain-verified supply chain branding"
               className="w-full max-w-[180px] mx-auto rounded-lg border border-border shadow-sm"
               width={777}
               height={1600}
@@ -159,18 +159,18 @@ const Index = () => (
                 <QrCode className="text-primary" size={18} />
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-[#065e69] dark:text-primary">Live on Google Play</span>
               </div>
-              <h3 className="font-display font-bold text-xl mb-1.5">Teevexa Trace</h3>
+              <h3 className="font-display font-bold text-xl mb-1.5">TeeProof</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 The monitoring app: QR verification, a tamper-evident audit trail with blockchain anchoring,
                 and EUDR &amp; export compliance reports.
               </p>
             </div>
-            <Button asChild className="mt-auto"><Link to="/teevexa-trace">Explore Teevexa Trace <ArrowRight className="ml-2" size={16} /></Link></Button>
+            <Button asChild className="mt-auto"><Link to="/teeproof">Explore TeeProof <ArrowRight className="ml-2" size={16} /></Link></Button>
           </div>
           <div className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-5">
             <img
               src={fieldSignin}
-              alt="Teevexa Field app sign-in screen for field agents, showing GPS-verified, blockchain-anchored branding"
+              alt="TeeCapture app sign-in screen for field agents, showing GPS-verified, blockchain-anchored branding"
               className="w-full max-w-[180px] mx-auto rounded-lg border border-border shadow-sm"
               width={772}
               height={1600}
@@ -180,13 +180,13 @@ const Index = () => (
                 <Smartphone className="text-primary" size={18} />
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent/15 text-warning dark:text-accent">Live on Google Play</span>
               </div>
-              <h3 className="font-display font-bold text-xl mb-1.5">Teevexa Field</h3>
+              <h3 className="font-display font-bold text-xl mb-1.5">TeeCapture</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 The mobile companion: offline-first event logging, QR scanning, GPS tagging and
-                photo evidence for field agents, included with Teevexa Trace.
+                photo evidence for field agents, included with TeeProof.
               </p>
             </div>
-            <Button asChild className="mt-auto"><Link to="/teevexa-field">Explore Teevexa Field <ArrowRight className="ml-2" size={16} /></Link></Button>
+            <Button asChild className="mt-auto"><Link to="/teecapture">Explore TeeCapture <ArrowRight className="ml-2" size={16} /></Link></Button>
           </div>
         </div>
         <div className="mt-8 max-w-3xl mx-auto text-center">

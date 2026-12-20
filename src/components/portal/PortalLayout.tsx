@@ -54,9 +54,9 @@ const PortalLayout = () => {
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <div className="bg-card border border-border shadow-sm rounded-lg p-8 max-w-md text-center space-y-4">
           <Smartphone className="mx-auto text-primary" size={36} />
-          <h1 className="font-display font-bold text-2xl">Use the Teevexa Field app</h1>
+          <h1 className="font-display font-bold text-2xl">Use the TeeCapture app</h1>
           <p className="text-sm text-muted-foreground">Your account is for field work, which happens in the mobile app. The client portal on the website isn't needed for it.</p>
-          <div className="flex justify-center"><PlayStoreButton href={FIELD_PLAY_URL} app="Teevexa Field" /></div>
+          <div className="flex justify-center"><PlayStoreButton href={FIELD_PLAY_URL} app="TeeCapture" /></div>
           <Button variant="ghost" size="sm" onClick={logout}>Sign out</Button>
         </div>
       </div>

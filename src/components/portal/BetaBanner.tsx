@@ -93,7 +93,7 @@ export function BetaBanner() {
 
       <div className="flex items-center gap-2 shrink-0">
         <Link
-          to="/teevexa-trace"
+          to="/teeproof"
           className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors ${
             isUrgent
               ? "border-destructive/60 text-destructive hover:bg-destructive/10"
