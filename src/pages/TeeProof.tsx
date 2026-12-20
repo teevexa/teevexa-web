@@ -75,6 +75,9 @@ const TeeProof = () => {
       <section className="section-teal py-10">
         <div className="container mx-auto text-center">
           <SectionHeading label="The Problem" title="Supply Chains Lack Transparency" />
+          <p className="mt-4 max-w-2xl mx-auto text-sm text-muted-foreground">
+            Buyers increasingly require proof of where a product came from before they'll pay for it, especially with regulations like the EU Deforestation Regulation now in force. Producers who can't show that proof don't always get rejected outright: more often, they just lose access to the premium markets and buyers that pay the most for it.
+          </p>
           <div className="mt-8 grid md:grid-cols-3 gap-6">
             {[
               { stat: "$467B", label: "in counterfeit goods traded globally each year", source: "OECD/EUIPO, 2021" },
