@@ -65,8 +65,8 @@ const TermsOfService = () => (
       </p>
       <p>
         Separately from SOW-based consulting engagements, TEEVEXA also builds, publishes and operates its own
-        branded products: TeeProof, TeeCapture, TeeFlow, open-source projects such as TeeDesk, CyberGuard AI
-        and IoT Custodian, and products still in development such as TeeFleet. Section 17 sets out the specific
+        branded products: TeeProof, TeeCapture, TeeFlow, the open-source project TeeDesk,
+        and products still in development such as TeeFleet. Section 17 sets out the specific
         terms that apply to those products, instead of or in addition to the SOW-based terms elsewhere in these Terms.
       </p>
     </LegalSection>
@@ -333,7 +333,7 @@ const TermsOfService = () => (
       </LegalSubSection>
       <LegalSubSection title="17.7 Open-Source Software We Publish">
         <p>
-          TeeDesk, CyberGuard AI and IoT Custodian are published under their own open-source licence (see each
+          TeeDesk is published under its own open-source licence (see the
           project's repository for the exact licence and its terms). We provide this software <Em>"AS IS"</Em> with
           no warranty, support obligation, or service-level commitment beyond what that licence states. If you
           deploy and operate it yourself, you are solely responsible for your own deployment, its compliance with

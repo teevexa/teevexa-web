@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Github, MessageSquare, Radio, ShieldAlert } from "lucide-react";
+import { ArrowRight, Github, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
-import { TEEDESK_REPO, CYBERGUARD_REPO, IOT_CUSTODIAN_REPO } from "@/lib/links";
+import { TEEDESK_REPO } from "@/lib/links";
 
 const projects = [
   {
@@ -14,24 +14,6 @@ const projects = [
     tags: ["Python", "WebSockets", "RAG", "Ollama", "WhatsApp"],
     repo: TEEDESK_REPO,
     page: "/teedesk",
-  },
-  {
-    icon: ShieldAlert,
-    name: "CyberGuard AI",
-    tagline: "AI-enhanced cybersecurity threat detector",
-    desc: "A lightweight threat-detection dashboard for teams too small for an enterprise SIEM: ingest network traffic, score it for anomalies with a real trained ML model, get alerted over Slack, email or webhook, and get plain-language triage help from a locally-run AI assistant, with no third-party API spend.",
-    tags: ["Python", "Machine learning", "Security", "Apache 2.0"],
-    repo: CYBERGUARD_REPO,
-    page: "/cyberguard-ai",
-  },
-  {
-    icon: Radio,
-    name: "IoT Custodian",
-    tagline: "Device monitoring and incident response",
-    desc: "Real-time telemetry monitoring for a connected device fleet: a two-layer anomaly detector (statistical baseline plus a trained isolation-forest model), incident management, CVE intelligence and native Slack/PagerDuty/Opsgenie alert routing.",
-    tags: ["React", "Supabase", "Edge Functions", "MIT"],
-    repo: IOT_CUSTODIAN_REPO,
-    page: "/iot-custodian",
   },
 ];
 
@@ -45,7 +27,7 @@ const OpenSource = () => (
     </section>
 
     <section className="py-10">
-      <div className="container mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="container mx-auto grid gap-6 max-w-md mx-auto">
         {projects.map((p) => (
           <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-8 flex flex-col gap-5 hover:border-primary/40 hover:shadow-md transition-all duration-300">
             <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center"><p.icon className="text-primary" size={24} /></div>

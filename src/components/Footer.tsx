@@ -55,8 +55,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: "Open Source",
     links: [
       { label: "TeeDesk", to: "/teedesk" },
-      { label: "CyberGuard AI", to: "/cyberguard-ai" },
-      { label: "IoT Custodian", to: "/iot-custodian" },
     ],
   },
   {

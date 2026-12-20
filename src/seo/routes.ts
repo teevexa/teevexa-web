@@ -4,7 +4,7 @@
 
 import { prototypeFaqs, contactFaqGroups, teeflowFaqs } from "../content/faqs";
 import {
-  CYBERGUARD_REPO, FIELD_PLAY_URL, IOT_CUSTODIAN_REPO, TEEDESK_REPO, TRACE_PLAY_URL,
+  FIELD_PLAY_URL, TEEDESK_REPO, TRACE_PLAY_URL,
   androidAppLd, faqLd, openSourceLd, serviceLd, webAppLd, webPageLd, type JsonLd,
 } from "./site";
 
@@ -166,7 +166,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/products": {
     title: "Teevexa Products: Live, Open Source & In Development",
     description:
-      "Teevexa's own products: Trace, Field and TeeFlow (live), open-source TeeDesk, CyberGuard AI and IoT Custodian, plus TeeFleet in development.",
+      "Teevexa's own products: TeeProof, TeeCapture and TeeFlow (live), open-source TeeDesk, plus TeeFleet in development.",
     crumb: "Products",
     changefreq: "weekly",
     priority: 0.8,
@@ -237,7 +237,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/open-source": {
     title: "Open-Source Projects by Teevexa",
     description:
-      "Open-source projects by Teevexa for developers to use and contribute to: TeeDesk AI customer support, CyberGuard AI threat detection and IoT Custodian.",
+      "Open-source projects by Teevexa for developers to use and contribute to, including TeeDesk, an AI customer support platform.",
     crumb: "Open Source",
     changefreq: "monthly",
     priority: 0.6,
@@ -250,24 +250,6 @@ export const PAGES: Record<string, PageMeta> = {
     changefreq: "monthly",
     priority: 0.6,
     jsonLd: [openSourceLd("TeeDesk", "Open-source AI-powered customer support platform.", "/teedesk", TEEDESK_REPO, "Python")],
-  },
-  "/cyberguard-ai": {
-    title: "CyberGuard AI | Open-Source Threat Detection",
-    description:
-      "Open-source AI threat detection for small teams: ML anomaly scoring on network traffic, Slack, email and webhook alerts, and a local AI triage assistant.",
-    crumb: "CyberGuard AI",
-    changefreq: "monthly",
-    priority: 0.6,
-    jsonLd: [openSourceLd("CyberGuard AI", "AI-enhanced cybersecurity threat detector.", "/cyberguard-ai", CYBERGUARD_REPO, "Python", "https://www.apache.org/licenses/LICENSE-2.0")],
-  },
-  "/iot-custodian": {
-    title: "IoT Custodian | Open-Source Device Monitoring",
-    description:
-      "Open-source real-time IoT device monitoring, anomaly detection and incident response for organisations running fleets of connected devices.",
-    crumb: "IoT Custodian",
-    changefreq: "monthly",
-    priority: 0.6,
-    jsonLd: [openSourceLd("IoT Custodian", "Open-source device monitoring, anomaly detection and incident response.", "/iot-custodian", IOT_CUSTODIAN_REPO, "TypeScript", "https://opensource.org/license/mit/")],
   },
 
   "/products/teeflow": {

@@ -213,7 +213,7 @@ const PrivacyPolicy = () => (
         In addition to the consulting and project-based services described elsewhere in this policy, TEEVEXA
         builds, publishes and operates its own branded products: <Em>TeeProof</Em> and <Em>TeeCapture</Em>
         (free supply chain traceability apps), <Em>TeeFlow</Em> (a self-serve subscription business management
-        platform), open-source projects such as <Em>TeeDesk</Em>, <Em>CyberGuard AI</Em> and <Em>IoT Custodian</Em>,
+        platform), the open-source project <Em>TeeDesk</Em>,
         and products still in development such as <Em>TeeFleet</Em>. This section explains how data is handled
         specifically for each of these, since the data practices differ by product.
       </p>
@@ -289,8 +289,8 @@ const PrivacyPolicy = () => (
       </LegalSubSection>
       <LegalSubSection title="13.6 Open-Source Software We Publish">
         <p>
-          TeeDesk, CyberGuard AI and IoT Custodian are source code we publish on GitHub under an open-source
-          licence (MIT or Apache 2.0, as stated in each project's repository), for anyone to download and run on
+          TeeDesk is source code we publish on GitHub under an open-source
+          licence (MIT, as stated in the project's repository), for anyone to download and run on
           infrastructure of their own choosing.
         </p>
         <p>

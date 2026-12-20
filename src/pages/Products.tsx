@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Github, MessageSquare, QrCode, Radio, ShieldAlert, ShoppingCart, Smartphone } from "lucide-react";
+import { ArrowRight, Github, MessageSquare, QrCode, ShoppingCart, Smartphone } from "lucide-react";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CYBERGUARD_REPO, FIELD_PLAY_URL, IOT_CUSTODIAN_REPO, TEEDESK_REPO, TRACE_PLAY_URL } from "@/lib/links";
+import { FIELD_PLAY_URL, TEEDESK_REPO, TRACE_PLAY_URL } from "@/lib/links";
 import { commercialProducts } from "@/content/products";
 
 const TEEFLOW_SIGNUP_LINK = "https://teeflow.teevexa.com/signup";
@@ -59,22 +59,6 @@ const openSourceProducts: LiveProduct[] = [
     tags: ["Python", "RAG", "Ollama", "WhatsApp", "MIT"],
     page: "/teedesk",
     action: { label: "View on GitHub", href: TEEDESK_REPO },
-  },
-  {
-    icon: ShieldAlert,
-    name: "CyberGuard AI",
-    desc: "AI-enhanced threat detection for teams too small for an enterprise SIEM: ML anomaly scoring, Slack/email/webhook alerts and a local AI triage assistant.",
-    tags: ["Python", "Machine learning", "Security", "Apache 2.0"],
-    page: "/cyberguard-ai",
-    action: { label: "View on GitHub", href: CYBERGUARD_REPO },
-  },
-  {
-    icon: Radio,
-    name: "IoT Custodian",
-    desc: "Real-time device monitoring, anomaly detection and incident response for connected device fleets: statistical and isolation-forest scoring, incident management, CVE intelligence.",
-    tags: ["React", "Supabase", "Edge Functions", "MIT"],
-    page: "/iot-custodian",
-    action: { label: "View on GitHub", href: IOT_CUSTODIAN_REPO },
   },
 ];
 
@@ -131,7 +115,7 @@ const Products = () => (
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Open Source</h2>
         <p className="text-muted-foreground text-sm mb-8">Free to use, self-host and contribute to. Technology should move everyone forward.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-6 max-w-md mx-auto">
           {openSourceProducts.map((p) => (
             <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="flex items-start justify-between gap-3">

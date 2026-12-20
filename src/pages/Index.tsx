@@ -11,7 +11,7 @@ import {
   ArrowRight, ChevronDown, CheckCircle2,
   QrCode,
   Code2, Workflow, Users, Sparkles,
-  MessageSquare, ShieldAlert, Radio, Truck,
+  MessageSquare, Truck,
 } from "lucide-react";
 
 const services = [
@@ -33,8 +33,6 @@ const statusTint = (status: typeof teeFlow.status) =>
 
 const moreProducts = [
   { icon: MessageSquare, name: "TeeDesk", path: "/teedesk", badge: "Open source", tint: "bg-success/15 text-success" },
-  { icon: ShieldAlert, name: "CyberGuard AI", path: "/cyberguard-ai", badge: "Open source", tint: "bg-success/15 text-success" },
-  { icon: Radio, name: "IoT Custodian", path: "/iot-custodian", badge: "Open source", tint: "bg-success/15 text-success" },
   { icon: Workflow, name: "TeeFlow", path: "/products/teeflow", badge: teeFlow.statusLabel, tint: statusTint(teeFlow.status) },
   { icon: Truck, name: "TeeFleet", path: "/products/teefleet", badge: teeFleet.statusLabel, tint: statusTint(teeFleet.status) },
 ];

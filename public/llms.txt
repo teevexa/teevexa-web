@@ -29,7 +29,6 @@ Teevexa Ltd is a Kenya-registered, AI-native product engineering company founded
 ## Open source
 
 - [TeeDesk](https://www.teevexa.com/teedesk): Open-source AI customer support platform. Self-hosted, local LLMs via Ollama, no paid AI APIs. Source: https://github.com/teevexa/teedesk
-- [CyberGuard AI](https://www.teevexa.com/cyberguard-ai): Open-source AI-enhanced threat detection. Source: https://github.com/teevexa/cyberguard-ai
 
 ## Company
 
