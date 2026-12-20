@@ -115,17 +115,17 @@ const Products = () => (
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Open Source</h2>
         <p className="text-muted-foreground text-sm mb-8">Free to use, self-host and contribute to. Technology should move everyone forward.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-6">
           {openSourceProducts.map((p) => (
-            <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300">
-              <div className="flex items-start justify-between gap-3">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center"><p.icon className="text-primary" size={24} /></div>
+            <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 lg:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8 hover:border-primary/40 hover:shadow-md transition-all duration-300">
+              <div className="flex items-center gap-3 lg:shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><p.icon className="text-primary" size={24} /></div>
+                <h3 className="font-display font-bold text-xl">{p.name}</h3>
                 <Badge variant="outline">Open source</Badge>
               </div>
-              <h3 className="font-display font-bold text-xl">{p.name}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.desc}</p>
-              <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{t}</span>)}</div>
-              <div className="flex flex-wrap gap-3 pt-3 border-t border-border/30">
+              <p className="text-sm text-muted-foreground leading-relaxed lg:max-w-md">{p.desc}</p>
+              <div className="flex flex-wrap gap-1.5 lg:flex-1">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground whitespace-nowrap">{t}</span>)}</div>
+              <div className="flex flex-wrap gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-border/30 lg:pl-6 lg:shrink-0">
                 <Button size="sm" asChild>
                   <a href={p.action.href} target="_blank" rel="noopener noreferrer"><Github className="mr-2" size={14} /> {p.action.label}</a>
                 </Button>
