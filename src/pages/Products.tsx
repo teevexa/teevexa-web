@@ -51,14 +51,27 @@ const liveProducts: LiveProduct[] = [
 
 const inDevelopmentProducts = commercialProducts.filter((p) => p.status === "in-development");
 
-const openSourceProducts: LiveProduct[] = [
+interface OpenSourceProduct {
+  icon: typeof QrCode;
+  name: string;
+  desc: string;
+  tags: string[];
+  page: string;
+  repo: string;
+  quickstart: string[];
+  note: string;
+}
+
+const openSourceProducts: OpenSourceProduct[] = [
   {
     icon: MessageSquare,
     name: "TeeDesk",
     desc: "AI-assisted customer support platform with a chat widget, admin dashboard, knowledge base, ticket triage, sentiment analysis and WhatsApp integration.",
     tags: ["Python", "RAG", "Ollama", "WhatsApp", "MIT"],
     page: "/teedesk",
-    action: { label: "View on GitHub", href: TEEDESK_REPO },
+    repo: TEEDESK_REPO,
+    quickstart: [`git clone ${TEEDESK_REPO}.git`, "cd teedesk && docker compose up -d"],
+    note: "self-hosted, no paid AI API required",
   },
 ];
 
@@ -66,7 +79,7 @@ const Products = () => (
   <>
     <SEO route="/products" />
 
-    <section className="relative py-28 gradient-hero">
+    <section className="relative py-20 gradient-hero">
       <div className="container mx-auto text-center animate-fade-in">
         <SectionHeading
           as="h1"
@@ -117,19 +130,38 @@ const Products = () => (
         <p className="text-muted-foreground text-sm mb-8">Free to use, self-host and contribute to. Technology should move everyone forward.</p>
         <div className="grid gap-6">
           {openSourceProducts.map((p) => (
-            <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 lg:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8 hover:border-primary/40 hover:shadow-md transition-all duration-300">
-              <div className="flex items-center gap-3 lg:shrink-0">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><p.icon className="text-primary" size={24} /></div>
-                <h3 className="font-display font-bold text-xl">{p.name}</h3>
-                <Badge variant="outline">Open source</Badge>
+            <div
+              key={p.name}
+              className="rounded-lg border border-border shadow-sm hover:border-primary/40 hover:shadow-md transition-all duration-300 bg-card overflow-hidden grid lg:grid-cols-[1.15fr_1fr]"
+            >
+              <div className="p-7 lg:p-8 flex flex-col gap-4">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><p.icon className="text-primary" size={24} /></div>
+                  <h3 className="font-display font-bold text-xl">{p.name}</h3>
+                  <Badge variant="outline">Open source</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+                <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{t}</span>)}</div>
+                <div className="flex flex-wrap gap-3 mt-auto pt-3">
+                  <Button size="sm" asChild>
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer"><Github className="mr-2" size={14} /> View on GitHub</a>
+                  </Button>
+                  <Button size="sm" variant="outline" asChild><Link to={p.page}>Learn more<span className="sr-only"> about {p.name}</span> <ArrowRight className="ml-2" size={14} /></Link></Button>
+                </div>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed lg:max-w-md">{p.desc}</p>
-              <div className="flex flex-wrap gap-1.5 lg:flex-1">{p.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground whitespace-nowrap">{t}</span>)}</div>
-              <div className="flex flex-wrap gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-border/30 lg:pl-6 lg:shrink-0">
-                <Button size="sm" asChild>
-                  <a href={p.action.href} target="_blank" rel="noopener noreferrer"><Github className="mr-2" size={14} /> {p.action.label}</a>
-                </Button>
-                <Button size="sm" variant="outline" asChild><Link to={p.page}>Learn more<span className="sr-only"> about {p.name}</span> <ArrowRight className="ml-2" size={14} /></Link></Button>
+              <div className="bg-[#0d1117] p-6 lg:p-8 flex flex-col justify-center gap-2.5">
+                <div className="flex items-center gap-1.5 mb-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                </div>
+                {p.quickstart.map((line) => (
+                  <div key={line} className="flex gap-2 font-mono text-[12.5px] leading-relaxed text-white/90">
+                    <span className="text-white/30 select-none">$</span>
+                    <span className="break-all">{line}</span>
+                  </div>
+                ))}
+                <div className="font-mono text-[12.5px] text-white/30 mt-1.5"># {p.note}</div>
               </div>
             </div>
           ))}
