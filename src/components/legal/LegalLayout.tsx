@@ -138,7 +138,7 @@ export function LegalLayout({ title, subtitle, lastUpdated, sections, children }
       {/* Back to top: fixed, hidden by @media print .fixed rule */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className={`fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 p-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:opacity-90 transition-all duration-300 ${
+        className={`fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 p-3 bg-accent text-accent-foreground rounded-full shadow-lg hover:opacity-90 transition-all duration-300 ${
           showBackToTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
         aria-label="Back to top"

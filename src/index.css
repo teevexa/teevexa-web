@@ -97,12 +97,12 @@
     /* Sidebar is a step darker than the page background */
     --sidebar-background: 213 30% 94%;
     --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 186 90% 34%;
+    --sidebar-primary: 186 90% 26%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 213 20% 90%;
     --sidebar-accent-foreground: 222 47% 11%;
     --sidebar-border: 213 20% 85%;
-    --sidebar-ring: 186 90% 34%;
+    --sidebar-ring: 186 90% 26%;
   }
 }
 
@@ -129,9 +129,9 @@
 /* ── Utility classes ─────────────────────────────────────────────────────── */
 @layer utilities {
 
-  /* ── Brand text accent: solid teal ─── */
+  /* ── Brand text accent: solid teal, matches the logo/favicon exactly ─── */
   .gradient-text {
-    color: hsl(186 90% 34%);
+    color: hsl(186 90% 26%);
   }
 
   /* ── Hero background: solid teal-tinted canvas, distinct from page background ─── */

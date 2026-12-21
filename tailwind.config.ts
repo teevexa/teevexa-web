@@ -73,12 +73,12 @@ export default {
         },
         /* Brand palette literals — for use when CSS vars can't be applied */
         brand: {
-          teal:       "hsl(186 100% 44%)",
-          "teal-dim": "hsl(186 90% 36%)",
-          amber:      "hsl(38 92% 50%)",
-          "amber-dim":"hsl(38 92% 44%)",
-          navy:       "hsl(222 47% 6%)",
-          "navy-mid": "hsl(222 47% 9%)",
+          teal:          "hsl(186 90% 26%)",  // matches the logo/favicon exactly; used on light backgrounds
+          "teal-bright": "hsl(186 100% 44%)", // brighter variant reserved for dark navy surfaces (navbar, footer, section-navy) for legibility
+          amber:         "hsl(38 92% 50%)",
+          "amber-dim":   "hsl(38 92% 44%)",   // matches the logo's amber dot exactly
+          navy:          "hsl(222 47% 6%)",
+          "navy-mid":    "hsl(222 47% 9%)",
         },
       },
       borderRadius: {

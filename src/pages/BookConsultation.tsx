@@ -208,7 +208,7 @@ const BookConsultation = () => {
               href={zoomJoinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg mb-6 hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-semibold px-6 py-3 rounded-lg mb-6 hover:opacity-90 transition-opacity"
             >
               <Video size={18} /> Join Zoom Meeting <ExternalLink size={14} />
             </a>

@@ -187,7 +187,7 @@ export function CookieBanner() {
               </button>
               <button
                 onClick={() => accept(prefs)}
-                className="flex-1 text-xs font-semibold py-2.5 px-4 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+                className="flex-1 text-xs font-semibold py-2.5 px-4 rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
               >
                 Save Preferences
               </button>
@@ -208,7 +208,7 @@ export function CookieBanner() {
               </button>
               <button
                 onClick={() => accept(ALL)}
-                className="flex-1 text-xs font-semibold py-2.5 px-4 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+                className="flex-1 text-xs font-semibold py-2.5 px-4 rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
               >
                 Accept All
               </button>
