@@ -210,7 +210,7 @@ const About = () => (
             </div>
             <div className="text-center lg:text-left">
               <h3 className="font-display font-bold text-xl">Benjamin Baya</h3>
-              <p className="text-primary font-semibold text-sm mt-0.5">Founder & Lead Software Engineer, TEEVEXA LTD</p>
+              <p className="text-primary font-semibold text-sm mt-0.5">Founder & Lead Software Engineer, Teevexa Ltd</p>
               <div className="flex gap-2 mt-3 justify-center lg:justify-start">
                 <a href="https://benjaminbaya.com" target="_blank" rel="noopener noreferrer" aria-label="Benjamin Baya's website"
                   className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all">
@@ -259,7 +259,7 @@ const About = () => (
     <section className="section-teal py-10">
       <div className="container mx-auto text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Legal & Registration</p>
-        <h3 className="font-display font-bold text-2xl mb-3">Officially TEEVEXA LTD</h3>
+        <h3 className="font-display font-bold text-2xl mb-3">Officially Teevexa Ltd</h3>
         <p className="text-muted-foreground text-sm leading-relaxed">
           Incorporated on <span className="font-semibold text-foreground">3rd March 2026</span> as a Private Limited Company in Kenya.
           Registered under the Companies Act with full compliance to Kenyan corporate law.

@@ -61,7 +61,7 @@ const Accessibility = () => (
         <LegalContactBox>
           <p><Em>Email:</Em> hello@teevexa.com</p>
           <p><Em>Phone:</Em> +254 783 797 132 (Mon–Fri, 8 AM – 6 PM EAT)</p>
-          <p><Em>Post:</Em> TEEVEXA LTD, Nairobi, Kenya</p>
+          <p><Em>Post:</Em> Teevexa Ltd, Nairobi, Kenya</p>
         </LegalContactBox>
       </LegalSection>
     </LegalLayout>

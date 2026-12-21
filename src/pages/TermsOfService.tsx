@@ -35,7 +35,7 @@ const TermsOfService = () => (
   >
     <LegalSection id="agreement" number="1" title="Agreement to Terms">
       <p>
-        These Terms of Service (<Em>"Terms"</Em>) constitute a legally binding agreement between you (<Em>"Client,"</Em> <Em>"you,"</Em> or <Em>"your"</Em>) and <Em>TEEVEXA</Em> (<Em>"Company," "we," "our,"</Em> or <Em>"us"</Em>), governing your access to and use of our website at <span className="text-primary font-medium">teevexa.com</span>, client portal, and all related services (collectively, the <Em>"Services"</Em>).
+        These Terms of Service (<Em>"Terms"</Em>) constitute a legally binding agreement between you (<Em>"Client,"</Em> <Em>"you,"</Em> or <Em>"your"</Em>) and <Em>Teevexa</Em> (<Em>"Company," "we," "our,"</Em> or <Em>"us"</Em>), governing your access to and use of our website at <span className="text-primary font-medium">teevexa.com</span>, client portal, and all related services (collectively, the <Em>"Services"</Em>).
       </p>
       <p>
         By accessing or using our Services, you confirm that you have read, understood, and agree to be bound by these Terms. If you are entering into these Terms on behalf of an organization, you represent that you have the authority to bind that organization.
@@ -47,7 +47,7 @@ const TermsOfService = () => (
 
     <LegalSection id="definitions" number="2" title="Definitions">
       <LegalList items={[
-        <><Em>"Deliverables"</Em> means all work product, code, designs, documentation, and materials produced by TEEVEXA under a Statement of Work.</>,
+        <><Em>"Deliverables"</Em> means all work product, code, designs, documentation, and materials produced by Teevexa under a Statement of Work.</>,
         <><Em>"Statement of Work" (SOW)</Em> means a written document specifying the scope, timeline, milestones, and fees for a particular project engagement.</>,
         <><Em>"Confidential Information"</Em> means any non-public information disclosed by either party, including business strategies, technical data, financial information, and trade secrets.</>,
         <><Em>"Client Portal"</Em> means the secure online platform provided for project tracking, file sharing, messaging, and invoice management.</>,
@@ -58,13 +58,13 @@ const TermsOfService = () => (
 
     <LegalSection id="services" number="3" title="Services">
       <p>
-        TEEVEXA provides software development, design, consulting, and related technology services as described on our website and in individual Statements of Work. Each engagement is governed by a separate SOW that details the specific scope, deliverables, timeline, and fees.
+        Teevexa provides software development, design, consulting, and related technology services as described on our website and in individual Statements of Work. Each engagement is governed by a separate SOW that details the specific scope, deliverables, timeline, and fees.
       </p>
       <p>
         We reserve the right to modify, suspend, or discontinue any aspect of our Services at any time with reasonable notice. We will not be liable to you or any third party for any such modification, suspension, or discontinuation.
       </p>
       <p>
-        Separately from SOW-based consulting engagements, TEEVEXA also builds, publishes and operates its own
+        Separately from SOW-based consulting engagements, Teevexa also builds, publishes and operates its own
         branded products: TeeProof, TeeCapture, TeeFlow, the open-source project TeeDesk,
         and products still in development such as TeeFleet. Section 17 sets out the specific
         terms that apply to those products, instead of or in addition to the SOW-based terms elsewhere in these Terms.
@@ -121,22 +121,22 @@ const TermsOfService = () => (
     <LegalSection id="intellectual-property" number="7" title="Intellectual Property">
       <LegalSubSection title="7.1 Client-Owned Materials">
         <p>
-          You retain all rights, title, and interest in and to materials, content, data, and pre-existing intellectual property you provide to us. You grant TEEVEXA a limited, non-exclusive, royalty-free license to use such materials solely for the purpose of performing the Services under the applicable SOW.
+          You retain all rights, title, and interest in and to materials, content, data, and pre-existing intellectual property you provide to us. You grant Teevexa a limited, non-exclusive, royalty-free license to use such materials solely for the purpose of performing the Services under the applicable SOW.
         </p>
       </LegalSubSection>
       <LegalSubSection title="7.2 Custom Deliverables">
         <p>
-          Upon receipt of full payment, TEEVEXA assigns to you all right, title, and interest in and to custom Deliverables created specifically for you under an SOW, excluding Pre-Existing IP and Third-Party Components.
+          Upon receipt of full payment, Teevexa assigns to you all right, title, and interest in and to custom Deliverables created specifically for you under an SOW, excluding Pre-Existing IP and Third-Party Components.
         </p>
       </LegalSubSection>
       <LegalSubSection title="7.3 Pre-Existing & Platform IP">
         <p>
-          TEEVEXA retains sole ownership of all pre-existing tools, frameworks, methodologies, know-how, and reusable components developed before or independently of any engagement. Where such elements are incorporated into Deliverables, you receive a perpetual, non-exclusive, non-transferable, royalty-free license to use them within the delivered project only.
+          Teevexa retains sole ownership of all pre-existing tools, frameworks, methodologies, know-how, and reusable components developed before or independently of any engagement. Where such elements are incorporated into Deliverables, you receive a perpetual, non-exclusive, non-transferable, royalty-free license to use them within the delivered project only.
         </p>
       </LegalSubSection>
       <LegalSubSection title="7.4 Portfolio Rights">
         <p>
-          Unless expressly agreed otherwise in the SOW, TEEVEXA may reference the existence and general nature of the project in our portfolio, case studies, pitch materials, and marketing, subject to confidentiality obligations. We will not disclose proprietary business information without your consent.
+          Unless expressly agreed otherwise in the SOW, Teevexa may reference the existence and general nature of the project in our portfolio, case studies, pitch materials, and marketing, subject to confidentiality obligations. We will not disclose proprietary business information without your consent.
         </p>
       </LegalSubSection>
     </LegalSection>
@@ -159,7 +159,7 @@ const TermsOfService = () => (
 
     <LegalSection id="warranties" number="9" title="Warranties & Disclaimers">
       <LegalSubSection title="9.1 Our Warranties">
-        <p>TEEVEXA warrants that:</p>
+        <p>Teevexa warrants that:</p>
         <LegalList items={[
           "Services will be performed in a professional and workmanlike manner consistent with industry standards.",
           <>Custom Deliverables will materially conform to the specifications in the applicable SOW for <Em>30 days</Em> following acceptance (<Em>"Warranty Period"</Em>). During this period, we will remedy non-conformances at no additional charge.</>,
@@ -170,7 +170,7 @@ const TermsOfService = () => (
       <LegalSubSection title="9.2 Disclaimers">
         <p className="uppercase text-xs font-semibold tracking-wide text-foreground/60 mb-1">Important</p>
         <p>
-          Except as expressly set forth in Section 9.1, the Services and Deliverables are provided <Em>"AS IS"</Em> and <Em>"AS AVAILABLE."</Em> To the fullest extent permitted by applicable law, TEEVEXA disclaims all other warranties, express or implied, including without limitation warranties of merchantability, fitness for a particular purpose, title, and non-infringement.
+          Except as expressly set forth in Section 9.1, the Services and Deliverables are provided <Em>"AS IS"</Em> and <Em>"AS AVAILABLE."</Em> To the fullest extent permitted by applicable law, Teevexa disclaims all other warranties, express or implied, including without limitation warranties of merchantability, fitness for a particular purpose, title, and non-infringement.
         </p>
         <p>
           We do not warrant that the Services will be uninterrupted, error-free, or that defects will be corrected.
@@ -181,7 +181,7 @@ const TermsOfService = () => (
     <LegalSection id="liability" number="10" title="Limitation of Liability">
       <p className="uppercase text-xs font-semibold tracking-wide text-foreground/60 mb-1">Cap on Liability</p>
       <p>
-        To the maximum extent permitted by applicable law, TEEVEXA's total aggregate liability to you arising out of or related to these Terms or any SOW, whether in contract, tort, or otherwise, shall not exceed the <Em>total fees actually paid by you in the 12 months immediately preceding the event giving rise to the claim.</Em>
+        To the maximum extent permitted by applicable law, Teevexa's total aggregate liability to you arising out of or related to these Terms or any SOW, whether in contract, tort, or otherwise, shall not exceed the <Em>total fees actually paid by you in the 12 months immediately preceding the event giving rise to the claim.</Em>
       </p>
       <p className="uppercase text-xs font-semibold tracking-wide text-foreground/60 mb-1 mt-3">Exclusion of Consequential Damages</p>
       <p>
@@ -194,7 +194,7 @@ const TermsOfService = () => (
 
     <LegalSection id="indemnification" number="11" title="Indemnification">
       <p>
-        You agree to indemnify, defend, and hold harmless TEEVEXA, its directors, officers, employees, contractors, and agents from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable legal fees) arising out of or relating to:
+        You agree to indemnify, defend, and hold harmless Teevexa, its directors, officers, employees, contractors, and agents from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable legal fees) arising out of or relating to:
       </p>
       <LegalList items={[
         "Your breach of any provision of these Terms or any applicable SOW.",
@@ -271,7 +271,7 @@ const TermsOfService = () => (
         <><Em>Entire Agreement:</Em> These Terms, together with all applicable SOWs, constitute the complete and exclusive agreement between the parties regarding its subject matter and supersede all prior agreements, representations, and understandings.</>,
         <><Em>Severability:</Em> If any provision of these Terms is held invalid, illegal, or unenforceable, the remaining provisions shall continue in full force and effect.</>,
         <><Em>Waiver:</Em> Failure to enforce any right or provision under these Terms shall not constitute a waiver of that right or provision.</>,
-        <><Em>Assignment:</Em> You may not assign or transfer any rights or obligations under these Terms without our prior written consent. TEEVEXA may assign these Terms in connection with a merger, acquisition, or sale of substantially all assets.</>,
+        <><Em>Assignment:</Em> You may not assign or transfer any rights or obligations under these Terms without our prior written consent. Teevexa may assign these Terms in connection with a merger, acquisition, or sale of substantially all assets.</>,
         <><Em>Notices:</Em> All legal notices must be delivered in writing by email or registered mail to the addresses specified in Section 17 and shall be deemed received on the next business day.</>,
         <><Em>Amendments:</Em> We may update these Terms from time to time. Material changes will be communicated with at least 14 days' notice. Continued use of our Services after the effective date constitutes acceptance of the updated Terms.</>,
         <><Em>No Partnership:</Em> Nothing in these Terms creates a partnership, joint venture, agency, employment, or franchise relationship between the parties.</>,
@@ -313,7 +313,7 @@ const TermsOfService = () => (
         <p>
           Some features let you connect your own accounts with third-party providers - for example M-Pesa (via
           Safaricom's Daraja API), Pesapal, your own email or SMTP provider, or SMS/WhatsApp gateways. Those
-          providers' own terms and fees apply to that usage, and TEEVEXA is not a party to your agreement with them.
+          providers' own terms and fees apply to that usage, and Teevexa is not a party to your agreement with them.
           We are not liable for their availability, accuracy, or performance.
         </p>
       </LegalSubSection>
@@ -351,7 +351,7 @@ const TermsOfService = () => (
     <LegalSection id="contact" number="18" title="Contact Information">
       <p>For legal inquiries, notices, or questions about these Terms, please contact us at:</p>
       <LegalContactBox>
-        <p className="font-semibold text-foreground">TEEVEXA: Legal Department</p>
+        <p className="font-semibold text-foreground">Teevexa: Legal Department</p>
         <p>Email: <span className="text-primary font-medium">hello@teevexa.com</span></p>
         <p>Phone: <span className="text-foreground/70">+254 783 797 132</span></p>
         <p>Address: <span className="text-foreground/70">Nairobi, Kenya</span></p>

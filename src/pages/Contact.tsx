@@ -206,7 +206,7 @@ const Contact = () => {
                       <MapPin size={16} className="text-primary" />
                     </div>
                     <div>
-                      <p className="font-medium text-foreground">TEEVEXA LTD</p>
+                      <p className="font-medium text-foreground">Teevexa Ltd</p>
                       <p>Nairobi, Kenya</p>
                     </div>
                   </div>

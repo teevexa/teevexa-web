@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import LogoIcon from "@/components/LogoIcon";
 
 const TikTokIcon = ({ size = 18 }: { size?: number }) => (
@@ -18,7 +18,7 @@ const socials = [
   { href: "https://www.youtube.com/@teevexa", label: "YouTube", icon: <Youtube size={18} /> },
 ];
 
-type FooterLink = { label: string; to?: string; href?: string };
+type FooterLink = { label: string; to?: string; href?: string; openSource?: boolean };
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
@@ -42,6 +42,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "TeeCapture", to: "/teecapture" },
       { label: "TeeFlow", to: "/products/teeflow" },
       { label: "TeeFleet", to: "/products/teefleet" },
+      { label: "TeeDesk", to: "/teedesk", openSource: true },
     ],
   },
   {
@@ -49,12 +50,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Verify a Batch", to: "/verify" },
       { label: "API Docs", to: "/api-docs" },
-    ],
-  },
-  {
-    title: "Open Source",
-    links: [
-      { label: "TeeDesk", to: "/teedesk" },
     ],
   },
   {
@@ -71,27 +66,15 @@ const columns: { title: string; links: FooterLink[] }[] = [
 
 const linkClass = "text-sm text-muted-foreground hover:text-primary transition-colors";
 
+const FOUNDED_YEAR = 2026;
+const currentYear = new Date().getFullYear();
+const copyrightYear = currentYear > FOUNDED_YEAR ? `${FOUNDED_YEAR}\u2013${currentYear}` : `${FOUNDED_YEAR}`;
+
 const Footer = () => (
   <footer className="nav-dark-surface border-t">
-    <div className="container mx-auto pt-16 pb-8">
-      {/* Call to action */}
-      <div className="rounded-lg p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-primary/30 bg-primary/10">
-        <div>
-          <h2 className="font-display font-bold text-2xl md:text-3xl text-white">Have a project in mind?</h2>
-          <p className="text-white/70 mt-1.5">Tell us about it and get a tailored quote by email within 24 hours.</p>
-        </div>
-        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-          <Button size="lg" asChild>
-            <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={16} /></Link>
-          </Button>
-          <Button size="lg" variant="outline" className="bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" asChild>
-            <Link to="/book-consultation"><CalendarDays className="mr-2" size={16} /> Book a call</Link>
-          </Button>
-        </div>
-      </div>
-
+    <div className="container mx-auto pt-14 pb-8">
       {/* Main */}
-      <div className="mt-8 grid gap-12 lg:grid-cols-12">
+      <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4 space-y-5">
           <Link to="/" className="inline-flex items-center gap-2.5">
             <LogoIcon className="h-10 w-10" />
@@ -121,7 +104,7 @@ const Footer = () => (
           </div>
         </div>
 
-        <nav aria-label="Footer" className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-8">
+        <nav aria-label="Footer" className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
           {columns.map((col) => (
             <div key={col.title}>
               <h3 className="font-display font-semibold text-foreground mb-4 text-sm uppercase tracking-wider">{col.title}</h3>
@@ -129,7 +112,10 @@ const Footer = () => (
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.to ? (
-                      <Link to={l.to} className={linkClass}>{l.label}</Link>
+                      <Link to={l.to} className={`${linkClass} inline-flex items-center gap-2`}>
+                        {l.label}
+                        {l.openSource && <Badge variant="outline" className="text-[10px] py-0 leading-4">Open source</Badge>}
+                      </Link>
                     ) : (
                       <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{l.label}</a>
                     )}
@@ -143,7 +129,7 @@ const Footer = () => (
 
       {/* Bottom bar */}
       <div className="mt-8 pt-6 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-        <p>© {new Date().getFullYear()} TEEVEXA LTD. All rights reserved.</p>
+        <p>© {copyrightYear} Teevexa Ltd. All rights reserved.</p>
         <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <li><Link to="/legal/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
           <li><Link to="/legal/terms-of-service" className="hover:text-primary transition-colors">Terms of Service</Link></li>

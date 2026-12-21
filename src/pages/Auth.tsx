@@ -16,6 +16,10 @@ const loginSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
+const FOUNDED_YEAR = 2026;
+const currentYear = new Date().getFullYear();
+const copyrightYear = currentYear > FOUNDED_YEAR ? `${FOUNDED_YEAR}\u2013${currentYear}` : `${FOUNDED_YEAR}`;
+
 const portalFeatures = [
   { icon: FolderKanban, text: "Track every project milestone in real time" },
   { icon: MessageSquare, text: "Message your team directly from the portal" },
@@ -124,7 +128,7 @@ const Auth = () => {
 
         {/* Footer note */}
         <p className="relative z-10 text-xs text-white/30">
-          © 2026 TEEVEXA LTD · Nairobi, Kenya
+          © {copyrightYear} Teevexa Ltd · Nairobi, Kenya
         </p>
       </div>
 

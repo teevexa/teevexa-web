@@ -32,7 +32,7 @@ const PrivacyPolicy = () => (
   >
     <LegalSection id="introduction" number="1" title="Introduction">
       <p>
-        <Em>TEEVEXA</Em> (<Em>"we," "our,"</Em> or <Em>"us"</Em>) is committed to protecting and respecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you visit our website at <span className="text-primary font-medium">teevexa.com</span>, use our client portal, or interact with us in any capacity.
+        <Em>Teevexa</Em> (<Em>"we," "our,"</Em> or <Em>"us"</Em>) is committed to protecting and respecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you visit our website at <span className="text-primary font-medium">teevexa.com</span>, use our client portal, or interact with us in any capacity.
       </p>
       <p>
         This policy is designed to comply with the <Em>Kenya Data Protection Act 2019</Em>, the EU <Em>General Data Protection Regulation (GDPR)</Em>, the <Em>California Consumer Privacy Act (CCPA)</Em>, and other applicable international data protection laws. By using our Services, you acknowledge that you have read and understood this policy.
@@ -41,7 +41,7 @@ const PrivacyPolicy = () => (
 
     <LegalSection id="data-controller" number="2" title="Data Controller">
       <p>
-        TEEVEXA, headquartered in Nairobi, Kenya, is the <Em>data controller</Em> responsible for your personal data collected through our website and services. We determine the purposes and means of processing your personal data as described in this policy.
+        Teevexa, headquartered in Nairobi, Kenya, is the <Em>data controller</Em> responsible for your personal data collected through our website and services. We determine the purposes and means of processing your personal data as described in this policy.
       </p>
       <p>
         For any questions or concerns regarding this policy or our data practices, please contact our <Em>Data Protection Officer (DPO)</Em> at <span className="text-primary font-medium">hello@teevexa.com</span>.
@@ -110,7 +110,7 @@ const PrivacyPolicy = () => (
       <LegalList items={[
         <><Em>Service Providers:</Em> Trusted third-party vendors who assist in operating our business, including cloud hosting, analytics platforms, payment processors, email services. All processors are bound by data processing agreements and required to maintain equivalent privacy protections.</>,
         <><Em>Professional Advisors:</Em> Lawyers, accountants, auditors, and insurers as necessary to protect our legal and business interests.</>,
-        <><Em>Legal Authorities:</Em> Law enforcement agencies, regulators, courts, or other authorities when required by applicable law, legal process, or to protect the rights and safety of TEEVEXA, our clients, or the public.</>,
+        <><Em>Legal Authorities:</Em> Law enforcement agencies, regulators, courts, or other authorities when required by applicable law, legal process, or to protect the rights and safety of Teevexa, our clients, or the public.</>,
         <><Em>Business Transfers:</Em> In connection with a merger, acquisition, restructuring, or sale of all or substantially all of our assets, with appropriate confidentiality protections in place prior to any transfer.</>,
       ]} />
     </LegalSection>
@@ -210,7 +210,7 @@ const PrivacyPolicy = () => (
 
     <LegalSection id="saas-products" number="13" title="Our Products">
       <p>
-        In addition to the consulting and project-based services described elsewhere in this policy, TEEVEXA
+        In addition to the consulting and project-based services described elsewhere in this policy, Teevexa
         builds, publishes and operates its own branded products: <Em>TeeProof</Em> and <Em>TeeCapture</Em>
         (free supply chain traceability apps), <Em>TeeFlow</Em> (a self-serve subscription business management
         platform), the open-source project <Em>TeeDesk</Em>,
@@ -254,7 +254,7 @@ const PrivacyPolicy = () => (
       <LegalSubSection title="13.2 Two Roles We Play (TeeFlow and Future Subscription Software)">
         <LegalList items={[
           <><Em>As Data Controller:</Em> for the account information you give us to create and run your subscription - your name, email, phone number, business name, and billing details - we are the data controller, and the rest of this policy applies in full.</>,
-          <><Em>As Data Processor:</Em> if you use the product to store information about your own customers (for example, a TeeFlow customer's name, phone number, email address, or purchase and payment history), you - not TEEVEXA - are the data controller of that information. We process it only on your instructions and as needed to operate the product for you, and we do not use it for our own marketing or analytics purposes.</>,
+          <><Em>As Data Processor:</Em> if you use the product to store information about your own customers (for example, a TeeFlow customer's name, phone number, email address, or purchase and payment history), you - not Teevexa - are the data controller of that information. We process it only on your instructions and as needed to operate the product for you, and we do not use it for our own marketing or analytics purposes.</>,
         ]} />
       </LegalSubSection>
       <LegalSubSection title="13.3 Sub-Processors Used by Our Subscription Software">
@@ -327,7 +327,7 @@ const PrivacyPolicy = () => (
     <LegalSection id="contact" number="15" title="Contact Us">
       <p>For questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact our Data Protection Officer:</p>
       <LegalContactBox>
-        <p className="font-semibold text-foreground">TEEVEXA, Data Protection Officer</p>
+        <p className="font-semibold text-foreground">Teevexa, Data Protection Officer</p>
         <p>Email: <span className="text-primary font-medium">hello@teevexa.com</span></p>
         <p>Phone: <span className="text-foreground/70">+254 783 797 132</span></p>
         <p>Address: <span className="text-foreground/70">Nairobi, Kenya</span></p>
