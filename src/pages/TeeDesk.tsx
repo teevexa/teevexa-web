@@ -8,6 +8,13 @@ import SectionHeading from "@/components/SectionHeading";
 import { TEEDESK_REPO } from "@/lib/links";
 
 
+const contributionSteps = [
+  { note: "Fork the repository and clone it locally.", cmd: `git clone ${TEEDESK_REPO}.git` },
+  { note: "Browse open issues, or open one to discuss an idea.", cmd: "gh issue list" },
+  { note: "Create a branch, make your change and add tests where you can.", cmd: "git checkout -b my-fix && pytest" },
+  { note: "Open a pull request: we review every one.", cmd: "gh pr create" },
+];
+
 const features = [
   { icon: MessageSquare, title: "Real-time chat", desc: "WebSocket-powered chat with typing indicators, voice input and output, and message feedback." },
   { icon: BrainCircuit, title: "AI NLP pipeline", desc: "Sentence-transformers intent classification, spaCy entity recognition and local LLM responses via Ollama." },
@@ -56,19 +63,44 @@ const TeeDesk = () => (
       </div>
     </section>
 
-    <section className="section-card py-10">
-      <div className="container mx-auto text-center">
-        <SectionHeading label="Contribute" title="Built in the open, join in" description="TeeDesk is a community project. Star the repo, pick up an issue, fix a bug or add a channel." />
-        <ol className="mt-8 text-left space-y-3 max-w-xl mx-auto text-sm text-muted-foreground list-decimal pl-5">
-          <li>Fork the repository and clone it locally.</li>
-          <li>Browse open issues, or open one to discuss an idea.</li>
-          <li>Create a branch, make your change and add tests where you can.</li>
-          <li>Open a pull request: we review every one.</li>
-        </ol>
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild><a href={TEEDESK_REPO} target="_blank" rel="noopener noreferrer"><Github className="mr-2" size={16} /> teevexa/teedesk</a></Button>
+    <section className="section-card py-14">
+      <div className="container mx-auto">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-start">
+          {/* Terminal: the actual commands a contributor runs, not a numbered list */}
+          <div className="lg:order-1 nav-dark-surface rounded-xl shadow-lg overflow-hidden">
+            <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
+              <span className="w-2.5 h-2.5 rounded-full bg-destructive/70" />
+              <span className="w-2.5 h-2.5 rounded-full bg-warning/70" />
+              <span className="w-2.5 h-2.5 rounded-full bg-success/70" />
+              <span className="ml-3 text-xs font-mono text-muted-foreground">teedesk/contribute.sh</span>
+            </div>
+            <div className="px-5 py-6 font-mono text-[13px] sm:text-sm leading-relaxed space-y-4 overflow-x-auto">
+              {contributionSteps.map((s) => (
+                <div key={s.cmd}>
+                  <p className="text-muted-foreground"># {s.note}</p>
+                  <p className="text-foreground mt-0.5"><span className="text-primary">$</span> {s.cmd}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:order-2">
+            <SectionHeading
+              align="left"
+              label="Contribute"
+              title="Built in the open, join in"
+              description="TeeDesk is a community project. Star the repo, pick up an issue, fix a bug or add a channel."
+              className="mb-8"
+            />
+            <Button size="lg" asChild>
+              <a href={TEEDESK_REPO} target="_blank" rel="noopener noreferrer"><Github className="mr-2" size={16} /> teevexa/teedesk</a>
+            </Button>
+            <p className="mt-8 pl-4 border-l-2 border-primary/30 text-xs text-muted-foreground max-w-xs">
+              Want help deploying or customising TeeDesk for your business?{" "}
+              <Link to="/contact" className="text-primary hover:underline">Talk to the Teevexa team</Link>.
+            </p>
+          </div>
         </div>
-        <p className="mt-8 text-xs text-muted-foreground">Want help deploying or customising TeeDesk for your business? <Link to="/contact" className="text-primary hover:underline">Talk to the Teevexa team</Link>.</p>
       </div>
     </section>
   </>
