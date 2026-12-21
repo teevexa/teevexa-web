@@ -66,7 +66,7 @@ const Careers = () => {
             Build Software That <span className="gradient-text">Matters</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
-            Join a mission-driven team creating world-class digital infrastructure for businesses worldwide. Senior talent. Real problems. Real impact.
+            Join a mission-driven team creating world-class digital infrastructure for organisations worldwide. Senior talent. Real problems. Real impact.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button

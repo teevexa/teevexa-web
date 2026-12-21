@@ -312,13 +312,13 @@
     background:                 none !important;
     -webkit-background-clip:    unset !important;
     background-clip:            unset !important;
-    -webkit-text-fill-color:    #0e7490 !important;
-    color:                      #0e7490 !important;
+    -webkit-text-fill-color:    #07727e !important;
+    color:                      #07727e !important;
   }
 
   /* Muted / primary token overrides for print */
   .text-muted-foreground { color: #475569 !important; }
-  .text-primary          { color: #0e7490 !important; }
+  .text-primary          { color: #07727e !important; }
 
   /* Primary-coloured icon backgrounds → light grey */
   [class*="bg-primary"] { background: #f1f5f9 !important; }

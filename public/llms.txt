@@ -1,6 +1,6 @@
 # Teevexa
 
-> Nairobi-based engineering team building custom software, AI agents and production-ready apps for businesses worldwide.
+> Nairobi-based engineering team building custom software, AI agents and production-ready apps for organisations worldwide.
 
 Teevexa Ltd is a Kenya-registered, AI-native product engineering company founded in March 2026 by Benjamin Baya. It builds custom software for clients worldwide and ships its own supply chain traceability products. It is remote-first, based in Nairobi, Kenya.
 
