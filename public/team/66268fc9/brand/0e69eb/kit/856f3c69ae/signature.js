@@ -37,10 +37,11 @@
     { name: "TeeDesk", url: "https://www.teevexa.com/teedesk" },
   ];
 
+  var CONTACT_ICONS = { mobile: "icon-mobile", phone: "icon-phone", email: "icon-mail", web: "icon-web", location: "icon-location" };
+
   var COPY = {
     products: "OUR PRODUCTS",
     book: "Book a meeting",
-    chips: { mobile: "M", phone: "T", email: "@", web: "W", location: "L" },
     tagline: "Engineering Technology That Moves Organisations Forward.",
     disclaimer:
       "This email and any attachments are confidential and intended only for the named recipient. If you received it in error, please notify the sender and delete it.",
@@ -90,17 +91,17 @@
     );
   }
 
-  function contactRows(d, o) {
-    // o: { chipBg, chipFg, text, link }
-    var chips = COPY.chips;
+  function contactRows(d, o, base) {
+    // o: { chipBg, text, link }
     var rows = [];
-    function row(chip, html) {
+    function row(key, html) {
       rows.push(
         "<tr><td style=\"padding:0 0 6px 0;\">" +
           table(
             "<tr>" +
-              '<td width="18" height="18" align="center" valign="middle" bgcolor="' + o.chipBg + '" style="width:18px;height:18px;background:' + o.chipBg +
-              ";color:" + o.chipFg + ";font-family:" + FONT + ';font-size:10px;font-weight:bold;line-height:18px;text-align:center;mso-line-height-rule:exactly;">' + chip + "</td>" +
+              '<td width="18" height="18" align="center" valign="middle" bgcolor="' + o.chipBg + '" style="width:18px;height:18px;background:' + o.chipBg + ';border-radius:5px;">' +
+                '<img src="' + base + "/mail/" + CONTACT_ICONS[key] + '.png" width="11" height="11" alt="" style="display:block;border:0;outline:none;width:11px;height:11px;" />' +
+              "</td>" +
               '<td style="padding:0 0 0 9px;font-family:' + FONT + ";font-size:12.5px;line-height:18px;color:" + o.text + ';mso-line-height-rule:exactly;">' + html + "</td>" +
             "</tr>"
           ) +
@@ -110,11 +111,11 @@
     function a(href, label) {
       return '<a href="' + esc(href) + '" style="color:' + o.link + ';text-decoration:none;">' + esc(label) + "</a>";
     }
-    if (d.mobile) row(chips.mobile, a(tel(d.mobile), d.mobile));
-    if (d.phone) row(chips.phone, a(tel(d.phone), d.phone));
-    if (d.email) row(chips.email, a("mailto:" + d.email, d.email));
-    row(chips.web, a(SITE, SITE_LABEL));
-    if (d.location) row(chips.location, esc(d.location));
+    if (d.mobile) row("mobile", a(tel(d.mobile), d.mobile));
+    if (d.phone) row("phone", a(tel(d.phone), d.phone));
+    if (d.email) row("email", a("mailto:" + d.email, d.email));
+    row("web", a(SITE, SITE_LABEL));
+    if (d.location) row("location", esc(d.location));
     return table(rows.join(""));
   }
 
@@ -186,7 +187,7 @@
             '<tr><td style="padding:0 0 2px 0;line-height:24px;">' + nameLine(d, C.ink, 20, C.muted) + "</td></tr>" +
             '<tr><td style="font-family:' + FONT + ";font-size:13px;line-height:18px;font-weight:bold;color:" + C.tealDim + ';">' + esc(d.title) + "</td></tr>" +
             '<tr><td style="font-family:' + FONT + ";font-size:12px;line-height:18px;color:" + C.muted + ';padding:0 0 10px 0;">' + companyLine(d) + "</td></tr>" +
-            "<tr><td>" + contactRows(d, { chipBg: C.teal, chipFg: C.ink, text: C.ink, link: C.ink }) + "</td></tr>" +
+            "<tr><td>" + contactRows(d, { chipBg: C.teal, text: C.ink, link: C.ink }, base) + "</td></tr>" +
             (safeUrl(d.booking) ? "<tr><td>" + bookButton(d, C.amber, "#FFFFFF") + "</td></tr>" : "")
           ) +
         "</td>" +
@@ -194,24 +195,22 @@
 
     var band = "";
     if (d.products || d.social) {
-      band =
-        '<tr><td colspan="2" style="padding:16px 0 0 0;">' +
-          table(
-            "<tr>" +
-              '<td bgcolor="' + C.ink + '" style="background:' + C.ink + ";padding:9px 14px;font-family:" + FONT + ';font-size:11px;line-height:16px;color:#FFFFFF;border-radius:6px 0 0 6px;">' +
-                (d.products
-                  ? '<span style="color:' + C.amber + ';font-weight:bold;letter-spacing:1.2px;font-size:10px;white-space:nowrap;">' + COPY.products.replace(/ /g, "&nbsp;") + "</span>&nbsp;&nbsp;&nbsp;" + productLinks("#FFFFFF", C.amber)
-                  : '<a href="' + SITE + '" style="color:#FFFFFF;text-decoration:none;font-weight:bold;letter-spacing:0.4px;">' + SITE_LABEL + "</a>") +
-              "</td>" +
-              '<td bgcolor="' + C.ink + '" align="right" style="background:' + C.ink + ';padding:6px 10px;white-space:nowrap;border-radius:0 6px 6px 0;">' +
-                (d.social ? socialIcons(base, 22) : "&nbsp;") +
-              "</td>" +
-            "</tr>",
-            "width:100%;"
-          ) +
-          // Small dots trailing off the band's corner, like the logo's spiral notches.
-          table("<tr>" + dot(8, C.amber) + gap(8) + dot(8, C.teal) + "</tr><tr>" + gap(8) + dot(8, C.amber) + gap(8) + "</tr>", "margin:0 0 0 auto;") +
-        "</td></tr>";
+      var bandRows = "";
+      if (d.social) {
+        bandRows +=
+          '<tr><td bgcolor="' + C.ink + '" style="background:' + C.ink + ';padding:12px 14px;border-radius:' + (d.products ? "8px 8px 0 0" : "8px") + ';">' +
+            socialIcons(base, 22) +
+          "</td></tr>";
+      }
+      if (d.products) {
+        bandRows +=
+          '<tr><td bgcolor="' + C.ink + '" style="background:' + C.ink + ";padding:" + (d.social ? "10px 14px 12px" : "12px 14px") + ";" +
+            (d.social ? "border-top:1px solid rgba(255,255,255,.14);" : "") +
+            "border-radius:" + (d.social ? "0 0 8px 8px" : "8px") + ";font-family:" + FONT + ';font-size:11px;line-height:16px;color:#FFFFFF;">' +
+            '<span style="color:' + C.amber + ';font-weight:bold;letter-spacing:1.2px;font-size:10px;white-space:nowrap;">' + COPY.products.replace(/ /g, "&nbsp;") + "</span>&nbsp;&nbsp;&nbsp;" + productLinks("#FFFFFF", C.amber) +
+          "</td></tr>";
+      }
+      band = '<tr><td colspan="2" style="padding:16px 0 0 0;">' + table(bandRows, "width:100%;") + "</td></tr>";
     }
 
     return table(head + band + '<tr><td colspan="2">' + table(footnotes(d, C.muted, "#8FA8AA")) + "</td></tr>", "width:auto;max-width:560px;font-family:" + FONT + ";");
@@ -234,7 +233,7 @@
                 '<tr><td style="padding:12px 0 12px 0;">' +
                   table("<tr>" + dot(6, C.amber) + gap(4) + dot(6, C.amber) + gap(4) + dot(6, C.amber) + gap(10) + dot(6, "#13414A") + gap(4) + dot(6, "#13414A") + "</tr>") +
                 "</td></tr>" +
-                "<tr><td>" + contactRows(d, { chipBg: C.amber, chipFg: "#FFFFFF", text: "#FFFFFF", link: "#FFFFFF" }) + "</td></tr>" +
+                "<tr><td>" + contactRows(d, { chipBg: C.amber, text: "#FFFFFF", link: "#FFFFFF" }, base) + "</td></tr>" +
                 (safeUrl(d.booking) ? "<tr><td>" + bookButton(d, C.amber, "#FFFFFF") + "</td></tr>" : "")
               ) +
             "</td>" +
@@ -242,12 +241,12 @@
           (d.products || d.social
             ? '<tr><td colspan="2" style="padding:14px 0 0 0;border-top:1px solid #1C4852;">' +
                 table(
-                  "<tr>" +
-                    '<td style="padding:10px 0 0 0;font-family:' + FONT + ";font-size:11px;line-height:16px;color:" + C.soft + ';">' +
-                      (d.products ? '<span style="color:' + C.amber + ';font-weight:bold;letter-spacing:1.2px;font-size:10px;white-space:nowrap;">' + COPY.products.replace(/ /g, "&nbsp;") + "</span><br />" + productLinks("#FFFFFF", C.amber) : "&nbsp;") +
-                    "</td>" +
-                    '<td align="right" valign="bottom" style="padding:10px 0 0 12px;white-space:nowrap;">' + (d.social ? socialIcons(base, 24) : "") + "</td>" +
-                  "</tr>",
+                  (d.social ? '<tr><td style="padding:10px 0 0 0;">' + socialIcons(base, 24) + "</td></tr>" : "") +
+                  (d.products
+                    ? '<tr><td style="padding:10px 0 0 0;font-family:' + FONT + ";font-size:11px;line-height:16px;color:" + C.soft + ';">' +
+                        '<span style="color:' + C.amber + ';font-weight:bold;letter-spacing:1.2px;font-size:10px;white-space:nowrap;">' + COPY.products.replace(/ /g, "&nbsp;") + "</span><br />" + productLinks("#FFFFFF", C.amber) +
+                      "</td></tr>"
+                    : ""),
                   "width:100%;"
                 ) +
               "</td></tr>"
