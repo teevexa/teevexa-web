@@ -4,7 +4,8 @@
   "redirects": [
     { "source": "/teevexa-desk", "destination": "/teedesk", "permanent": true },
     { "source": "/teevexa-base", "destination": "/", "permanent": true },
-    { "source": "/pricing", "destination": "/products", "permanent": true }
+    { "source": "/pricing", "destination": "/products", "permanent": true },
+    { "source": "/open-source", "destination": "/teedesk", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }

@@ -33,7 +33,6 @@ const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
 const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
 const TeeProof = lazy(() => import("@/pages/TeeProof"));
 const TeeDesk = lazy(() => import("@/pages/TeeDesk"));
-const OpenSource = lazy(() => import("@/pages/OpenSource"));
 const TeeFlow = lazy(() => import("@/pages/products/TeeFlow"));
 const TeeFleet = lazy(() => import("@/pages/products/TeeFleet"));
 const Accessibility = lazy(() => import("@/pages/Accessibility"));
@@ -128,7 +127,6 @@ const App = () => (
             <Route path="/insights/:slug" element={<InsightDetail />} />
             <Route path="/teeproof" element={<TeeProof />} />
             <Route path="/teedesk" element={<TeeDesk />} />
-            <Route path="/open-source" element={<OpenSource />} />
             <Route path="/products/teeflow" element={<TeeFlow />} />
             <Route path="/products/teefleet" element={<TeeFleet />} />
             <Route path="/accessibility" element={<Accessibility />} />

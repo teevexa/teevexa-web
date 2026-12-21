@@ -233,15 +233,6 @@ export const PAGES: Record<string, PageMeta> = {
     priority: 0.5,
   },
 
-  // ── Open source ──
-  "/open-source": {
-    title: "Open-Source Projects by Teevexa",
-    description:
-      "Open-source projects by Teevexa for developers to use and contribute to, including TeeDesk, an AI customer support platform.",
-    crumb: "Open Source",
-    changefreq: "monthly",
-    priority: 0.6,
-  },
   "/teedesk": {
     title: "TeeDesk | Open-Source AI Customer Support Platform",
     description:

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, BarChart3, BookOpen, BrainCircuit, Github, GitPullRequest, Layers, MessageSquare, RefreshCcw, Smartphone, Users,
+  BarChart3, BookOpen, BrainCircuit, Github, GitPullRequest, Layers, MessageSquare, RefreshCcw, Smartphone, Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -67,7 +67,6 @@ const TeeDesk = () => (
         </ol>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button asChild><a href={TEEDESK_REPO} target="_blank" rel="noopener noreferrer"><Github className="mr-2" size={16} /> teevexa/teedesk</a></Button>
-          <Button variant="outline" asChild><Link to="/open-source">More open-source projects <ArrowRight className="ml-2" size={16} /></Link></Button>
         </div>
         <p className="mt-8 text-xs text-muted-foreground">Want help deploying or customising TeeDesk for your business? <Link to="/contact" className="text-primary hover:underline">Talk to the Teevexa team</Link>.</p>
       </div>
