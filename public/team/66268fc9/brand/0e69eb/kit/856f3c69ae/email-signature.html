@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Internal page: unlisted, never indexed, never linked from the site. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Signature Studio · Teevexa</title>
+  <link rel="icon" href="/favicon.ico" />
+  <!-- Self-hosted fonts, same files the main site uses: no external font request. -->
+  <style>
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url("/fonts/inter-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Sora";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("/fonts/sora-latin.woff2") format("woff2");
+    }
+    :root {
+      --teal: #00CAE0;
+      --teal-dim: #099EAE;
+      --navy: #080C16;
+      --navy-mid: #0C1322;
+      --amber: #F59F0A;
+      --mist: #EFFBFC;
+      --line: #D7ECEE;
+      --muted: #5B7679;
+      --ink: #0A1620;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--mist);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: Sora, Inter, sans-serif; margin: 0; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+      padding: 40px 24px 120px;
+    }
+    .hero::before {
+      /* The logo's nautilus spiral, echoed as faint concentric rings. */
+      content: "";
+      position: absolute; inset: 0;
+      background-image: repeating-radial-gradient(circle at 82% 8%, rgba(0,202,224,.16) 0, rgba(0,202,224,.16) 1px, transparent 1px, transparent 34px);
+      mask-image: linear-gradient(180deg, #000 20%, transparent 100%);
+    }
+    .spiral-dots { position: absolute; right: 7%; top: 30px; width: 120px; height: 120px; }
+    .spiral-dots span {
+      position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--amber);
+      animation: blink 6s infinite;
+    }
+    .spiral-dots span.t { background: var(--teal); }
+    .spiral-dots span:nth-child(2) { animation-delay: 1.1s; }
+    .spiral-dots span:nth-child(3) { animation-delay: 2.3s; }
+    .spiral-dots span:nth-child(4) { animation-delay: 3.4s; }
+    .spiral-dots span:nth-child(5) { animation-delay: 4.6s; }
+    @keyframes blink { 0%, 88%, 100% { opacity: 1; } 92% { opacity: .2; } }
+    @media (prefers-reduced-motion: reduce) { .spiral-dots span { animation: none; } }
+    @media (max-width: 760px) { .spiral-dots { display: none; } }
+
+    .wrap { max-width: 1180px; margin: 0 auto; position: relative; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: .02em; }
+    .brand img { width: 40px; height: 40px; display: block; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 44px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(245,159,10,.14); color: var(--amber);
+      font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+    .hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.08; margin-top: 18px; font-weight: 800; letter-spacing: -.02em; }
+    .hero h1 em { display: inline-block; margin-top: .14em; font-style: normal; color: var(--navy); background: var(--teal); padding: .02em .14em .06em; border-radius: 4px; }
+    .hero p { max-width: 560px; color: rgba(255,255,255,.76); font-size: 17px; line-height: 1.55; margin: 18px 0 0; }
+
+    /* ── Layout ───────────────────────────────────────── */
+    main { padding: 0 24px 64px; margin-top: -84px; position: relative; }
+    .grid { display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: #fff; border-radius: var(--radius);
+      box-shadow: 0 1px 0 rgba(10,22,32,.04), 0 24px 60px -30px rgba(10,22,32,.35);
+    }
+
+    /* ── Form ─────────────────────────────────────────── */
+    .form { padding: 24px; }
+    .step { display: flex; align-items: center; gap: 10px; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; margin: 0 0 14px; }
+    .step b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--teal); color: var(--navy); font-size: 13px; }
+    .step + .hint { margin: -8px 0 14px; color: var(--muted); font-size: 13px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+    label span.opt { font-weight: 400; color: #9BB4B6; }
+    input[type=text], input[type=email], input[type=tel], select {
+      display: block; width: 100%; margin-top: 6px; padding: 11px 12px;
+      border: 1.5px solid var(--line); border-radius: 10px; background: #FBFEFE;
+      font-size: 14.5px; color: var(--ink); transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(0,202,224,.14); background: #fff; }
+    .toggles { display: grid; gap: 10px; }
+    .toggle { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--ink); font-weight: 500; cursor: pointer; }
+    .toggle input { appearance: none; width: 38px; height: 22px; border-radius: 99px; background: var(--line); position: relative; cursor: pointer; transition: background .2s; flex: none; margin: 0; }
+    .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+    .toggle input:checked { background: var(--teal); }
+    .toggle input:checked::after { transform: translateX(16px); background: #fff; }
+    .toggle input:focus-visible { box-shadow: 0 0 0 4px rgba(0,202,224,.25); }
+    .reset { border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; }
+
+    /* ── Preview ──────────────────────────────────────── */
+    /* The preview follows you while you fill in the form; the steps sit below, full width */
+    .side { position: sticky; top: 20px; }
+    @media (max-width: 980px) { .side { position: static; } }
+    .stage-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .styles { display: flex; gap: 8px; flex-wrap: wrap; }
+    .style-btn {
+      border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 12px;
+      text-align: left; cursor: pointer; transition: border-color .15s, transform .15s;
+    }
+    .style-btn strong { display: block; font-family: Sora, sans-serif; font-size: 14px; }
+    .style-btn small { color: var(--muted); font-size: 11.5px; }
+    .style-btn:hover { transform: translateY(-1px); }
+    .style-btn[aria-pressed=true] { border-color: var(--teal); background: linear-gradient(0deg, rgba(0,202,224,.06), rgba(0,202,224,.06)), #fff; box-shadow: inset 4px 0 0 var(--amber); }
+
+    .mail { margin: 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+    .mail-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #F4FBFB; border-bottom: 1px solid var(--line); }
+    .mail-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+    .mail-bar span { margin-left: 10px; font-size: 12px; color: var(--muted); }
+    .mail-meta { padding: 14px 22px 0; font-size: 13px; color: var(--muted); }
+    .mail-meta div { padding: 6px 0; border-bottom: 1px solid #EDF7F7; }
+    .mail-body { padding: 22px; }
+    .mail-body p { margin: 0 0 12px; font-size: 14px; color: #324A4D; line-height: 1.6; }
+    .sig-slot { margin-top: 18px; overflow-x: auto; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 20px 20px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+      padding: 13px 20px; border-radius: 12px; font-weight: 600; font-size: 14.5px;
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--teal); color: var(--navy); box-shadow: 0 8px 20px -8px rgba(0,160,180,.55), inset 0 -2px 0 rgba(0,0,0,.08); }
+    .btn-primary:hover { background: var(--teal-dim); color: #fff; box-shadow: 0 12px 26px -8px rgba(0,160,180,.65), inset 0 -2px 0 rgba(0,0,0,.08); }
+    .btn-ghost { background: var(--mist); color: var(--ink); }
+    .btn-ghost:hover { background: #E1F4F5; }
+    .btn svg { width: 18px; height: 18px; }
+    .howto-link { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--teal-dim); text-decoration: none; border-bottom: 2px solid var(--amber); }
+    .howto-link:hover { color: var(--ink); }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .howto { scroll-margin-top: 20px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, calc(100% + 48px)); visibility: hidden;
+      background: var(--ink); color: #fff; padding: 12px 18px 12px 14px; border-radius: 12px;
+      display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 500;
+      transition: transform .35s cubic-bezier(.2,.9,.3,1.2); z-index: 10; box-shadow: 0 20px 40px -12px rgba(0,0,0,.4);
+    }
+    .toast.show { transform: translate(-50%, 0); visibility: visible; }
+    .toast b { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); display: inline-block; }
+
+    /* ── How-to ───────────────────────────────────────── */
+    .howto { margin-top: 24px; padding: 24px; }
+    .howto h2 { font-size: 22px; margin-bottom: 4px; }
+    .howto > p { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tabs button { border: 1.5px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--muted); }
+    .tabs button[aria-selected=true] { background: var(--navy); border-color: var(--navy); color: var(--teal); }
+    .panel ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+    .panel li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: 14.5px; line-height: 1.55; }
+    .panel li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--mist); color: var(--teal-dim); font-weight: 700; font-family: Sora, sans-serif; }
+    .panel kbd { background: var(--mist); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; font-size: 12.5px; font-family: inherit; }
+    .panel .note { margin-top: 14px; padding: 12px 14px; background: #FFF6E3; border-left: 4px solid var(--amber); font-size: 13.5px; border-radius: 0 10px 10px 0; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 24px 40px; }
+    footer span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin: 0 8px; vertical-align: middle; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="spiral-dots" aria-hidden="true">
+      <span style="top:10px;left:100px;"></span>
+      <span class="t" style="top:34px;left:70px;"></span>
+      <span style="top:52px;left:36px;"></span>
+      <span class="t" style="top:66px;left:10px;"></span>
+      <span style="top:30px;left:14px;"></span>
+    </div>
+    <div class="wrap">
+      <div class="brand"><img src="/mail/teevexa-mark.png" alt="" /> Teevexa</div>
+      <div class="badge">Internal · Team only</div>
+      <h1>Your signature,<br /><em>engineered right.</em></h1>
+      <p>Fill in your details, pick a style, and copy it straight into Gmail, Outlook, or Apple Mail. Every email you send carries the Teevexa brand.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap grid">
+      <!-- ── Details form ── -->
+      <form class="card form" id="form" autocomplete="on" novalidate>
+        <fieldset>
+          <h2 class="step"><b>1</b> About you</h2>
+          <label>Full name
+            <input type="text" name="name" autocomplete="name" placeholder="Zawadi Mwangi" />
+          </label>
+          <div class="row">
+            <label>Job title
+              <input type="text" name="title" autocomplete="organization-title" placeholder="Client Success Lead" />
+            </label>
+            <label>Pronouns <span class="opt">(optional)</span>
+              <input type="text" name="pronouns" placeholder="she/her" />
+            </label>
+          </div>
+          <label>Team or department <span class="opt">(optional)</span>
+            <input type="text" name="team" list="teams" placeholder="Client Success" />
+            <datalist id="teams">
+              <option value="Engineering"></option>
+              <option value="Product"></option>
+              <option value="Design"></option>
+              <option value="Sales"></option>
+              <option value="Client Success"></option>
+              <option value="Operations"></option>
+              <option value="Marketing"></option>
+              <option value="People & Culture"></option>
+              <option value="Leadership"></option>
+              <option value="TeeFlow"></option>
+              <option value="TeeProof"></option>
+              <option value="TeeCapture"></option>
+            </datalist>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <h2 class="step"><b>2</b> How to reach you</h2>
+          <p class="hint">Leave a field empty to hide that line.</p>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" placeholder="zawadi@teevexa.com" />
+          </label>
+          <div class="row">
+            <label>Mobile
+              <input type="tel" name="mobile" autocomplete="tel" placeholder="+254 712 345 678" />
+            </label>
+            <label>Office
+              <input type="tel" name="phone" placeholder="+254 783 797 132" />
+            </label>
+          </div>
+          <label>Location
+            <input type="text" name="location" placeholder="Nairobi, Kenya" />
+          </label>
+          <label>Booking link <span class="opt">(optional, e.g. Calendly)</span>
+            <input type="text" name="booking" inputmode="url" placeholder="https://calendly.com/your-name" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <h2 class="step"><b>3</b> Extras</h2>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" name="social" checked /> Social media icons</label>
+            <label class="toggle"><input type="checkbox" name="products" checked /> Our products line</label>
+            <label class="toggle"><input type="checkbox" name="tagline" /> Company tagline</label>
+            <label class="toggle"><input type="checkbox" name="disclaimer" /> Confidentiality notice</label>
+          </div>
+        </fieldset>
+
+        <button type="button" class="reset" id="reset">Clear my details</button>
+      </form>
+
+      <!-- ── Preview ── -->
+      <div class="side">
+        <section class="card stage" aria-labelledby="preview-title">
+          <div class="stage-head">
+            <h2 id="preview-title" class="sr-only">Preview</h2>
+            <div class="styles" role="group" aria-label="Signature style">
+              <button type="button" class="style-btn" data-style="signature" aria-pressed="true"><strong>Signature</strong><small>New emails</small></button>
+              <button type="button" class="style-btn" data-style="statement" aria-pressed="false"><strong>Statement</strong><small>Bold navy card</small></button>
+              <button type="button" class="style-btn" data-style="reply" aria-pressed="false"><strong>Reply</strong><small>Replies &amp; forwards</small></button>
+            </div>
+          </div>
+
+          <div class="mail" id="mail">
+            <div class="mail-bar" aria-hidden="true"><i></i><i></i><i></i><span>New message</span></div>
+            <div class="mail-meta" aria-hidden="true">
+              <div>To: partners@example.com</div>
+              <div>Subject: Great meeting today</div>
+            </div>
+            <div class="mail-body">
+              <p>Hi Jordan,</p>
+              <p>Thanks again for your time today. I've attached the proposal we walked through; let me know if anything needs a second look.</p>
+              <p>Best,</p>
+              <div class="sig-slot" id="sig"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy signature
+            </button>
+            <button type="button" class="btn btn-ghost" id="copy-html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              Copy HTML
+            </button>
+            <button type="button" class="btn btn-ghost" id="download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download .htm
+            </button>
+            <a class="howto-link" href="#install">How to install it &darr;</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="wrap">
+        <section class="card howto" id="install" aria-labelledby="howto-title">
+          <h2 id="howto-title">Install it in 60 seconds</h2>
+          <p>Click <strong>Copy signature</strong> first, then follow the steps for your email app.</p>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" aria-controls="t-gmail" id="tab-gmail">Gmail</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-outlook" id="tab-outlook">Outlook</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-classic" id="tab-classic">Outlook (classic desktop)</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-apple" id="tab-apple">Apple Mail</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-phone" id="tab-phone">iPhone &amp; Android</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="t-gmail" aria-labelledby="tab-gmail">
+            <ol>
+              <li><span>In Gmail, click the <strong>gear</strong> (top right), then <strong>See all settings</strong>.</span></li>
+              <li><span>On the <strong>General</strong> tab, scroll to <strong>Signature</strong> and click <strong>Create new</strong>. Name it "Teevexa".</span></li>
+              <li><span>Click inside the signature box and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>⌘</kbd>+<kbd>V</kbd> on Mac).</span></li>
+              <li><span>Under <strong>Signature defaults</strong>, choose it for new emails (and the <strong>Reply</strong> style for replies, if you made one).</span></li>
+              <li><span>Scroll to the bottom and click <strong>Save Changes</strong>.</span></li>
+            </ol>
+          </div>
+          <div class="panel" role="tabpanel" id="t-outlook" aria-labelledby="tab-outlook" hidden>
+            <ol>
+              <li><span>In Outlook on the web or the new Outlook app, open <strong>Settings</strong> (gear icon) → <strong>Account</strong> → <strong>Signatures</strong>.</span></li>
+              <li><span>Click <strong>+ New signature</strong> and name it "Teevexa".</span></li>
+              <li><span>Click in the editor and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>⌘</kbd>+<kbd>V</kbd> on Mac).</span></li>
+              <li><span>Under <strong>Select default signatures</strong>, pick it for new messages and replies, then click <strong>Save</strong>.</span></li>
+            </ol>
+          </div>
+          <div class="panel" role="tabpanel" id="t-classic" aria-labelledby="tab-classic" hidden>
+            <ol>
+              <li><span>Go to <strong>File</strong> → <strong>Options</strong> → <strong>Mail</strong> → <strong>Signatures…</strong></span></li>
+              <li><span>Click <strong>New</strong>, name it "Teevexa", click in the edit box and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</span></li>
+              <li><span>Choose it under <strong>New messages</strong> and <strong>Replies/forwards</strong>, then click <strong>OK</strong>.</span></li>
+            </ol>
+            <p class="note">If the layout looks off after pasting, use <strong>Download .htm</strong> instead. Press <kbd>Win</kbd>+<kbd>R</kbd>, type <code>%APPDATA%\Microsoft\Signatures</code>, press Enter, and drop the file in that folder. Restart Outlook and choose it in the Signatures window.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="t-apple" aria-labelledby="tab-apple" hidden>
+            <ol>
+              <li><span>Open <strong>Mail</strong> → <strong>Settings</strong> → <strong>Signatures</strong>.</span></li>
+              <li><span>Select your account, click <strong>+</strong>, and name it "Teevexa".</span></li>
+              <li><span><strong>Untick</strong> "Always match my default message font", which keeps the brand fonts and colours.</span></li>
+              <li><span>Click in the right-hand box, delete the placeholder text, and paste with <kbd>⌘</kbd>+<kbd>V</kbd>.</span></li>
+            </ol>
+            <p class="note">Images may look broken in the settings window. That's normal for Apple Mail: send yourself a test email and they'll show.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="t-phone" aria-labelledby="tab-phone" hidden>
+            <ol>
+              <li><span>The Gmail and Outlook apps use the signature you set on the web or desktop. Set it there first and it syncs.</span></li>
+              <li><span>For the iPhone Mail app: open this page in Safari on your phone, tap <strong>Copy signature</strong>, then go to <strong>Settings</strong> → <strong>Apps</strong> → <strong>Mail</strong> → <strong>Signature</strong> and paste.</span></li>
+              <li><span>The <strong>Reply</strong> style is the best fit for small screens.</span></li>
+            </ol>
+          </div>
+        </section>
+
+    </div>
+  </main>
+
+  <footer>Teevexa Ltd<span></span>Internal tool. Please don't share this link outside the company.</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><b></b><span id="toast-text">Copied</span></div>
+
+  <script src="signature.js"></script>
+</body>
+</html>
