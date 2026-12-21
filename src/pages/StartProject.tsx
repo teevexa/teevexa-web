@@ -270,6 +270,17 @@ const StartProject = () => {
         </div>
       </section>
 
+      <section className="section-teal py-6">
+        <div className="container mx-auto flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+          {["No account needed", "No commitment", "Quote within 24 hours"].map((p) => (
+            <span key={p} className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+              {p}
+            </span>
+          ))}
+        </div>
+      </section>
+
       <section className="py-10">
         <div className="container mx-auto [&>*]:mx-auto [&>*]:max-w-3xl">
           {/* Progress */}

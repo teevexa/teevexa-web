@@ -41,7 +41,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Light Mode (default :root) ─────────────────────────────────────────── */
+/* ── Page theme (light only) ────────────────────────────────────────────── */
 /*
  * Strategy: background is a cool, barely-tinted off-white so pure-white
  * cards visually float above it. Hero gets its own teal-gradient canvas.
@@ -106,53 +106,6 @@
   }
 }
 
-/* ── Dark Mode (.dark class on <html>) ──────────────────────────────────── */
-@layer base {
-  .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 96%;
-
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 96%;
-
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 96%;
-
-    --primary: 186 100% 44%;
-    --primary-foreground: 222 47% 6%;
-
-    --secondary: 222 35% 14%;
-    --secondary-foreground: 210 40% 96%;
-
-    --muted: 222 35% 14%;
-    --muted-foreground: 215 16% 55%;
-
-    --accent: 38 92% 50%;
-    --accent-foreground: 222 47% 6%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
-
-    --success: 142 60% 45%;
-    --success-foreground: 222 47% 6%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 222 47% 6%;
-
-    --border: 222 25% 14%;
-    --input: 222 25% 14%;
-    --ring: 186 100% 44%;
-
-    --sidebar-background: 222 47% 5%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 186 100% 44%;
-    --sidebar-primary-foreground: 222 47% 6%;
-    --sidebar-accent: 222 35% 12%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 222 25% 12%;
-    --sidebar-ring: 186 100% 44%;
-  }
-}
-
 /* ── Base resets ─────────────────────────────────────────────────────────── */
 @layer base {
   * {
@@ -166,7 +119,6 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', system-ui, sans-serif;
-    transition: background-color 0.3s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -181,19 +133,10 @@
   .gradient-text {
     color: hsl(186 90% 34%);
   }
-  .dark .gradient-text {
-    color: hsl(186 100% 44%);
-  }
 
-  /* ── Hero background ───
-   * Light: solid teal-tinted canvas, distinct from page background.
-   * Dark:  solid deep navy.
-   */
+  /* ── Hero background: solid teal-tinted canvas, distinct from page background ─── */
   .gradient-hero {
     background-color: hsl(186 45% 95%);
-  }
-  .dark .gradient-hero {
-    background-color: hsl(222 47% 6%);
   }
 
   /* ── Section background variants ───
@@ -206,29 +149,20 @@
   .section-card {
     background-color: hsl(220 25% 95%);
   }
-  .dark .section-card {
-    background-color: hsl(222 40% 12%);
-  }
 
   .section-teal {
     background-color: hsl(186 55% 90%);
-  }
-  .dark .section-teal {
-    background-color: hsl(186 40% 13%);
   }
 
   .section-amber {
     background-color: hsl(38 70% 91%);
   }
-  .dark .section-amber {
-    background-color: hsl(38 40% 12%);
-  }
 
   /*
-   * Fully inverted: dark navy in light mode, light grey in dark mode.
-   * We also override the CSS custom properties so that Tailwind utilities
-   * (text-foreground, text-muted-foreground, border-border, etc.) pick up
-   * the correct contrasting values instead of the theme's own tokens.
+   * Fully inverted dark navy section. We also override the CSS custom
+   * properties so that Tailwind utilities (text-foreground,
+   * text-muted-foreground, border-border, etc.) pick up the correct
+   * contrasting values instead of the page's own light tokens.
    */
   .section-navy {
     background: hsl(222 47% 10%);
@@ -240,38 +174,19 @@
     --primary:           186 100% 44%;
     --primary-foreground: 222 47% 6%;
   }
-  .dark .section-navy {
-    background: hsl(213 30% 96%);
-    color: hsl(222 47% 11%);
-    --foreground:        222 47% 11%;
-    --card-foreground:   222 47% 11%;
-    --muted-foreground:  215 16% 45%;
-    --border:            213 20% 85%;
-    --primary:           186 90% 34%;
-    --primary-foreground: 0 0% 100%;
-  }
   /* gradient-text inside section-navy always uses the vibrant solid teal variant */
   .section-navy .gradient-text {
     color: hsl(186 100% 44%);
-  }
-  .dark .section-navy .gradient-text {
-    color: hsl(186 90% 34%);
   }
 
   /* Generic alternate: one step from page background */
   .section-alt {
     background-color: hsl(var(--card));
   }
-  .dark .section-alt {
-    background-color: hsl(222 35% 11%);
-  }
 
   /* Solid wash used behind feature-card rows */
   .gradient-primary {
     background-color: hsl(186 50% 95%);
-  }
-  .dark .gradient-primary {
-    background-color: hsl(186 60% 9%);
   }
 
   /* ── Animations ─── */
@@ -282,10 +197,10 @@
 
   /*
    * ── Nav/Footer dark surface ──────────────────────────────────────────────
-   * Forces dark navy in BOTH light and dark mode by overriding CSS custom
-   * properties at the element scope. All Tailwind utilities inside that
-   * consume these tokens (text-foreground, border-border, bg-muted, etc.)
-   * automatically pick up the dark values regardless of the active theme.
+   * Forces dark navy by overriding CSS custom properties at the element
+   * scope. All Tailwind utilities inside that consume these tokens
+   * (text-foreground, border-border, bg-muted, etc.) automatically pick up
+   * the dark values regardless of the page's own light tokens.
    */
   .nav-dark-surface {
     --foreground: 210 40% 96%;
@@ -297,10 +212,6 @@
     --primary-foreground: 222 47% 6%;
     background-color: hsl(222 47% 8%);
     color: hsl(210 40% 96%);
-  }
-  /* Keep the same dark colour in dark mode (prevents double-dark shift) */
-  .dark .nav-dark-surface {
-    background-color: hsl(222 47% 8%);
   }
   /* Brand text should always use the bright/vibrant solid teal inside the dark surface */
   .nav-dark-surface .gradient-text {

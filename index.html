@@ -25,18 +25,6 @@
     <meta data-prerender property="og:image" content="https://www.teevexa.com/og-image.png" />
     <meta data-prerender name="twitter:card" content="summary_large_image" />
     <!--seo:end-->
-
-    <!-- Prevent flash of wrong theme: apply saved preference; default is light -->
-    <script>
-      (function () {
-        var saved = localStorage.getItem("teevexa_theme");
-        if (saved === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

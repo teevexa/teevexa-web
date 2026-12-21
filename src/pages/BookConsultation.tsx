@@ -238,14 +238,17 @@ const BookConsultation = () => {
           <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
             A focused discovery call with our team. No sales pitch, just honest advice on whether and how we can help.
           </p>
-          <div className="flex flex-wrap justify-center gap-6 mt-8 text-sm text-muted-foreground">
-            {["Free of charge", "No commitment required", "Zoom video call", "Monday – Saturday (Nairobi hours)", "All time zones welcome"].map((p) => (
-              <span key={p} className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                {p}
-              </span>
-            ))}
-          </div>
+        </div>
+      </section>
+
+      <section className="section-teal py-6">
+        <div className="container mx-auto flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+          {["Free of charge", "No commitment required", "Zoom video call", "Monday – Saturday (Nairobi hours)", "All time zones welcome"].map((p) => (
+            <span key={p} className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+              {p}
+            </span>
+          ))}
         </div>
       </section>
 

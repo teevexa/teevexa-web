@@ -76,7 +76,7 @@ const TeeFleet = () => {
       </div>
     </section>
 
-    <section className="py-10">
+    <section className="section-teal py-10">
       <div className="container mx-auto">
         <SectionHeading label="Planned capability" title="How we're thinking about the modules" description="A single route and vehicle's fare-collection-and-settlement loop first, proven with one real operator, before broader fleet management." />
         <div className="mt-8 grid sm:grid-cols-2 gap-6">

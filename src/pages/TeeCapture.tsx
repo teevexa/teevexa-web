@@ -324,7 +324,7 @@ const TeeCapture = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-10">
+    <section className="section-card py-10">
       <div className="container mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
           Put Traceability in Every <span className="gradient-text">Field Agent's Pocket</span>
@@ -334,7 +334,7 @@ const TeeCapture = () => (
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <PlayStoreButton href={FIELD_PLAY_URL} app="TeeCapture" className="px-10" />
-          <Button variant="outline" size="lg" className="px-10 text-base bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10" asChild>
+          <Button variant="outline" size="lg" className="px-10 text-base" asChild>
             <Link to="/book-consultation">Book a Demo</Link>
           </Button>
         </div>

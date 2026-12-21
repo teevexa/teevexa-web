@@ -297,7 +297,7 @@ const TeeProof = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-navy py-10">
+      <section className="section-card py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-display font-bold">
             Start Tracing <span className="gradient-text">Today</span>

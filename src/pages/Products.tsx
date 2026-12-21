@@ -171,7 +171,7 @@ const Products = () => (
 
     {/* In development: deliberately narrow and centred, not stretched. A short,
         hand-picked lineup reads as focused, not sparse. */}
-    <section className="py-10">
+    <section className="section-teal py-10">
       <div className="container mx-auto">
         <div className="text-center mb-10">
           <h2 className="font-display font-bold text-2xl mb-2">In Development</h2>

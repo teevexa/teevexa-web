@@ -268,7 +268,7 @@ const About = () => (
     </section>
 
     {/* ── CTA ── */}
-    <section className="section-navy py-10">
+    <section className="section-card py-10">
       <div className="container mx-auto text-center">
         <h2 className="text-4xl font-display font-bold mb-4">
           Ready to Build <span className="gradient-text">With Us?</span>
@@ -280,7 +280,7 @@ const About = () => (
           <Button size="lg" className="px-8" asChild>
             <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
           </Button>
-          <Button variant="outline" size="lg" className="px-8 bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10 hover:border-foreground/50" asChild>
+          <Button variant="outline" size="lg" className="px-8" asChild>
             <Link to="/teeproof">Explore TeeProof</Link>
           </Button>
         </div>

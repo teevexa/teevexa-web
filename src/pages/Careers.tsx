@@ -244,7 +244,7 @@ const Careers = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-navy py-10">
+      <section className="section-card py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-display font-bold mb-4">
             Don't See a <span className="gradient-text">Perfect Fit?</span>

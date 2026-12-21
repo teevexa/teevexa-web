@@ -165,9 +165,9 @@ const ServiceDetail = () => {
         <div className="container mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { num: "01", label: "The Problem",   text: service.problem,  accent: "bg-destructive/10 text-destructive dark:text-destructive" },
-              { num: "02", label: "The Gap",        text: service.gap,      accent: "bg-accent/10 text-warning dark:text-accent" },
-              { num: "03", label: "Our Approach",   text: service.approach, accent: "bg-primary/10 text-[#065e69] dark:text-primary" },
+              { num: "01", label: "The Problem",   text: service.problem,  accent: "bg-destructive/10 text-destructive" },
+              { num: "02", label: "The Gap",        text: service.gap,      accent: "bg-accent/10 text-warning" },
+              { num: "03", label: "Our Approach",   text: service.approach, accent: "bg-primary/10 text-[#065e69]" },
             ].map((item) => (
               <div key={item.num} className="bg-card border border-border shadow-sm rounded-lg p-7 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                 <span className={`inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-4 ${item.accent}`}>
@@ -196,7 +196,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* ── Process ── */}
-      <section className="py-10">
+      <section className="section-navy py-10">
         <div className="container mx-auto">
           <SectionHeading
             label="How We Work"
@@ -220,7 +220,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-navy py-10">
+      <section className="section-card py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-display font-bold mb-4">
             Ready to Get <span className="gradient-text">Started?</span>
@@ -232,7 +232,7 @@ const ServiceDetail = () => {
             <Button size="lg" className="px-10" asChild>
               <Link to="/start-project">Get a Quote <ArrowRight className="ml-2" size={18} /></Link>
             </Button>
-            <Button variant="outline" size="lg" className="px-8 bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10 hover:border-foreground/50" asChild>
+            <Button variant="outline" size="lg" className="px-8" asChild>
               <Link to="/services"><ArrowLeft size={14} className="mr-1" /> All Services</Link>
             </Button>
           </div>

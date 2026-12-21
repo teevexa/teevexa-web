@@ -50,7 +50,7 @@ const Accessibility = () => (
 
       <LegalSection id="preferences" number="4" title="Your Preferences">
         <p>
-          You can switch between light and dark mode from the navigation bar. You can change cookie preferences at any time using the “Cookie settings” link in the site footer. Standard browser and operating-system features such as zoom, text scaling, high-contrast modes and screen readers are supported.
+          You can change cookie preferences at any time using the “Cookie settings” link in the site footer. Standard browser and operating-system features such as zoom, text scaling, high-contrast modes and screen readers are supported.
         </p>
       </LegalSection>
 

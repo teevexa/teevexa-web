@@ -41,7 +41,7 @@ const TeeDesk = () => (
       </div>
     </section>
 
-    <section className="py-10">
+    <section className="section-teal py-10">
       <div className="container mx-auto">
         <SectionHeading label="What's inside" title="A full-stack AI support platform" description="Everything you need to run AI-first support on your own infrastructure." />
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

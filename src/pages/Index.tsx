@@ -155,7 +155,7 @@ const Index = () => (
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <QrCode className="text-primary" size={18} />
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-[#065e69] dark:text-primary">Live on Google Play</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-[#065e69]">Live on Google Play</span>
               </div>
               <h3 className="font-display font-bold text-xl mb-1.5">TeeProof</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -176,7 +176,7 @@ const Index = () => (
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <Smartphone className="text-primary" size={18} />
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent/15 text-warning dark:text-accent">Live on Google Play</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent/15 text-warning">Live on Google Play</span>
               </div>
               <h3 className="font-display font-bold text-xl mb-1.5">TeeCapture</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -215,7 +215,7 @@ const Index = () => (
     </section>
 
     {/* ── Why Teevexa ── */}
-    <section className="py-10">
+    <section className="section-navy py-10">
       <div className="container mx-auto">
         <SectionHeading
           label="Why Teevexa"

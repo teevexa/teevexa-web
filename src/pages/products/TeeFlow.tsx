@@ -104,7 +104,7 @@ const TeeFlow = () => {
       </div>
     </section>
 
-    <section className="py-10">
+    <section className="section-teal py-10">
       <div className="container mx-auto">
         <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built, tested and running in production, not a roadmap item." />
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">

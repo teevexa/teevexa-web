@@ -101,7 +101,7 @@ const PrototypeToProduction = () => (
     </section>
 
     {/* Process */}
-    <section className="py-10">
+    <section className="section-teal py-10">
       <div className="container mx-auto">
         <SectionHeading label="How it works" title="From prototype to live in weeks" />
         <div className="mt-8 space-y-5">

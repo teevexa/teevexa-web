@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, LayoutDashboard, Moon, Sun } from "lucide-react";
+import { Menu, X, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import LogoIcon from "@/components/LogoIcon";
@@ -14,29 +14,10 @@ const navLinks = [
   { label: "Contact", path: "/contact" },
 ];
 
-function useTheme() {
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark")
-  );
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("teevexa_theme", isDark ? "dark" : "light");
-  }, [isDark]);
-
-  return { isDark, toggle: () => setIsDark((v) => !v) };
-}
-
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const { user, isAdmin } = useAuth();
-  const { isDark, toggle } = useTheme();
   const portalPath = isAdmin ? "/admin" : "/client-portal";
 
   const isActive = (path: string) => {
@@ -75,15 +56,6 @@ const Navbar = () => {
 
         {/* Desktop actions */}
         <div className="hidden xl:flex items-center gap-2">
-          {/* Theme toggle */}
-          <button
-            onClick={toggle}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-          >
-            {isDark ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-
           <Button variant="ghost" size="sm" asChild>
             <Link to="/book-consultation">Book Consultation</Link>
           </Button>
@@ -107,13 +79,6 @@ const Navbar = () => {
 
         {/* Mobile controls */}
         <div className="xl:hidden flex items-center gap-2">
-          <button
-            onClick={toggle}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-          >
-            {isDark ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
           <button
             className="text-foreground p-1"
             onClick={() => setMobileOpen(!mobileOpen)}

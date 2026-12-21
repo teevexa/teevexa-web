@@ -95,7 +95,6 @@ const CookiePolicy = () => (
             {[
               ["sb-…-auth-token", "Strictly Necessary", "Keeps you signed in to the client portal (Supabase authentication session, stored in your browser)", "Until you sign out"],
               ["teevexa_cookie_consent", "Strictly Necessary", "Stores your cookie consent preferences", "Until cleared"],
-              ["teevexa_theme", "Functional", "Stores your light/dark display preference", "Until cleared"],
               ["teevexa_start_project_v1", "Functional", "Saves your progress on the quote request form so you can pick up where you left off", "Up to 7 days"],
               ["Plausible Analytics", "Analytical", "Privacy-friendly, cookie-less page-view and conversion statistics. Loaded only if you accept analytics.", "No cookies set"],
             ].map(([name, cat, purpose, duration]) => (

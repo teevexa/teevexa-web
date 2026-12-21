@@ -153,28 +153,30 @@ const InsightDetail = () => {
       <section className="py-10">
         <div className="container mx-auto [&>*]:max-w-3xl [&>*]:mx-auto">
           <div
-            className="prose prose-slate dark:prose-invert max-w-none leading-relaxed text-[15px] prose-a:text-primary"
+            className="prose prose-slate max-w-none leading-relaxed text-[15px] prose-a:text-primary"
             dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content || "") }}
           />
+        </div>
+      </section>
 
-          {/* Tags + navigation */}
-          <div className="mt-8 pt-8 border-t border-border">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-1.5">
-                {(post.tags || []).map((t) => (
-                  <Badge key={t} variant="outline" className="text-xs">{t}</Badge>
-                ))}
-              </div>
-              <Button variant="outline" size="sm" asChild>
-                <Link to="/insights"><ArrowLeft size={14} className="mr-1" /> All Articles</Link>
-              </Button>
+      {/* ── Tags + navigation ── */}
+      <section className="section-teal py-8">
+        <div className="container mx-auto [&>*]:max-w-3xl [&>*]:mx-auto">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-1.5">
+              {(post.tags || []).map((t) => (
+                <Badge key={t} variant="outline" className="text-xs">{t}</Badge>
+              ))}
             </div>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/insights"><ArrowLeft size={14} className="mr-1" /> All Articles</Link>
+            </Button>
           </div>
         </div>
       </section>
 
       {/* ── CTA ── */}
-      <section className="section-teal py-10">
+      <section className="section-card py-10">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-display font-bold mb-3">
             Ready to Put This Into <span className="gradient-text">Practice?</span>

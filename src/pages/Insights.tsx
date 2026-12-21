@@ -59,6 +59,27 @@ const Insights = () => {
         </div>
       </section>
 
+      {/* ── Mid-page CTA ── */}
+      <section className="section-teal py-10">
+        <div className="container mx-auto text-center">
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Stay Sharp</span>
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+            Thinking About Building <span className="gradient-text">Something?</span>
+          </h2>
+          <p className="text-muted-foreground leading-relaxed mb-8">
+            Book a free consultation and let's talk through your ideas: no pitch, just honest advice.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button size="lg" className="px-8" asChild>
+              <Link to="/book-consultation">Book a Free Call <ArrowRight className="ml-2" size={18} /></Link>
+            </Button>
+            <Button variant="outline" size="lg" className="px-8" asChild>
+              <Link to="/start-project">Start a Project</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* ── Content ── */}
       <section className="py-10">
         <div className="container mx-auto">
@@ -205,26 +226,6 @@ const Insights = () => {
         </div>
       </section>
 
-      {/* ── Newsletter CTA ── */}
-      <section className="section-teal py-10">
-        <div className="container mx-auto text-center">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Stay Sharp</span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-            Thinking About Building <span className="gradient-text">Something?</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            Book a free consultation and let's talk through your ideas: no pitch, just honest advice.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="px-8" asChild>
-              <Link to="/book-consultation">Book a Free Call <ArrowRight className="ml-2" size={18} /></Link>
-            </Button>
-            <Button variant="outline" size="lg" className="px-8" asChild>
-              <Link to="/start-project">Start a Project</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
     </>
   );
 };
