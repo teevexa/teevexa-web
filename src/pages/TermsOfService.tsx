@@ -1,7 +1,7 @@
 import { LegalLayout, LegalSection, LegalSubSection, LegalList, LegalContactBox, Em } from "@/components/legal/LegalLayout";
 import SEO from "@/components/SEO";
 
-const LAST_UPDATED = "December 15, 2026";
+const LAST_UPDATED = "December 22, 2026";
 
 const SECTIONS = [
   { id: "agreement", label: "1. Agreement to Terms" },
@@ -65,9 +65,9 @@ const TermsOfService = () => (
       </p>
       <p>
         Separately from SOW-based consulting engagements, Teevexa also builds, publishes and operates its own
-        branded products: TeeProof, TeeCapture, TeeFlow, the open-source project TeeDesk,
-        and products still in development such as TeeFleet. Section 17 sets out the specific
-        terms that apply to those products, instead of or in addition to the SOW-based terms elsewhere in these Terms.
+        branded products: TeeProof, TeeCapture, TeeFlow, TeeFleet, and the open-source project TeeDesk.
+        Section 17 sets out the specific terms that apply to those products, instead of or in addition to the
+        SOW-based terms elsewhere in these Terms.
       </p>
     </LegalSection>
 
@@ -292,7 +292,7 @@ const TermsOfService = () => (
           "You can delete your account at any time from within the app's Settings or by emailing us; see teevexa.com/account/delete for exactly what is deleted and what is retained.",
         ]} />
       </LegalSubSection>
-      <LegalSubSection title="17.2 Subscription & Billing (TeeFlow and Future Subscription Software)">
+      <LegalSubSection title="17.2 Subscription & Billing (TeeFlow, TeeFleet and Future Subscription Software)">
         <LegalList items={[
           "Fees for a subscription product are the price shown on that product's pricing page at the time you subscribe, billed in advance on a recurring basis (e.g. monthly) until you cancel.",
           "Your subscription renews automatically each billing period using your chosen payment method unless you cancel before the renewal date.",
@@ -312,7 +312,7 @@ const TermsOfService = () => (
       <LegalSubSection title="17.4 Third-Party Integrations You Connect">
         <p>
           Some features let you connect your own accounts with third-party providers - for example M-Pesa (via
-          Safaricom's Daraja API), Pesapal, your own email or SMTP provider, or SMS/WhatsApp gateways. Those
+          Safaricom's Daraja API), Airtel Money, Pesapal, your own email or SMTP provider, or SMS/WhatsApp gateways. Those
           providers' own terms and fees apply to that usage, and Teevexa is not a party to your agreement with them.
           We are not liable for their availability, accuracy, or performance.
         </p>
@@ -338,12 +338,6 @@ const TermsOfService = () => (
           no warranty, support obligation, or service-level commitment beyond what that licence states. If you
           deploy and operate it yourself, you are solely responsible for your own deployment, its compliance with
           applicable law, and any data it processes.
-        </p>
-      </LegalSubSection>
-      <LegalSubSection title="17.8 Products in Development">
-        <p>
-          TeeFleet is not yet available. Registering interest or joining a waitlist for it does not create a
-          subscription or any service obligation on our part; we will publish specific terms for it before launch.
         </p>
       </LegalSubSection>
     </LegalSection>

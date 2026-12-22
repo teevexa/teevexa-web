@@ -1,7 +1,7 @@
 import { LegalLayout, LegalSection, LegalSubSection, LegalList, LegalContactBox, Em } from "@/components/legal/LegalLayout";
 import SEO from "@/components/SEO";
 
-const LAST_UPDATED = "December 15, 2026";
+const LAST_UPDATED = "December 22, 2026";
 
 const SECTIONS = [
   { id: "introduction", label: "1. Introduction" },
@@ -71,7 +71,7 @@ const PrivacyPolicy = () => (
         <p>
           If you use one of our own branded products rather than engaging us for a consulting project, we collect
           additional data specific to that product, such as location, photo and audio data (TeeProof and
-          TeeCapture) or your own customers' records (TeeFlow). Section 13 sets out exactly what each product
+          TeeCapture) or your own customers' records (TeeFlow and TeeFleet). Section 13 sets out exactly what each product
           collects and why.
         </p>
       </LegalSubSection>
@@ -212,10 +212,9 @@ const PrivacyPolicy = () => (
       <p>
         In addition to the consulting and project-based services described elsewhere in this policy, Teevexa
         builds, publishes and operates its own branded products: <Em>TeeProof</Em> and <Em>TeeCapture</Em>
-        (free supply chain traceability apps), <Em>TeeFlow</Em> (a self-serve subscription business management
-        platform), the open-source project <Em>TeeDesk</Em>,
-        and products still in development such as <Em>TeeFleet</Em>. This section explains how data is handled
-        specifically for each of these, since the data practices differ by product.
+        (free supply chain traceability apps), <Em>TeeFlow</Em> and <Em>TeeFleet</Em> (self-serve subscription
+        business management platforms), and the open-source project <Em>TeeDesk</Em>. This section explains how
+        data is handled specifically for each of these, since the data practices differ by product.
       </p>
       <LegalSubSection title="13.1 TeeProof & TeeCapture">
         <p>
@@ -251,18 +250,18 @@ const PrivacyPolicy = () => (
           <span className="text-primary font-medium"> teevexa.com/account/delete</span>.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="13.2 Two Roles We Play (TeeFlow and Future Subscription Software)">
+      <LegalSubSection title="13.2 Two Roles We Play (TeeFlow, TeeFleet and Future Subscription Software)">
         <LegalList items={[
           <><Em>As Data Controller:</Em> for the account information you give us to create and run your subscription - your name, email, phone number, business name, and billing details - we are the data controller, and the rest of this policy applies in full.</>,
           <><Em>As Data Processor:</Em> if you use the product to store information about your own customers (for example, a TeeFlow customer's name, phone number, email address, or purchase and payment history), you - not Teevexa - are the data controller of that information. We process it only on your instructions and as needed to operate the product for you, and we do not use it for our own marketing or analytics purposes.</>,
         ]} />
       </LegalSubSection>
       <LegalSubSection title="13.3 Sub-Processors Used by Our Subscription Software">
-        <p>Depending on which features you enable, data passing through TeeFlow or future subscription software may also be processed by:</p>
+        <p>Depending on which features you enable, data passing through TeeFlow, TeeFleet, or future subscription software may also be processed by:</p>
         <LegalList items={[
           "Our database, application, and frontend hosting providers, who store and run the product on our behalf.",
           <><Em>Resend,</Em> for sending transactional emails such as receipts and invoices, where you have not connected your own email provider.</>,
-          <><Em>Safaricom's Daraja API and Pesapal,</Em> only if you choose to enable online M-Pesa, card, or bank payments through the product.</>,
+          <><Em>Safaricom's Daraja API, Airtel Money, and Pesapal,</Em> only if you choose to enable online M-Pesa, Airtel Money, card, or bank payments through the product.</>,
           <><Em>Kenya Revenue Authority's eTIMS system,</Em> only if you choose to enable electronic tax invoice submission.</>,
         ]} />
         <p>
@@ -280,7 +279,7 @@ const PrivacyPolicy = () => (
           are not responsible for your underlying lawful basis for processing.
         </p>
       </LegalSubSection>
-      <LegalSubSection title="13.5 Deleting Your TeeFlow Data">
+      <LegalSubSection title="13.5 Deleting Your TeeFlow or TeeFleet Data">
         <p>
           If you close or cancel a TeeFlow or other subscription-software account, your account data and the data
           you stored about your own customers is deleted or anonymized within <Em>30 days</Em>, except where we are
@@ -298,14 +297,6 @@ const PrivacyPolicy = () => (
           from your own deployment of it. If you self-host one of these projects, you are the sole data controller
           for any personal data it processes, and this Privacy Policy does not apply to that data; refer instead to
           that project's own documentation and licence.
-        </p>
-      </LegalSubSection>
-      <LegalSubSection title="13.7 Products in Development">
-        <p>
-          TeeFleet is a fleet and transport management product we are building but have not yet launched. If you
-          register interest or join a waitlist for it, we use your contact details only to notify you about its
-          availability, under the general terms of this policy. We will add product-specific detail to this policy,
-          as we did for TeeFlow, before TeeFleet begins processing any other personal data.
         </p>
       </LegalSubSection>
     </LegalSection>
