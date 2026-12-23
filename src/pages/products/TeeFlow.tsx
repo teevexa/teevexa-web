@@ -31,10 +31,12 @@ const modules = [
 ];
 
 const pricingHighlights = [
-  "One branch, unlimited staff accounts",
+  "One branch, one till, unlimited staff accounts",
   "CRM, POS & Sales, Inventory and Finance included",
   "M-Pesa and card payment collection, via your own Daraja or Pesapal credentials",
-  "No setup fee",
+  "Extra branches or tills: KES 2,000/month each",
+  "Pay annually, save 10%",
+  "No setup fee, ever",
 ];
 
 const TeeFlow = () => {
@@ -120,13 +122,13 @@ const TeeFlow = () => {
 
     <section className="py-10">
       <div className="container mx-auto">
-        <SectionHeading label="Pricing" title="One flat price to start" description="A single number for a single branch, not a maze of tiers. Multi-branch pricing is still being worked out." />
+        <SectionHeading label="Pricing" title="One clear base price, grow as you need to" description="A single starting number, plus a small per-branch and per-till add-on if you grow. No maze of tiers, no setup fee." />
         <div className="mt-8 max-w-md mx-auto bg-card border border-border shadow-sm rounded-lg p-8 text-center hover:border-primary/40 hover:shadow-md transition-all duration-300">
-          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Single branch</p>
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Starting price</p>
           <p className="font-display font-bold text-5xl mb-1">
             KES 4,000<span className="text-lg font-medium text-muted-foreground">/month</span>
           </p>
-          <p className="text-sm text-muted-foreground mb-6">For one retail, wholesale or distribution business, one branch.</p>
+          <p className="text-sm text-muted-foreground mb-6">Covers one branch and one till. Add more of either for KES 2,000/month each.</p>
           <ul className="text-sm text-muted-foreground leading-relaxed text-left space-y-2 mb-8">
             {pricingHighlights.map((h) => (
               <li key={h} className="flex items-start gap-2">

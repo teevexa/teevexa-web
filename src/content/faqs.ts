@@ -13,7 +13,7 @@ export const prototypeFaqs: Faq[] = [
 
 export const teeflowFaqs: Faq[] = [
   { q: "What is TeeFlow?", a: "TeeFlow is a connected business management platform for retail, wholesale and distribution businesses. It puts CRM, point-of-sale and sales, inventory, finance, procurement and field service on one shared set of records, instead of a spreadsheet, a till and a stock count that all disagree with each other." },
-  { q: "How much does TeeFlow cost?", a: "KES 4,000 per month for one branch, with unlimited staff accounts. That price includes CRM, POS & Sales, Inventory and Finance, and there's no setup fee. Multi-branch pricing is still being finalised, so get in touch if you run more than one location." },
+  { q: "How much does TeeFlow cost?", a: "KES 4,000 per month, covering one branch and one till, with unlimited staff accounts. Need more? Extra branches and extra tills are each KES 2,000 per month. Pay annually and get 10% off the total. No setup fee, ever." },
   { q: "Does TeeFlow support M-Pesa and card payments?", a: "Yes. TeeFlow collects M-Pesa payments via Safaricom's Daraja API and card or mobile money payments via Pesapal, using the business's own merchant credentials, not a shared or marked-up gateway." },
   { q: "Is TeeFlow available outside Kenya?", a: "TeeFlow is built and priced for the Kenyan market today, with KES pricing and native M-Pesa support. If you're outside Kenya and interested, talk to us: we can tell you honestly whether it's a fit yet." },
   { q: "Is there a contract or lock-in?", a: "No setup fee and no long lock-in contract. TeeFlow is billed monthly." },
