@@ -4,7 +4,6 @@ import SectionHeading from "@/components/SectionHeading";
 import SEO from "@/components/SEO";
 import traceSignup from "@/assets/screenshots/trace-signup.jpg";
 import fieldSignin from "@/assets/screenshots/field-signin.jpg";
-import { commercialProducts } from "@/content/products";
 import {
   Globe, Smartphone, Building2, BrainCircuit,
   Shield, Layers,
@@ -25,16 +24,12 @@ const services = [
 
 // The rest of the Teevexa lineup, beyond the Trace/Field pair above.
 // Every product gets a name, a face and a link here, none of them left
-// as a vague "and more" footnote.
-const teeFlow = commercialProducts.find((p) => p.slug === "teeflow")!;
-const teeFleet = commercialProducts.find((p) => p.slug === "teefleet")!;
-const statusTint = (status: typeof teeFlow.status) =>
-  status === "live" ? "bg-success/15 text-success" : "bg-warning/15 text-warning";
-
+// as a vague "and more" footnote. Every commercial product is live, so
+// every badge below shares the same tint.
 const moreProducts = [
   { icon: MessageSquare, name: "TeeDesk", path: "/teedesk", badge: "Open source", tint: "bg-success/15 text-success" },
-  { icon: Workflow, name: "TeeFlow", path: "/products/teeflow", badge: teeFlow.statusLabel, tint: statusTint(teeFlow.status) },
-  { icon: Truck, name: "TeeFleet", path: "/products/teefleet", badge: teeFleet.statusLabel, tint: statusTint(teeFleet.status) },
+  { icon: Workflow, name: "TeeFlow", path: "/products/teeflow", badge: "Live", tint: "bg-success/15 text-success" },
+  { icon: Truck, name: "TeeFleet", path: "/products/teefleet", badge: "Live", tint: "bg-success/15 text-success" },
 ];
 
 const whyUs = [

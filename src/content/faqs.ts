@@ -21,6 +21,15 @@ export const teeflowFaqs: Faq[] = [
   { q: "How do I get started with TeeFlow?", a: "Chat with us on WhatsApp or call +254 783 797 132. Our sales team is actively onboarding retail, wholesale and distribution businesses today." },
 ];
 
+export const teefleetFaqs: Faq[] = [
+  { q: "What is TeeFleet?", a: "TeeFleet is a fleet and transport management platform for SACCOs (savings and credit cooperative organisations operating matatu/bus fleets) and individual vehicle owners. It covers vehicle, driver and trip records, digital fare collection, driver/owner/SACCO settlement, and fuel fraud prevention, in one shared system instead of cash and manual bookkeeping." },
+  { q: "How does TeeFleet help prevent fuel fraud?", a: "Every fuel entry is logged against a vehicle with an attributed record, flagged automatically for cost spikes, over-budget spend and missing odometer readings. TeeFleet also compares claimed odometer distance against GPS location pings recorded during trips, flagging a mismatch only when there's enough GPS coverage to trust the comparison, so a driver and attendant can't simply agree on an inflated receipt." },
+  { q: "How much does TeeFleet cost?", a: "A flat KES 1,350 per vehicle, per month, whether you run one vehicle or a whole SACCO fleet. Fuel log and fraud-prevention features are included at no extra cost." },
+  { q: "Who is TeeFleet for?", a: "Transport SACCOs, fleet operators and individual matatu or bus owners, whether or not they operate within a SACCO structure." },
+  { q: "Is TeeFleet available outside Kenya?", a: "TeeFleet is built and priced for the Kenyan market today, with KES pricing and native M-Pesa/Airtel Money payment rails. If you're outside Kenya and interested, get in touch: we can tell you honestly whether it's a fit yet." },
+  { q: "How do I get started with TeeFleet?", a: "Sign up directly at teefleet.teevexa.com. If you'd like a demo first, or have any questions, email hello@teevexa.com." },
+];
+
 export const contactFaqGroups: { group: string; items: Faq[] }[] = [
   {
     group: "Working with us",

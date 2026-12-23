@@ -1,10 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Users, ShoppingCart, Boxes, Wallet, Truck, Building2,
-  ClipboardList, Bus,
+  ClipboardList, Bus, Fuel, MapPin,
 } from "lucide-react";
 
-export type ProductStatus = "live" | "in-development";
+export type ProductStatus = "live";
 
 export interface ProductModule {
   icon: LucideIcon;
@@ -56,22 +56,24 @@ export const commercialProducts: CommercialProduct[] = [
     slug: "teefleet",
     name: "TeeFleet",
     category: "Fleet and Transport Management",
-    status: "in-development",
-    statusLabel: "In Development",
-    tagline: "Fleet operations and digital fare collection for transport operators and SACCOs.",
+    status: "live",
+    statusLabel: "Live",
+    tagline: "Fleet operations, digital fare collection and fuel fraud prevention for SACCOs and vehicle owners.",
     description:
-      "TeeFleet is an early-direction product for transport SACCOs, fleet operators and vehicle owners who currently reconcile fares and vehicle activity manually across multiple parties.",
+      "TeeFleet is a live platform for transport SACCOs, fleet operators and individual vehicle owners who currently reconcile fares, fuel spend and vehicle activity manually across multiple parties.",
     targetCustomer:
       "Transport SACCOs, fleet operators and individual matatu/bus owners, a genuinely different customer profile from our other products, with real multi-party settlement (driver, owner, SACCO) involved.",
     problem:
-      "Fare collection and reconciliation across drivers, owners and a SACCO is a three-way accounting problem that's currently solved by trust and paper, not a shared system.",
+      "Fare collection and reconciliation across drivers, owners and a SACCO is a three-way accounting problem that's currently solved by trust and paper, not a shared system. Fuel spend is the same story: self-reported receipts with no independent check, a common source of fraud and leakage.",
     modules: [
       { icon: Bus, name: "Fleet operations", desc: "Vehicle, driver and trip records in one place.", phase: "Foundational" },
-      { icon: Wallet, name: "Digital fare collection", desc: "Recording fares against a trip and a vehicle, built on licensed payment rails.", phase: "Planned" },
-      { icon: ClipboardList, name: "Settlement & reconciliation", desc: "Splitting collected revenue between driver, owner and SACCO accurately.", phase: "Planned" },
+      { icon: Wallet, name: "Digital fare collection", desc: "Recording fares against a trip and a vehicle, built on licensed payment rails (M-Pesa, Airtel Money).", phase: "Foundational" },
+      { icon: ClipboardList, name: "Settlement & reconciliation", desc: "Splitting collected revenue between driver, owner and SACCO accurately.", phase: "Foundational" },
+      { icon: Fuel, name: "Fuel log & fraud flags", desc: "Per-vehicle fuel budgets and anomaly flags (cost spikes, over-budget spend, missing odometer readings) on every fuel entry.", phase: "Foundational" },
+      { icon: MapPin, name: "GPS fuel cross-check", desc: "Trip-scoped GPS tracking compared against claimed odometer readings, flagging a mismatch only when there's enough location data to trust it.", phase: "Foundational" },
     ],
     researchNote:
-      "TeeFleet remains an approved product we intend to build and launch. Its settlement engine involves genuine regulatory questions (specifically around payment-service-provider licensing in Kenya) that we're resolving with qualified legal counsel before committing to its technical design, not treating as a reason to abandon it.",
+      "TeeFleet is live, and SACCOs and vehicle owners can sign up and start using it today: fleet operations, digital fare collection, driver/owner/SACCO settlement, and fuel fraud prevention backed by GPS cross-checks, all built, tested and running.",
   },
 ];
 

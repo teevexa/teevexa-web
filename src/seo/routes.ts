@@ -2,7 +2,7 @@
 // Used by: the <SEO route="..."/> component, the sitemap generator and the build-time prerender.
 // Keep titles <= 60 characters and descriptions between 110 and 160 (enforced by src/test/seo.test.ts).
 
-import { prototypeFaqs, contactFaqGroups, teeflowFaqs } from "../content/faqs";
+import { prototypeFaqs, contactFaqGroups, teeflowFaqs, teefleetFaqs } from "../content/faqs";
 import {
   FIELD_PLAY_URL, TEEDESK_REPO, TRACE_PLAY_URL,
   androidAppLd, faqLd, openSourceLd, serviceLd, webAppLd, webPageLd, type JsonLd,
@@ -21,6 +21,7 @@ export interface PageMeta {
 
 const contactFaqs = contactFaqGroups.flatMap((g) => g.items);
 const TEEFLOW_APP_URL = "https://teeflow.teevexa.com/signup";
+const TEEFLEET_APP_URL = "https://teefleet.teevexa.com/signup";
 
 export const PAGES: Record<string, PageMeta> = {
   "/": {
@@ -164,13 +165,13 @@ export const PAGES: Record<string, PageMeta> = {
     jsonLd: [webPageLd("AboutPage", "About Teevexa", "About Teevexa Ltd, a Nairobi-born technology engineering company.", "/about")],
   },
   "/products": {
-    title: "Teevexa Products: Live, Open Source & In Development",
+    title: "Teevexa Products: Live & Open Source",
     description:
-      "Teevexa's own products: TeeProof, TeeCapture and TeeFlow (live), open-source TeeDesk, plus TeeFleet in development.",
+      "Teevexa's own products: TeeProof, TeeCapture, TeeFlow and TeeFleet (all live and in active use), plus the open-source TeeDesk support platform.",
     crumb: "Products",
     changefreq: "weekly",
     priority: 0.8,
-    jsonLd: [webPageLd("CollectionPage", "Products", "Live, open-source and in-development products built by Teevexa.", "/products")],
+    jsonLd: [webPageLd("CollectionPage", "Products", "Live and open-source products built by Teevexa.", "/products")],
   },
   "/insights": {
     title: "Engineering Blog & Insights | Teevexa",
@@ -264,14 +265,25 @@ export const PAGES: Record<string, PageMeta> = {
     ],
   },
 
-  // ── Commercial products in development ──
   "/products/teefleet": {
-    title: "TeeFleet | Fleet & Transport Management",
+    title: "TeeFleet | Fleet, Fares & Fuel Fraud Prevention",
     description:
-      "TeeFleet supports fleet operations and digital fare collection for transport SACCOs and operators. In development. Join the waitlist.",
+      "TeeFleet is live: SACCOs and vehicle owners manage fleets, collect fares digitally and stop fuel fraud with GPS-checked logs. KES 1,350/vehicle/month.",
     crumb: "TeeFleet",
-    changefreq: "monthly",
-    priority: 0.5,
+    changefreq: "weekly",
+    priority: 0.7,
+    jsonLd: [
+      webAppLd({
+        name: "TeeFleet",
+        description: "Fleet operations, digital fare collection, driver/owner/SACCO settlement and GPS-backed fuel fraud prevention for transport SACCOs and vehicle owners in Kenya.",
+        path: "/products/teefleet",
+        appUrl: TEEFLEET_APP_URL,
+        price: "1350",
+        priceCurrency: "KES",
+        featureList: ["Fleet operations", "Digital fare collection", "Settlement & reconciliation", "Fuel log & fraud flags", "GPS fuel cross-check"],
+      }),
+      faqLd(teefleetFaqs),
+    ],
   },
 
   // ── Not indexed (kept out of the sitemap) ──

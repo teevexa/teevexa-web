@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Github, MessageSquare, QrCode, ShoppingCart, Smartphone } from "lucide-react";
+import { ArrowRight, Fuel, Github, MessageSquare, QrCode, ShoppingCart, Smartphone } from "lucide-react";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FIELD_PLAY_URL, TEEDESK_REPO, TRACE_PLAY_URL } from "@/lib/links";
-import { commercialProducts } from "@/content/products";
 
 const TEEFLOW_SIGNUP_LINK = "https://teeflow.teevexa.com/signup";
+const TEEFLEET_SIGNUP_LINK = "https://teefleet.teevexa.com/signup";
 
 interface LiveProduct {
   icon: typeof QrCode;
@@ -47,9 +47,16 @@ const liveProducts: LiveProduct[] = [
     page: "/products/teeflow",
     action: { label: "Start your free trial", href: TEEFLOW_SIGNUP_LINK, external: false },
   },
+  {
+    icon: Fuel,
+    name: "TeeFleet",
+    badge: "Live",
+    desc: "Fleet operations, digital fare collection and driver/owner/SACCO settlement, with fuel fraud prevention backed by GPS cross-checks.",
+    tags: ["Fare collection", "Settlement", "Fuel fraud prevention", "GPS tracking"],
+    page: "/products/teefleet",
+    action: { label: "Sign up", href: TEEFLEET_SIGNUP_LINK, external: false },
+  },
 ];
-
-const inDevelopmentProducts = commercialProducts.filter((p) => p.status === "in-development");
 
 interface OpenSourceProduct {
   icon: typeof QrCode;
@@ -85,7 +92,7 @@ const Products = () => (
           as="h1"
           label="Our Products"
           title="What We Build, Ourselves"
-          description="Beyond client work, we design, ship and run our own products: some live today, some open source, some still taking shape."
+          description="Beyond client work, we design, ship and run our own products: some live today, some open source."
         />
       </div>
     </section>
@@ -95,7 +102,7 @@ const Products = () => (
       <div className="container mx-auto">
         <h2 className="font-display font-bold text-2xl mb-2">Live Products</h2>
         <p className="text-muted-foreground text-sm mb-8">Real products, real users, available today.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {liveProducts.map((p) => (
             <div key={p.name} className="bg-card border border-border shadow-sm rounded-lg p-7 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300">
               <div className="flex items-start justify-between gap-3">
@@ -164,34 +171,6 @@ const Products = () => (
                 <div className="font-mono text-[12.5px] text-white/30 mt-1.5"># {p.note}</div>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* In development: deliberately narrow and centred, not stretched. A short,
-        hand-picked lineup reads as focused, not sparse. */}
-    <section className="section-teal py-10">
-      <div className="container mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="font-display font-bold text-2xl mb-2">In Development</h2>
-          <p className="text-muted-foreground text-sm">Built deliberately, one at a time. Not yet available, but open to early interest.</p>
-        </div>
-        <div className="max-w-sm mx-auto grid gap-6">
-          {inDevelopmentProducts.map((p, i) => (
-            <Link
-              key={p.slug}
-              to={`/products/${p.slug}`}
-              className="group relative bg-card border border-border shadow-sm rounded-lg p-6 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
-            >
-              <span className="absolute top-5 right-5 font-display text-4xl font-bold text-muted-foreground/10 group-hover:text-primary/10 transition-colors">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <Badge variant="outline" className="w-fit text-[10px]">{p.statusLabel}</Badge>
-              <h3 className="font-display font-bold text-xl">{p.name}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.tagline}</p>
-              <span className="inline-flex items-center text-sm font-semibold text-primary gap-1 group-hover:gap-2 transition-all">Learn more <ArrowRight size={14} /></span>
-            </Link>
           ))}
         </div>
       </div>
