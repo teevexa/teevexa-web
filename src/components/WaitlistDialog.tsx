@@ -113,7 +113,7 @@ export function WaitlistDialog({ product, open, onOpenChange }: WaitlistDialogPr
                 <Label htmlFor="wl-email">Email</Label>
                 <Input id="wl-email" type="email" value={form.email} onChange={set("email")} required maxLength={254} />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="wl-phone">Phone (optional)</Label>
                   <Input id="wl-phone" type="tel" value={form.phone} onChange={set("phone")} maxLength={30} />

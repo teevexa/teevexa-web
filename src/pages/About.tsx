@@ -98,7 +98,7 @@ const About = () => (
                 Building those products made us a strong engineering team, and we apply the same standards to client work: custom software, AI solutions, automation systems and modernising existing applications so they are ready for real users. Teevexa Ltd was incorporated in Kenya on <span className="text-foreground font-semibold">3rd March 2026</span>.
               </p>
             </div>
-            <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 "Built for real-world infrastructure constraints",
                 "Vetted engineers on every project",
