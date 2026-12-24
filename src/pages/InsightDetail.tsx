@@ -135,7 +135,7 @@ const InsightDetail = () => {
       {/* ── Cover Image ── */}
       {post.cover_image_url && (
         <section className="-mt-4">
-          <div className="container mx-auto">
+          <div className="container mx-auto [&>*]:max-w-3xl [&>*]:mx-auto">
             <div className="rounded-lg overflow-hidden border border-border shadow-lg">
               <img
                 src={post.cover_image_url}
