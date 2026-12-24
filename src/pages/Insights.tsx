@@ -142,7 +142,7 @@ const Insights = () => {
                       )}
                       <div className="absolute top-4 left-4">
                         <span className="bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                          Featured
+                          Latest
                         </span>
                       </div>
                     </div>
