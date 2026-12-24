@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#f5f7fa"/>
+  <rect x="90" y="110" width="1100" height="500" rx="40" fill="#ffffff" stroke="#0f1729" stroke-width="6"/>
+  <g>
+
+    <path d="M330 420 Q330 300 450 270 Q430 390 330 420 Z" fill="#07727e"/>
+    <path d="M345 410 Q400 350 440 285" stroke="#47c3d1" stroke-width="5" fill="none"/>
+    <circle cx="520" cy="360" r="9" fill="#0f1729"/>
+    <circle cx="570" cy="360" r="9" fill="#0f1729"/>
+    <circle cx="620" cy="360" r="9" fill="#0f1729"/>
+    <circle cx="670" cy="360" r="9" fill="#0f1729"/>
+    <path d="M720 300 L920 300 L960 340 L960 460 L720 460 Z" fill="#07727e"/>
+    <path d="M760 300 L760 460 M800 300 L800 460 M840 300 L840 460 M880 300 L880 460 M920 300 L920 460" stroke="#1f9fad" stroke-width="4"/>
+    <g transform="translate(850,380)" fill="#0f1729">
+      <rect x="0" y="0" width="16" height="16"/>
+      <rect x="22" y="0" width="16" height="16"/>
+      <rect x="0" y="22" width="16" height="16"/>
+      <rect x="44" y="0" width="16" height="16"/>
+      <rect x="22" y="22" width="16" height="16"/>
+    </g>
+
+  </g>
+</svg>
