@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import SectionHeading from "@/components/SectionHeading";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { ArrowRight, FileText, Clock, Tag, Sparkles } from "lucide-react";
 import SEO from "@/components/SEO";
 
@@ -56,27 +55,6 @@ const Insights = () => {
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Practical insights from our engineers, designers, and strategists, on technology, product, and building software that lasts.
           </p>
-        </div>
-      </section>
-
-      {/* ── Mid-page CTA ── */}
-      <section className="section-teal py-10">
-        <div className="container mx-auto text-center">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary block mb-4">Stay Sharp</span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-            Thinking About Building <span className="gradient-text">Something?</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            Book a free consultation and let's talk through your ideas: no pitch, just honest advice.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="px-8" asChild>
-              <Link to="/book-consultation">Book a Free Call <ArrowRight className="ml-2" size={18} /></Link>
-            </Button>
-            <Button variant="outline" size="lg" className="px-8" asChild>
-              <Link to="/start-project">Start a Project</Link>
-            </Button>
-          </div>
         </div>
       </section>
 
