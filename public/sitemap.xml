@@ -131,38 +131,62 @@
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://www.teevexa.com/insights/your-ai-prototype-works-here-is-what-production-actually-requires</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://www.teevexa.com/insights/the-three-way-accounting-problem-every-matatu-sacco-has</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/insights/what-proof-of-origin-actually-requires-under-eudr</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/insights/why-offline-first-cannot-be-a-checkbox-for-field-data-collection</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://www.teevexa.com/insights/what-offline-first-actually-means-in-mobile-app-architecture</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://www.teevexa.com/insights/integrating-m-pesa-pesapal-and-flutterwave-alongside-stripe-what-actually-differs</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://www.teevexa.com/insights/what-supply-chain-compliance-reporting-actually-requires</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://www.teevexa.com/insights/row-level-security-the-difference-between-multi-tenant-and-multi-tenant-shaped</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://www.teevexa.com/insights/what-wcag-2-2-aa-actually-requires-beyond-alt-text</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/insights/integrating-m-pesa-pesapal-and-flutterwave-alongside-stripe-what-actually-differs</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/insights/what-supply-chain-compliance-reporting-actually-requires</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/insights/your-ai-prototype-works-here-is-what-production-actually-requires</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.teevexa.com/insights/why-credit-sales-break-most-small-business-software</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
