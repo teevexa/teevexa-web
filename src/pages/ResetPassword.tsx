@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { goHome } from "@/lib/hostArchitecture";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,7 +50,8 @@ const ResetPassword = () => {
     } else {
       toast({ title: invited ? "Password set, welcome!" : "Password updated successfully" });
       // An invited client is already signed in: take them straight to their workspace.
-      navigate(invited ? "/client-portal" : "/auth");
+      if (invited) goHome(navigate, false);
+      else navigate("/auth");
     }
   };
 

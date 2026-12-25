@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -192,7 +193,7 @@ const ProjectDetail = () => {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" asChild><Link to="/client-portal/projects"><ArrowLeft size={18} /></Link></Button>
+          <Button variant="ghost" size="icon" asChild><Link to={clientPortalRoutes.projects}><ArrowLeft size={18} /></Link></Button>
           <div className="animate-pulse h-7 w-56 bg-muted rounded" />
         </div>
         <div className="animate-pulse h-2 w-full bg-muted rounded-full" />
@@ -205,7 +206,7 @@ const ProjectDetail = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center gap-3 flex-wrap">
-        <Button variant="ghost" size="icon" asChild><Link to="/client-portal/projects"><ArrowLeft size={18} /></Link></Button>
+        <Button variant="ghost" size="icon" asChild><Link to={clientPortalRoutes.projects}><ArrowLeft size={18} /></Link></Button>
         <div className="flex-1 min-w-0">
           <h1 className="font-display font-bold text-2xl truncate">{project.title}</h1>
           {project.description && <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { adminRoutes } from "@/lib/adminRoutes";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -368,7 +369,7 @@ const Consultations = () => {
                 {leadCreated === selected.id ? (
                   <div className="flex items-center gap-2 text-success text-sm bg-success/10 rounded-lg px-3 py-2">
                     <CheckCircle2 size={15} />
-                    Lead created. Find {selected.full_name} in the <a href="/admin/leads" className="underline ml-1">Leads page</a>.
+                    Lead created. Find {selected.full_name} in the <a href={adminRoutes.leads} className="underline ml-1">Leads page</a>.
                   </div>
                 ) : (
                   <>

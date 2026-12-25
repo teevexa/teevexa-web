@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { z } from "zod";
-import { fetchPrimaryRole, homeForRole } from "@/hooks/useAuth";
+import { fetchPrimaryRole, isTeamRole } from "@/hooks/useAuth";
+import { goHome, marketingSiteHref } from "@/lib/hostArchitecture";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,8 +44,9 @@ const Auth = () => {
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session?.user) return;
-      if (redirectTo) navigate(redirectTo, { replace: true });
-      else navigate(homeForRole(await fetchPrimaryRole(session.user.id)), { replace: true });
+      if (redirectTo) { navigate(redirectTo, { replace: true }); return; }
+      const role = await fetchPrimaryRole(session.user.id);
+      goHome((path) => navigate(path, { replace: true }), isTeamRole(role));
     });
   }, [navigate, redirectTo]);
 
@@ -55,7 +57,8 @@ const Auth = () => {
 
   const handleRedirect = async (userId: string) => {
     if (redirectTo) { navigate(redirectTo); return; }
-    navigate(homeForRole(await fetchPrimaryRole(userId)));
+    const role = await fetchPrimaryRole(userId);
+    goHome(navigate, isTeamRole(role));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -93,10 +96,10 @@ const Auth = () => {
 
         {/* Logo */}
         <div className="relative z-10">
-          <Link to="/" className="inline-flex items-center gap-3 group">
+          <a href={marketingSiteHref} className="inline-flex items-center gap-3 group">
             <LogoIcon className="h-10 w-10" />
             <span className="text-xl font-display font-bold text-white tracking-tight">TEEVEXA</span>
-          </Link>
+          </a>
         </div>
 
         {/* Headline */}
@@ -136,10 +139,10 @@ const Auth = () => {
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-background min-h-screen lg:min-h-0">
         {/* Mobile logo */}
         <div className="lg:hidden mb-8 text-center">
-          <Link to="/" className="inline-flex items-center gap-2.5">
+          <a href={marketingSiteHref} className="inline-flex items-center gap-2.5">
             <LogoIcon className="h-9 w-9" />
             <span className="text-xl font-display font-bold gradient-text">TEEVEXA</span>
-          </Link>
+          </a>
         </div>
 
         <div className="w-full max-w-sm">
@@ -213,13 +216,13 @@ const Auth = () => {
 
           {/* Divider + Back to website */}
           <div className="mt-8 pt-6 border-t border-border text-center">
-            <Link
-              to="/"
+            <a
+              href={marketingSiteHref}
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <ArrowLeft size={14} />
               Back to teevexa.com
-            </Link>
+            </a>
           </div>
         </div>
       </div>

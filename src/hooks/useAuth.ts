@@ -26,10 +26,6 @@ export const TEAM_ROLES: AppRole[] = ["super_admin", "admin", "project_manager",
 
 export const isTeamRole = (role: AppRole | null | undefined): boolean => !!role && TEAM_ROLES.includes(role);
 
-/** Where a signed-in user should land by default. */
-export const homeForRole = (role: AppRole | null | undefined): string =>
-  isTeamRole(role) ? "/admin" : "/client-portal";
-
 /** Fetches every role the user holds and returns the highest-privilege one (defaults to "client"). */
 export async function fetchPrimaryRole(userId: string): Promise<AppRole> {
   const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", userId);

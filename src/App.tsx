@@ -10,6 +10,9 @@ import Index from "@/pages/Index";
 import { CookieBanner } from "@/components/CookieBanner";
 import NotFound from "@/pages/NotFound";
 import ScrollToTop from "@/components/ScrollToTop";
+import { adminRoutes } from "@/lib/adminRoutes";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
+import { isAdminHost, isClientHost, isProductionMarketingHost } from "@/lib/hostArchitecture";
 
 // Every public page below Index is loaded on demand: a visitor landing on the homepage (the most
 // common entry point) gets the smallest possible bundle, and the code for pages they never visit
@@ -102,7 +105,124 @@ const queryClient = new QueryClient({
   },
 });
 
-const App = () => (
+// The Admin Portal's own routes, used both on its dedicated subdomain and (prefixed with /admin,
+// local dev/preview only) inside the shared tree below - adminRoutes already resolves each path
+// for whichever host is current, and a pathless wrapping <Route> (as below) accepts absolute
+// child paths directly, the same way the public-page routes elsewhere in this file nest under
+// the pathless <Route element={<Layout />}>.
+function adminPortalRoutes() {
+  return (
+    <Route element={<AdminLayout />}>
+      <Route path={adminRoutes.dashboard} element={<AdminDashboard />} />
+      <Route path={adminRoutes.leads} element={<Leads />} />
+      <Route path={adminRoutes.consultations} element={<Consultations />} />
+      <Route path={adminRoutes.contacts} element={<AdminContacts />} />
+      <Route path={adminRoutes.waitlist} element={<AdminWaitlist />} />
+      <Route path={adminRoutes.proposals} element={<AdminProposals />} />
+      <Route path={adminRoutes.projects} element={<AdminProjects />} />
+      <Route path={adminRoutes.projectDetail(":id")} element={<AdminProjectDetail />} />
+      <Route path={adminRoutes.tasks} element={<AdminTasks />} />
+      <Route path={adminRoutes.kanban} element={<AdminKanban />} />
+      <Route path={adminRoutes.milestones} element={<AdminMilestones />} />
+      <Route path={adminRoutes.deliverables} element={<AdminDeliverables />} />
+      <Route path={adminRoutes.messages} element={<AdminMessages />} />
+      <Route path={adminRoutes.supportTickets} element={<AdminSupportTickets />} />
+      <Route path={adminRoutes.timeTracking} element={<AdminTimeTracking />} />
+      <Route path={adminRoutes.roleActivity} element={<AdminRoleActivity />} />
+      <Route path={adminRoutes.reports} element={<AdminReports />} />
+      <Route path={adminRoutes.users} element={<AdminUsers />} />
+      <Route path={adminRoutes.invoices} element={<AdminInvoices />} />
+      <Route path={adminRoutes.meetingNotes} element={<AdminMeetingNotes />} />
+      <Route path={adminRoutes.blog} element={<AdminBlog />} />
+      <Route path={adminRoutes.careers} element={<AdminCareers />} />
+      <Route path={adminRoutes.auditLogs} element={<AuditLogs />} />
+      <Route path={adminRoutes.settings} element={<AdminSettings />} />
+    </Route>
+  );
+}
+
+// The Client Portal's own routes, used both on its dedicated subdomain and (prefixed with
+// /client-portal, local dev/preview only) inside the shared tree below - same pathless-layout
+// pattern as adminPortalRoutes() above.
+function clientPortalPortalRoutes() {
+  return (
+    <Route element={<PortalLayout />}>
+      <Route path={clientPortalRoutes.dashboard} element={<Dashboard />} />
+      <Route path={clientPortalRoutes.projects} element={<Projects />} />
+      <Route path={clientPortalRoutes.projectDetail(":id")} element={<ProjectDetail />} />
+      <Route path={clientPortalRoutes.timeline} element={<ProjectTimeline />} />
+      <Route path={clientPortalRoutes.activity} element={<ActivityFeed />} />
+      <Route path={clientPortalRoutes.deliverables} element={<Deliverables />} />
+      <Route path={clientPortalRoutes.support} element={<SupportTickets />} />
+      <Route path={clientPortalRoutes.files} element={<Files />} />
+      <Route path={clientPortalRoutes.messages} element={<Messages />} />
+      <Route path={clientPortalRoutes.invoices} element={<Invoices />} />
+      <Route path={clientPortalRoutes.proposals} element={<Proposals />} />
+      <Route path={clientPortalRoutes.meetingNotes} element={<MeetingNotes />} />
+      <Route path={clientPortalRoutes.apiKeys} element={<ApiKeys />} />
+      <Route path={clientPortalRoutes.settings} element={<PortalSettings />} />
+    </Route>
+  );
+}
+
+const App = () => {
+  // admin.teevexa.com mounts nothing but the Admin Portal and the auth pages it needs to log
+  // in directly on this origin (Supabase sessions are localStorage-scoped, so a session on
+  // teevexa.com does not carry over here) - the marketing site and client portal don't exist
+  // on this host at all.
+  if (isAdminHost) {
+    return (
+      <HelmetProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <ScrollToTop />
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  {adminPortalRoutes()}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </TooltipProvider>
+        </QueryClientProvider>
+      </HelmetProvider>
+    );
+  }
+
+  // client.teevexa.com mounts nothing but the Client Portal and the auth pages it needs - same
+  // reasoning as the admin host above.
+  if (isClientHost) {
+    return (
+      <HelmetProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <ScrollToTop />
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  {clientPortalPortalRoutes()}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </TooltipProvider>
+        </QueryClientProvider>
+      </HelmetProvider>
+    );
+  }
+
+  return (
   <HelmetProvider>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -152,51 +272,17 @@ const App = () => (
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
 
-          {/* Client Portal */}
-          <Route path="/client-portal" element={<PortalLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="projects" element={<Projects />} />
-            <Route path="projects/:id" element={<ProjectDetail />} />
-            <Route path="timeline" element={<ProjectTimeline />} />
-            <Route path="activity" element={<ActivityFeed />} />
-            <Route path="deliverables" element={<Deliverables />} />
-            <Route path="support" element={<SupportTickets />} />
-            <Route path="files" element={<Files />} />
-            <Route path="messages" element={<Messages />} />
-            <Route path="invoices" element={<Invoices />} />
-            <Route path="proposals" element={<Proposals />} />
-            <Route path="meeting-notes" element={<MeetingNotes />} />
-            <Route path="api-keys" element={<ApiKeys />} />
-            <Route path="settings" element={<PortalSettings />} />
-          </Route>
-
-          {/* Admin Portal */}
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="leads" element={<Leads />} />
-            <Route path="consultations" element={<Consultations />} />
-            <Route path="contacts" element={<AdminContacts />} />
-            <Route path="waitlist" element={<AdminWaitlist />} />
-            <Route path="proposals" element={<AdminProposals />} />
-            <Route path="projects" element={<AdminProjects />} />
-            <Route path="projects/:id" element={<AdminProjectDetail />} />
-            <Route path="tasks" element={<AdminTasks />} />
-            <Route path="kanban" element={<AdminKanban />} />
-            <Route path="milestones" element={<AdminMilestones />} />
-            <Route path="deliverables" element={<AdminDeliverables />} />
-            <Route path="messages" element={<AdminMessages />} />
-            <Route path="support-tickets" element={<AdminSupportTickets />} />
-            <Route path="time-tracking" element={<AdminTimeTracking />} />
-            <Route path="role-activity" element={<AdminRoleActivity />} />
-            <Route path="reports" element={<AdminReports />} />
-            <Route path="users" element={<AdminUsers />} />
-            <Route path="invoices" element={<AdminInvoices />} />
-            <Route path="meeting-notes" element={<AdminMeetingNotes />} />
-            <Route path="blog" element={<AdminBlog />} />
-            <Route path="careers" element={<AdminCareers />} />
-            <Route path="audit-logs" element={<AuditLogs />} />
-            <Route path="settings" element={<AdminSettings />} />
-          </Route>
+          {/* Client Portal and Admin Portal: on the production marketing host they live at their
+             own dedicated subdomains (client.teevexa.com / admin.teevexa.com) and don't exist
+             here at all - no redirect, these paths simply fall through to NotFound there. Local
+             dev and Vercel previews have no separate subdomains, so they keep serving both
+             directly, prefixed, unaffected. */}
+          {!isProductionMarketingHost && (
+            <>
+              {clientPortalPortalRoutes()}
+              {adminPortalRoutes()}
+            </>
+          )}
 
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -205,6 +291,7 @@ const App = () => (
     </TooltipProvider>
   </QueryClientProvider>
   </HelmetProvider>
-);
+  );
+};
 
 export default App;

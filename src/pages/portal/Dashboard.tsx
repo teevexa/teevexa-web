@@ -3,6 +3,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -150,10 +151,10 @@ const Dashboard = () => {
   };
 
   const widgets = [
-    { label: "Active Projects", value: projects.length, icon: FolderKanban, color: "text-primary", href: "/client-portal/projects" },
-    { label: "Total Invoices", value: invoices.length, icon: Receipt, color: "text-accent", href: "/client-portal/invoices" },
-    { label: "Messages", value: messageCount, icon: MessageSquare, color: "text-primary", href: "/client-portal/messages" },
-    { label: "Unpaid Invoices", value: unpaidCount, icon: AlertCircle, color: unpaidCount > 0 ? "text-destructive" : "text-muted-foreground", href: "/client-portal/invoices" },
+    { label: "Active Projects", value: projects.length, icon: FolderKanban, color: "text-primary", href: clientPortalRoutes.projects },
+    { label: "Total Invoices", value: invoices.length, icon: Receipt, color: "text-accent", href: clientPortalRoutes.invoices },
+    { label: "Messages", value: messageCount, icon: MessageSquare, color: "text-primary", href: clientPortalRoutes.messages },
+    { label: "Unpaid Invoices", value: unpaidCount, icon: AlertCircle, color: unpaidCount > 0 ? "text-destructive" : "text-muted-foreground", href: clientPortalRoutes.invoices },
   ];
 
   const projectStatusData = Object.entries(
@@ -263,13 +264,13 @@ const Dashboard = () => {
         <Card className="bg-card border border-border shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-lg">Active Projects</CardTitle>
-            <Button variant="ghost" size="sm" asChild><Link to="/client-portal/projects">View All</Link></Button>
+            <Button variant="ghost" size="sm" asChild><Link to={clientPortalRoutes.projects}>View All</Link></Button>
           </CardHeader>
           <CardContent className="space-y-3">
             {projects.length === 0 ? (
               <p className="text-sm text-muted-foreground">No active projects yet.</p>
             ) : projects.slice(0, 5).map((p) => (
-              <Link key={p.id} to={`/client-portal/projects/${p.id}`} className="block group">
+              <Link key={p.id} to={clientPortalRoutes.projectDetail(p.id)} className="block group">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-sm font-medium group-hover:text-primary transition-colors">{p.title}</span>
                   <Badge className={statusBadge[p.status] || ""}>{p.status}</Badge>
@@ -310,7 +311,7 @@ const Dashboard = () => {
       <Card className="bg-card border border-border shadow-sm">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Outstanding Invoices</CardTitle>
-          <Button variant="ghost" size="sm" asChild><Link to="/client-portal/invoices">View All</Link></Button>
+          <Button variant="ghost" size="sm" asChild><Link to={clientPortalRoutes.invoices}>View All</Link></Button>
         </CardHeader>
         <CardContent>
           {unpaidInvoices.length === 0 ? (

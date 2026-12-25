@@ -1,10 +1,13 @@
-import { useNavigate, Outlet, Link, useLocation, Navigate } from "react-router-dom";
+import { Outlet, Link, useLocation, Navigate } from "react-router-dom";
 import { ArrowUpLeft } from "lucide-react";
 import LogoIcon from "@/components/LogoIcon";
-import { useAuth, AppRole, isTeamRole, homeForRole } from "@/hooks/useAuth";
+import { useAuth, AppRole, isTeamRole } from "@/hooks/useAuth";
+import { adminRoutes } from "@/lib/adminRoutes";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
+import { isAdminHost, marketingSiteHref, CLIENT_ORIGIN } from "@/lib/hostArchitecture";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import NotificationCenter from "@/components/NotificationCenter";
 import {
   LayoutDashboard, Users, FolderKanban, Milestone, Receipt, MessageSquare,
@@ -14,53 +17,60 @@ import {
 
 const navSections = [
   { label: "Overview", items: [
-    { path: "/admin", label: "Dashboard", icon: LayoutDashboard },
+    { path: adminRoutes.dashboard, label: "Dashboard", icon: LayoutDashboard },
   ], roles: ["super_admin", "admin", "project_manager", "developer"] as AppRole[] },
   { label: "Business", items: [
-    { path: "/admin/leads", label: "Leads", icon: Target },
-    { path: "/admin/consultations", label: "Consultations", icon: CalendarDays },
-    { path: "/admin/contacts", label: "Contact Messages", icon: MessageSquare },
-    { path: "/admin/proposals", label: "Proposals & Quotes", icon: ClipboardList },
-    { path: "/admin/waitlist", label: "Product Waitlists", icon: UserPlus },
+    { path: adminRoutes.leads, label: "Leads", icon: Target },
+    { path: adminRoutes.consultations, label: "Consultations", icon: CalendarDays },
+    { path: adminRoutes.contacts, label: "Contact Messages", icon: MessageSquare },
+    { path: adminRoutes.proposals, label: "Proposals & Quotes", icon: ClipboardList },
+    { path: adminRoutes.waitlist, label: "Product Waitlists", icon: UserPlus },
   ], roles: ["super_admin", "admin", "project_manager"] as AppRole[] },
   { label: "Projects", items: [
-    { path: "/admin/projects", label: "Projects", icon: FolderKanban },
-    { path: "/admin/tasks", label: "Tasks", icon: ListTodo },
-    { path: "/admin/kanban", label: "Kanban Board", icon: Columns3 },
-    { path: "/admin/milestones", label: "Milestones", icon: Milestone },
-    { path: "/admin/deliverables", label: "Deliverables", icon: FileCheck },
-    { path: "/admin/time-tracking", label: "Time Tracking", icon: Clock },
-    { path: "/admin/messages", label: "Messages", icon: MessageSquare },
-    { path: "/admin/meeting-notes", label: "Meeting Notes", icon: NotebookText },
-    { path: "/admin/support-tickets", label: "Support Tickets", icon: LifeBuoy },
+    { path: adminRoutes.projects, label: "Projects", icon: FolderKanban },
+    { path: adminRoutes.tasks, label: "Tasks", icon: ListTodo },
+    { path: adminRoutes.kanban, label: "Kanban Board", icon: Columns3 },
+    { path: adminRoutes.milestones, label: "Milestones", icon: Milestone },
+    { path: adminRoutes.deliverables, label: "Deliverables", icon: FileCheck },
+    { path: adminRoutes.timeTracking, label: "Time Tracking", icon: Clock },
+    { path: adminRoutes.messages, label: "Messages", icon: MessageSquare },
+    { path: adminRoutes.meetingNotes, label: "Meeting Notes", icon: NotebookText },
+    { path: adminRoutes.supportTickets, label: "Support Tickets", icon: LifeBuoy },
   ], roles: ["super_admin", "admin", "project_manager", "developer"] as AppRole[] },
   { label: "People", items: [
-    { path: "/admin/users", label: "Users", icon: Users },
-    { path: "/admin/role-activity", label: "Team Activity", icon: Users },
+    { path: adminRoutes.users, label: "Users", icon: Users },
+    { path: adminRoutes.roleActivity, label: "Team Activity", icon: Users },
   ], roles: ["super_admin", "admin", "project_manager"] as AppRole[] },
   { label: "Finance", items: [
-    { path: "/admin/invoices", label: "Invoices", icon: Receipt },
-    { path: "/admin/reports", label: "Reports", icon: FileText },
+    { path: adminRoutes.invoices, label: "Invoices", icon: Receipt },
+    { path: adminRoutes.reports, label: "Reports", icon: FileText },
   ], roles: ["super_admin", "admin"] as AppRole[] },
   { label: "Content", items: [
-    { path: "/admin/blog", label: "Blog / Insights", icon: FileText },
-    { path: "/admin/careers", label: "Careers", icon: Briefcase },
+    { path: adminRoutes.blog, label: "Blog / Insights", icon: FileText },
+    { path: adminRoutes.careers, label: "Careers", icon: Briefcase },
   ], roles: ["super_admin", "admin"] as AppRole[] },
   { label: "System", items: [
-    { path: "/admin/audit-logs", label: "Audit Logs", icon: ScrollText },
-    { path: "/admin/settings", label: "Settings", icon: Settings },
+    { path: adminRoutes.auditLogs, label: "Audit Logs", icon: ScrollText },
+    { path: adminRoutes.settings, label: "Settings", icon: Settings },
   ], roles: ["super_admin", "admin"] as AppRole[] },
 ];
 
 const AdminLayout = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const { user, role, loading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  // Non-staff (clients, field agents, trace clients) never see the admin shell. On the
+  // admin host there is no client portal to send them to internally, so that case leaves
+  // the SPA entirely (a redirect, not a route) rather than hitting a path that doesn't exist there.
+  const isNonStaffOnAdminHost = isAdminHost && !loading && !!user && (!role || !isTeamRole(role));
+
+  useEffect(() => {
+    if (isNonStaffOnAdminHost) window.location.replace(`${CLIENT_ORIGIN}/`);
+  }, [isNonStaffOnAdminHost]);
 
   const logout = async () => {
     await supabase.auth.signOut();
-    navigate("/");
+    window.location.href = marketingSiteHref;
   };
 
   if (loading) {
@@ -75,9 +85,9 @@ const AdminLayout = () => {
     return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   }
 
-  // Non-staff (clients, field agents, trace clients) never see the admin shell.
   if (!role || !isTeamRole(role)) {
-    return <Navigate to={homeForRole(role)} replace />;
+    if (isAdminHost) return null; // the effect above is already sending them away
+    return <Navigate to={clientPortalRoutes.dashboard} replace />;
   }
 
   const filteredSections = navSections.filter((section) =>
@@ -86,13 +96,15 @@ const AdminLayout = () => {
 
   // Route-level gating: the sidebar hides sections, but URLs must be enforced too.
   const allowedPaths = filteredSections.flatMap((s) => s.items.map((i) => i.path));
-  const matchesPath = (base: string) =>
-    base === "/admin" ? location.pathname === "/admin" || location.pathname === "/admin/" : location.pathname === base || location.pathname.startsWith(base + "/");
+  const matchesPath = (base: string) => {
+    if (base !== adminRoutes.dashboard) return location.pathname === base || location.pathname.startsWith(base + "/");
+    return location.pathname === adminRoutes.dashboard || (adminRoutes.dashboard !== "/" && location.pathname === `${adminRoutes.dashboard}/`);
+  };
   const routeAllowed = allowedPaths.some(matchesPath);
   const knownPaths = navSections.flatMap((s) => s.items.map((i) => i.path));
   const routeIsRestricted = knownPaths.some(matchesPath) && !routeAllowed;
   if (routeIsRestricted) {
-    return <Navigate to="/admin" replace />;
+    return <Navigate to={adminRoutes.dashboard} replace />;
   }
 
   return (
@@ -103,10 +115,10 @@ const AdminLayout = () => {
 
       <aside className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-sidebar-background border-r border-sidebar-border transition-transform lg:translate-x-0 overflow-auto ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="flex flex-col h-full p-4">
-          <Link to="/" className="flex items-center gap-2 mb-6 mt-2">
+          <a href={marketingSiteHref} className="flex items-center gap-2 mb-6 mt-2">
             <LogoIcon className="h-8 w-8" />
             <span className="font-display font-bold text-lg gradient-text">TEEVEXA ADMIN</span>
-          </Link>
+          </a>
 
           <nav className="flex-1 space-y-4">
             {filteredSections.map((section) => (
@@ -131,13 +143,13 @@ const AdminLayout = () => {
           <div className="border-t border-sidebar-border pt-4 space-y-1">
             <p className="text-xs text-muted-foreground truncate px-3">{user.email}</p>
             <p className="text-[10px] text-muted-foreground/60 px-3 capitalize mb-2">{role.replace("_","")}</p>
-            <Link
-              to="/"
+            <a
+              href={marketingSiteHref}
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50 transition-colors"
             >
               <ArrowUpLeft size={16} />
               Back to website
-            </Link>
+            </a>
             <Button variant="ghost" size="sm" onClick={logout} className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground">
               <LogOut size={16} /> Sign Out
             </Button>

@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { adminPortalHref } from "@/lib/adminRoutes";
+import { clientPortalHref } from "@/lib/clientPortalRoutes";
 import LogoIcon from "@/components/LogoIcon";
 
 const navLinks = [
@@ -18,7 +20,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const { user, isAdmin } = useAuth();
-  const portalPath = isAdmin ? "/admin" : "/client-portal";
+  const portalPath = isAdmin ? adminPortalHref : clientPortalHref;
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
@@ -69,10 +71,10 @@ const Navbar = () => {
               className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               asChild
             >
-              <Link to={portalPath}>
+              <a href={portalPath}>
                 <LayoutDashboard size={14} className="mr-1.5" />
                 {isAdmin ? "Admin" : "My Portal"}
-              </Link>
+              </a>
             </Button>
           )}
         </div>
@@ -121,10 +123,10 @@ const Navbar = () => {
                   className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
                   asChild
                 >
-                  <Link to={portalPath} onClick={() => setMobileOpen(false)}>
+                  <a href={portalPath} onClick={() => setMobileOpen(false)}>
                     <LayoutDashboard size={14} className="mr-1.5" />
                     {isAdmin ? "Admin" : "My Portal"}
-                  </Link>
+                  </a>
                 </Button>
               )}
             </div>

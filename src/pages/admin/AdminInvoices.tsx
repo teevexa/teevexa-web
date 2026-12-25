@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -86,7 +87,7 @@ const AdminInvoices = () => {
       title: `Invoice ${invoice.invoice_number}`,
       message: `You have a new invoice for ${formatCurrency(Number(invoice.amount), invoice.currency)}${invoice.due_date ? ` due on ${new Date(invoice.due_date).toLocaleDateString()}` : ""}.`,
       type: "invoice",
-      link: "/client-portal/invoices",
+      link: clientPortalRoutes.invoices,
     });
     await logAudit({ action: "send", entity_type: "invoice", entity_id: invoice.id, details: { invoice_number: invoice.invoice_number } });
     setSending(null);

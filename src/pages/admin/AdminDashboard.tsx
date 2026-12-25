@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { adminRoutes } from "@/lib/adminRoutes";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -202,18 +203,18 @@ const AdminDashboard = () => {
 
         {/* Quick Actions */}
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => navigate("/admin/tasks")} className="gap-1.5">
+          <Button size="sm" variant="outline" onClick={() => navigate(adminRoutes.tasks)} className="gap-1.5">
             <Plus size={14} /> New Task
           </Button>
           {(isFullAdmin || isPM) && (
-            <Button size="sm" variant="outline" onClick={() => navigate("/admin/invoices")} className="gap-1.5">
+            <Button size="sm" variant="outline" onClick={() => navigate(adminRoutes.invoices)} className="gap-1.5">
               <Receipt size={14} /> New Invoice
             </Button>
           )}
-          <Button size="sm" variant="outline" onClick={() => navigate("/admin/projects")} className="gap-1.5">
+          <Button size="sm" variant="outline" onClick={() => navigate(adminRoutes.projects)} className="gap-1.5">
             <FolderKanban size={14} /> New Project
           </Button>
-          <Button size="sm" variant="outline" onClick={() => navigate("/admin/time-tracking")} className="gap-1.5">
+          <Button size="sm" variant="outline" onClick={() => navigate(adminRoutes.timeTracking)} className="gap-1.5">
             <Clock size={14} /> Log Time
           </Button>
         </div>
@@ -236,21 +237,21 @@ const AdminDashboard = () => {
       {(overdueItems.tasks > 0 || overdueItems.milestones > 0 || overdueItems.invoices > 0) && (
         <div className="flex flex-wrap gap-3">
           {overdueItems.tasks > 0 && (
-            <button onClick={() => navigate("/admin/tasks")} className="focus:outline-none">
+            <button onClick={() => navigate(adminRoutes.tasks)} className="focus:outline-none">
               <Badge variant="outline" className="gap-1.5 border-destructive/30 text-destructive py-1.5 px-3 hover:bg-destructive/10 cursor-pointer transition-colors">
                 <AlertTriangle size={14} /> {overdueItems.tasks} Overdue Tasks
               </Badge>
             </button>
           )}
           {overdueItems.milestones > 0 && (
-            <button onClick={() => navigate("/admin/milestones")} className="focus:outline-none">
+            <button onClick={() => navigate(adminRoutes.milestones)} className="focus:outline-none">
               <Badge variant="outline" className="gap-1.5 border-warning/30 text-warning py-1.5 px-3 hover:bg-warning/10 cursor-pointer transition-colors">
                 <Clock size={14} /> {overdueItems.milestones} Overdue Milestones
               </Badge>
             </button>
           )}
           {overdueItems.invoices > 0 && (
-            <button onClick={() => navigate("/admin/invoices")} className="focus:outline-none">
+            <button onClick={() => navigate(adminRoutes.invoices)} className="focus:outline-none">
               <Badge variant="outline" className="gap-1.5 border-destructive/30 text-destructive py-1.5 px-3 hover:bg-destructive/10 cursor-pointer transition-colors">
                 <Receipt size={14} /> {overdueItems.invoices} Overdue Invoices
               </Badge>
@@ -367,7 +368,7 @@ const AdminDashboard = () => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center justify-between">
                 Recent Leads
-                <Button variant="ghost" size="sm" className="text-xs h-7" onClick={() => navigate("/admin/leads")}>View all</Button>
+                <Button variant="ghost" size="sm" className="text-xs h-7" onClick={() => navigate(adminRoutes.leads)}>View all</Button>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">

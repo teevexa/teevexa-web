@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -63,13 +64,13 @@ const ActivityFeed = () => {
         id: `msg-${m.id}`, type: "message", title: "New message",
         description: m.content.length > 100 ? m.content.slice(0, 100) + "…" : m.content,
         timestamp: m.created_at, projectTitle: projectMap[m.project_id], projectId: m.project_id,
-        link: `/client-portal/projects/${m.project_id}`,
+        link: clientPortalRoutes.projectDetail(m.project_id),
       }));
 
       (filesRes.data || []).forEach((f) => items.push({
         id: `file-${f.id}`, type: "file", title: "File uploaded", description: f.file_name,
         timestamp: f.created_at, projectTitle: projectMap[f.project_id], projectId: f.project_id,
-        link: `/client-portal/projects/${f.project_id}`,
+        link: clientPortalRoutes.projectDetail(f.project_id),
       }));
 
       (milestonesRes.data || []).forEach((m) => items.push({
@@ -77,7 +78,7 @@ const ActivityFeed = () => {
         title: m.status === "completed" ? "Milestone completed" : "Milestone updated",
         description: m.title, timestamp: m.completed_at || m.created_at,
         projectTitle: projectMap[m.project_id], projectId: m.project_id,
-        link: `/client-portal/projects/${m.project_id}`,
+        link: clientPortalRoutes.projectDetail(m.project_id),
       }));
 
       (tasksRes.data || []).forEach((t) => items.push({
@@ -85,7 +86,7 @@ const ActivityFeed = () => {
         title: `Task ${t.status === "done" ? "completed" : "updated"}`,
         description: t.title, timestamp: t.created_at,
         projectTitle: projectMap[t.project_id], projectId: t.project_id,
-        link: `/client-portal/timeline`,
+        link: clientPortalRoutes.timeline,
       }));
 
       return items.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());

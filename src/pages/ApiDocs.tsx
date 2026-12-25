@@ -3,6 +3,7 @@ import { Copy, Check, Code, Zap, Shield, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
+import { clientPortalRoutes, clientPortalOrigin } from "@/lib/clientPortalRoutes";
 
 function CodeBlock({ code, lang = "json" }: { code: string; lang?: string }) {
   const [copied, setCopied] = useState(false);
@@ -141,7 +142,7 @@ export default function ApiDocs() {
           <div className="mt-8 space-y-4 text-sm text-muted-foreground leading-relaxed">
             <p>
               API access is available on request while we launch: <a href="/contact" className="text-primary hover:underline">contact us</a> to enable it, then generate and manage keys from your{""}
-              <a href="/client-portal/api-keys" className="text-primary hover:underline">client portal</a>.
+              <a href={`${clientPortalOrigin}${clientPortalRoutes.apiKeys}`} className="text-primary hover:underline">client portal</a>.
             </p>
             <p>
               Pass the key in the <code className="text-primary bg-primary/10 px-1.5 py-0.5 rounded text-xs font-mono">X-Teevexa-API-Key</code> request header.

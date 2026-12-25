@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -63,7 +64,7 @@ const Projects = () => {
       ) : (
         <div className="grid gap-4">
           {projects.map((p) => (
-            <Link key={p.id} to={`/client-portal/projects/${p.id}`}>
+            <Link key={p.id} to={clientPortalRoutes.projectDetail(p.id)}>
               <Card className="bg-card border border-border shadow-sm hover:border-primary/40 transition-all group">
                 <CardHeader className="flex flex-row items-start justify-between">
                   <div className="flex-1 min-w-0 pr-4">

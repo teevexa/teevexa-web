@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { adminRoutes } from "@/lib/adminRoutes";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -164,7 +165,7 @@ const AdminRoleActivity = () => {
                     <TableRow
                       key={m.userId}
                       className="cursor-pointer hover:bg-muted/50 transition-colors"
-                      onClick={() => navigate(`/admin/tasks?assigned=${m.userId}`)}
+                      onClick={() => navigate(`${adminRoutes.tasks}?assigned=${m.userId}`)}
                       title={`View ${m.name}'s tasks`}
                     >
                       <TableCell className="font-medium">

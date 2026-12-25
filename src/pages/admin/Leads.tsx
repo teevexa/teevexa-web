@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { clientPortalRoutes } from "@/lib/clientPortalRoutes";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -254,7 +255,7 @@ const Leads = () => {
         title: "Welcome to Your Project!",
         message: `Your project "${projectTitle}" has been created. Visit your portal to view details.`,
         type: "info",
-        link: `/client-portal/projects/${project.id}`,
+        link: clientPortalRoutes.projectDetail(project.id),
       });
 
       // Email client + in-app admin notification via edge function
