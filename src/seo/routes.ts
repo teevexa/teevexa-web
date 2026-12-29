@@ -268,19 +268,19 @@ export const PAGES: Record<string, PageMeta> = {
   "/products/teefleet": {
     title: "TeeFleet | Fleet, Fares & Fuel Fraud Prevention",
     description:
-      "TeeFleet is live: SACCOs and vehicle owners manage fleets, collect fares digitally and stop fuel fraud with GPS-checked logs. KES 1,350/vehicle/month.",
+      "TeeFleet is live: SACCOs and vehicle owners manage fleets, collect fares digitally and stop fuel fraud with GPS-checked logs. KES 1,750/vehicle/month.",
     crumb: "TeeFleet",
     changefreq: "weekly",
     priority: 0.7,
     jsonLd: [
       webAppLd({
         name: "TeeFleet",
-        description: "Fleet operations, digital fare collection, driver/owner/SACCO settlement and GPS-backed fuel fraud prevention for transport SACCOs and vehicle owners in Kenya.",
+        description: "Fleet operations with live GPS dispatch, digital fare collection, owner/SACCO settlement with real mobile-money payouts, Kenya-compliant payroll and accounting, and GPS-backed fuel fraud prevention for transport SACCOs and vehicle owners in Kenya.",
         path: "/products/teefleet",
         appUrl: TEEFLEET_APP_URL,
-        price: "1350",
+        price: "1750",
         priceCurrency: "KES",
-        featureList: ["Fleet operations", "Digital fare collection", "Settlement & reconciliation", "Fuel log & fraud flags", "GPS fuel cross-check"],
+        featureList: ["Fleet operations & GPS dispatch", "Fare collection (M-Pesa & Airtel)", "Owner & SACCO settlement", "Fuel fraud detection", "Payroll & accounting", "Online subscription billing"],
       }),
       faqLd(teefleetFaqs),
     ],
