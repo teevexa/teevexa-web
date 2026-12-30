@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Boxes, Building2, Check, CreditCard, FlaskConical, MessageCircle, Phone, ShoppingCart, Truck, Users, Wallet, Wrench,
+  ArrowRight, ArrowRightLeft, Banknote, Boxes, Building2, Check, CreditCard, FlaskConical,
+  History, Mail, MessageCircle, MessageSquare, Receipt, ShieldCheck, ShoppingCart, Truck,
+  Users, Wallet, Wrench,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SEO from "@/components/SEO";
@@ -19,25 +22,87 @@ const challenges = [
   { title: "No single view of a customer", desc: "A sales relationship and a transaction history should be the same record, not two things an owner has to mentally reconcile." },
 ];
 
-const modules = [
-  { icon: Users, name: "CRM", desc: "Contacts, leads, pipelines and follow-up reminders, tied to the same customer record as every sale and payment." },
-  { icon: ShoppingCart, name: "POS & Sales", desc: "Checkout, transactions and receipts, connected to the same customer and stock records." },
-  { icon: Boxes, name: "Inventory", desc: "Stock levels and movements that update automatically when a sale happens, not a separate count to reconcile later." },
-  { icon: Wallet, name: "Finance", desc: "Real double-entry bookkeeping, auto-posted from sales, payments and purchase orders. Not a simplified money tracker." },
-  { icon: Truck, name: "Procurement", desc: "Suppliers and purchase orders, with stock updating automatically when goods are received." },
-  { icon: Building2, name: "Multi-branch", desc: "Branch-scoped stock and consolidated reporting across locations." },
-  { icon: CreditCard, name: "Online payments", desc: "Per-organisation M-Pesa (Daraja) and card/mobile money (Pesapal) payment collection, built on the business's own credentials." },
-  { icon: Wrench, name: "Field service", desc: "Job scheduling, technician dispatch and work-order completion for businesses that send people out to do the work, not just sell from a counter." },
+interface FeatureItem { icon: LucideIcon; name: string; desc: string }
+interface FeatureGroup { label: string; blurb: string; items: FeatureItem[] }
+
+const builtGroups: FeatureGroup[] = [
+  {
+    label: "Sell & manage customers",
+    blurb: "Every sale and every customer relationship share the same record, not three separate ones.",
+    items: [
+      { icon: Users, name: "CRM", desc: "Contacts, pipeline and deal tracking, with automatic follow-up reminders tied to the same customer record as every sale." },
+      { icon: ShoppingCart, name: "POS & Sales", desc: "Checkout, till and cash-shift management, and receipts, connected to the same customer and stock records." },
+      { icon: Boxes, name: "Inventory", desc: "Stock levels, categories and batch tracking that update automatically the moment a sale happens." },
+    ],
+  },
+  {
+    label: "Buy, move & track stock",
+    blurb: "What you buy, where it sits and how it moves between branches, in one place.",
+    items: [
+      { icon: Truck, name: "Procurement", desc: "Suppliers and purchase orders, with stock updating automatically when goods are received, and a cancel option before they do." },
+      { icon: ArrowRightLeft, name: "Stock transfers", desc: "Move stock between branches without losing track of where anything actually is." },
+      { icon: Building2, name: "Multi-branch", desc: "Branch-scoped stock and staff, with consolidated reporting across every location." },
+    ],
+  },
+];
+
+const connectedFlow = [
+  { icon: Users, label: "Customer & deal", desc: "A pipeline deal and every sale reference the same customer record, not a duplicate one." },
+  { icon: ShoppingCart, label: "Sale recorded", desc: "Checkout captures the sale and payment, M-Pesa, card or cash, tied to that same customer." },
+  { icon: Boxes, label: "Stock & books update", desc: "The sale deducts stock automatically and posts to the ledger, no manual reconciliation step." },
+];
+
+const differentiatorItems: FeatureItem[] = [
+  { icon: ShieldCheck, name: "Credit sales tracked automatically", desc: "Who owes what is a query against the same customer record as the sale, not something that depends on someone's memory." },
+  { icon: CreditCard, name: "Native M-Pesa & card collection", desc: "Daraja and Pesapal, on the business's own merchant credentials, built into checkout and invoicing from day one, not a paid third-party add-on like it is on Odoo." },
+];
+
+const billingItems: FeatureItem[] = [
+  { icon: Receipt, name: "Invoicing & recurring invoices", desc: "Bill a customer once, or on a recurring schedule, without rebuilding the same invoice by hand every cycle." },
+  { icon: CreditCard, name: "Online payments", desc: "M-Pesa (Daraja) and card or mobile money (Pesapal) collection, on the business's own merchant credentials, not a shared or marked-up gateway." },
+  { icon: Mail, name: "Email, SMS & WhatsApp delivery", desc: "Invoices and receipts sent the way your customers actually check messages, on your own email, SMS and WhatsApp credentials." },
+];
+
+const backOfficeItems: FeatureItem[] = [
+  { icon: Wallet, name: "Finance", desc: "Real double-entry bookkeeping: chart of accounts, journal entries, bank reconciliation and financial reports, posted automatically behind every sale, payment and purchase order." },
+  { icon: ShieldCheck, name: "KRA eTIMS compliance", desc: "Submit electronic tax invoices to KRA directly from a sale or invoice, opt-in per sale, for businesses that need it." },
+  { icon: Banknote, name: "Payroll & employees", desc: "PAYE, NSSF, SHIF and Housing Levy calculated correctly for every employee, not a generic deduction guess." },
+];
+
+const oversightItems: FeatureItem[] = [
+  { icon: Wrench, name: "Field service", desc: "Job scheduling and technician dispatch for businesses that send people out to do the work, not just sell from a counter." },
+  { icon: MessageSquare, name: "Support cases", desc: "A numbered, closable ticket system for when something needs Teevexa's attention." },
+  { icon: History, name: "Audit log", desc: "Every sensitive action recorded: who did it, and when." },
 ];
 
 const pricingHighlights = [
   "One branch, one till, unlimited staff accounts",
   "CRM, POS & Sales, Inventory and Finance included",
+  "Invoicing, Payroll and KRA eTIMS compliance included, not a paid add-on",
   "M-Pesa and card payment collection, via your own Daraja or Pesapal credentials",
   "Extra branches or tills: KES 2,000/month each",
   "Pay annually, save 10%",
   "No setup fee, ever",
 ];
+
+const FeatureCard = ({ item }: { item: FeatureItem }) => (
+  <div className="bg-card border border-border shadow-sm rounded-lg p-6 flex flex-col items-center text-center gap-3 hover:border-primary/40 hover:shadow-md transition-all duration-300">
+    <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center"><item.icon className="text-primary" size={20} /></div>
+    <div><h4 className="font-display font-semibold text-sm mb-1">{item.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p></div>
+  </div>
+);
+
+const GroupBlock = ({ group }: { group: FeatureGroup }) => (
+  <div className="max-w-4xl mx-auto">
+    <div className="text-center mb-5">
+      <p className="text-sm font-semibold text-foreground">{group.label}</p>
+      <p className="text-sm text-muted-foreground">{group.blurb}</p>
+    </div>
+    <div className="grid sm:grid-cols-3 gap-5">
+      {group.items.map((item) => <FeatureCard key={item.name} item={item} />)}
+    </div>
+  </div>
+);
 
 const TeeFlow = () => {
   return (
@@ -63,8 +128,9 @@ const TeeFlow = () => {
             </a>
           </Button>
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">
-          7 days free, then KES 4,000/month. Prefer to talk first? <a href={CALL_LINK} className="text-primary hover:underline">Call +254 783 797 132</a>.
+        <p className="mt-4 text-xs text-muted-foreground max-w-md mx-auto">
+          A KES 1 charge confirms your payment method, then 7 days free, then KES 4,500/month.
+          Prefer to talk first? <a href={CALL_LINK} className="text-primary hover:underline">Call +254 783 797 132</a>.
         </p>
       </div>
     </section>
@@ -98,9 +164,10 @@ const TeeFlow = () => {
         <div className="bg-card border border-border rounded-lg p-8">
           <h2 className="font-display font-semibold text-lg mb-3">What's actually built</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            The full connected platform below is built, tested and running: CRM through to Finance,
-            Procurement, Multi-branch, online payment collection and Field Service. TeeFlow is a live
-            product, in active use by real businesses today, not a prototype.
+            The full connected platform below is built, tested and running: CRM through POS, Inventory,
+            Procurement, Invoicing, Finance and Payroll, plus KRA eTIMS compliance, Field Service, multi-branch
+            management, and per-organisation email, SMS and WhatsApp delivery. TeeFlow is a live product, in
+            active use by real businesses today, not a prototype.
           </p>
         </div>
       </div>
@@ -108,14 +175,80 @@ const TeeFlow = () => {
 
     <section className="section-teal py-10">
       <div className="container mx-auto">
-        <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Every module below is built, tested and running in production, not a roadmap item." />
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {modules.map((m) => (
-            <div key={m.name} className="bg-card border border-border shadow-sm rounded-lg p-5 flex flex-col gap-3 hover:border-primary/40 hover:shadow-md transition-all duration-300">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center"><m.icon className="text-primary" size={18} /></div>
-              <div><h4 className="font-display font-semibold text-sm mb-1">{m.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p></div>
+        <SectionHeading label="What's built" title="The connected platform, as it stands today" description="Grouped by what you're actually doing day to day, from a lead to money in the books, not a roadmap item." />
+
+        <div className="mt-10 space-y-12">
+          {builtGroups.map((group) => <GroupBlock key={group.label} group={group} />)}
+
+          <div className="max-w-4xl mx-auto">
+            <div className="rounded-2xl border border-primary/20 bg-card shadow-sm p-6 md:p-8">
+              <div className="grid sm:grid-cols-3 gap-6">
+                {connectedFlow.map((step, i) => (
+                  <div key={step.label} className="relative flex items-start sm:flex-col sm:items-center gap-4 sm:text-center">
+                    <div className="shrink-0 w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-display font-bold text-xs">{i + 1}</div>
+                    <div>
+                      <step.icon className="text-primary mb-1.5 hidden sm:block mx-auto" size={20} />
+                      <h4 className="font-display font-semibold text-sm mb-1">{step.label}</h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed sm:max-w-[15rem] sm:mx-auto">{step.desc}</p>
+                    </div>
+                    {i < connectedFlow.length - 1 && (
+                      <ArrowRight className="hidden sm:block absolute top-2 -right-3 translate-x-1/2 text-primary/30" size={18} />
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-2 justify-center mb-5">
+              <ShieldCheck className="text-primary" size={16} />
+              <p className="text-sm font-semibold text-foreground">Our differentiator: credit sales, built in, not bolted on</p>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {differentiatorItems.map((m) => (
+                <div key={m.name} className="bg-card border-2 border-primary/30 shadow-sm rounded-lg p-6 flex items-start gap-4 hover:border-primary/60 hover:shadow-md transition-all duration-300">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><m.icon className="text-primary" size={22} /></div>
+                  <div><h4 className="font-display font-semibold text-base mb-1.5">{m.name}</h4><p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="section-card py-10">
+      <div className="container mx-auto">
+        <SectionHeading label="Also included" title="More under the hood" description="The billing, tax and oversight work that usually lives in someone's head, or a spreadsheet nobody trusts." />
+        <div className="mt-10 space-y-12">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-5">
+              <p className="text-sm font-semibold text-foreground">Bill & collect payment</p>
+              <p className="text-sm text-muted-foreground">Get paid the way Kenyan customers actually pay, and chase it less by hand.</p>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-5">
+              {billingItems.map((item) => <FeatureCard key={item.name} item={item} />)}
+            </div>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-5">
+              <p className="text-sm font-semibold text-foreground">Back office & compliance</p>
+              <p className="text-sm text-muted-foreground">The accounting, tax and payroll work that usually lives in someone's head.</p>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-5">
+              {backOfficeItems.map((item) => <FeatureCard key={item.name} item={item} />)}
+            </div>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-5">
+              <p className="text-sm font-semibold text-foreground">Oversight</p>
+              <p className="text-sm text-muted-foreground">Who can do what, a place for things that need attention, and a record of what actually happened.</p>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-5">
+              {oversightItems.map((item) => <FeatureCard key={item.name} item={item} />)}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -126,7 +259,7 @@ const TeeFlow = () => {
         <div className="mt-8 max-w-md mx-auto bg-card border border-border shadow-sm rounded-lg p-8 text-center hover:border-primary/40 hover:shadow-md transition-all duration-300">
           <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">Starting price</p>
           <p className="font-display font-bold text-5xl mb-1">
-            KES 4,000<span className="text-lg font-medium text-muted-foreground">/month</span>
+            KES 4,500<span className="text-lg font-medium text-muted-foreground">/month</span>
           </p>
           <p className="text-sm text-muted-foreground mb-6">Covers one branch and one till. Add more of either for KES 2,000/month each.</p>
           <ul className="text-sm text-muted-foreground leading-relaxed text-left space-y-2 mb-8">
@@ -146,7 +279,8 @@ const TeeFlow = () => {
             </a>
           </Button>
           <p className="text-xs text-muted-foreground mt-4">
-            7 days free. This is the real starting price after that, not a placeholder.
+            A KES 1 charge confirms your payment method before your 7-day free trial starts. This is the
+            real starting price after that, not a placeholder.
           </p>
         </div>
       </div>
@@ -167,8 +301,9 @@ const TeeFlow = () => {
               be. We ran a real discovery-interview programme targeting wholesale and distribution businesses
               before committing engineering time, then built the full platform above. It's live today, and
               our sales team is actively onboarding retail, wholesale and distribution businesses onto it,
-              not running a limited pilot. WhatsApp-based follow-ups inside CRM are next on our roadmap,
-              extending that same connected-record approach to the channel these businesses already run on.
+              not running a limited pilot. WhatsApp, SMS and email delivery for invoices and receipts are
+              already live; a fully automated WhatsApp nudge triggered directly from a stale credit follow-up,
+              rather than a manual resend, is next on our roadmap.
             </p>
           </div>
         </div>
